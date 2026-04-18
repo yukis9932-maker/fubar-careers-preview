@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>齋藤 優輝 — 「人を幸せにする」と書いた。| FUBAR Member Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800;900&family=Noto+Serif+JP:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3efe6;
+  --paper-2:#ebe5d6;
+  --ink:#12100c;
+  --ink-2:#2a2620;
+  --ink-3:#5a5346;
+  --ink-mute:#8a8170;
+  --rule:#1a1712;
+  --accent:#b8301e;
+  --brand:#67A671;
+  --serif:'Shippori Mincho','Noto Serif JP',serif;
+  --serif-body:'Noto Serif JP',serif;
+  --sans:'Inter',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif-body);line-height:1.9;
+  background-image:
+    radial-gradient(rgba(26,23,18,.04) 1px, transparent 1px),
+    radial-gradient(rgba(26,23,18,.03) 1px, transparent 1px);
+  background-size:3px 3px, 7px 7px;
+  background-position:0 0, 1px 2px;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* paper grain overlay */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:100;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='2'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.04  0 0 0 0 0.03  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity:.7;mix-blend-mode:multiply}
+
+/* progress */
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--ink);z-index:200;transition:width .1s linear;width:0%}
+
+/* masthead */
+.masthead{max-width:1400px;margin:0 auto;padding:32px 48px 18px;border-bottom:1px solid var(--rule);position:relative}
+.masthead::after{content:'';position:absolute;left:48px;right:48px;bottom:10px;height:1px;background:var(--rule)}
+.mast-top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--sans);font-size:11px;letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase;margin-bottom:24px}
+.mast-top .vol{font-family:var(--mono);letter-spacing:.1em}
+.mast-logo{font-family:var(--serif);font-weight:900;font-size:clamp(64px,10vw,132px);letter-spacing:-.02em;line-height:.9;text-align:center;color:var(--ink)}
+.mast-logo small{font-family:var(--sans);font-size:.11em;letter-spacing:.5em;font-weight:400;color:var(--ink-3);display:block;margin-top:14px;text-transform:uppercase}
+.mast-meta{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--sans);font-size:10px;letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase;margin-top:16px}
+.mast-meta .price{letter-spacing:.3em}
+
+/* front page splash */
+.front{max-width:1400px;margin:0 auto;padding:48px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 32px;border-bottom:3px double var(--rule);position:relative}
+
+.kicker{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.35em;color:var(--accent);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:'■';font-size:10px}
+
+.headline{grid-column:1 / 4;font-family:var(--serif);font-weight:900;font-size:clamp(56px,9vw,148px);line-height:.95;letter-spacing:-.035em;color:var(--ink);margin-bottom:36px;text-wrap:balance}
+.headline em{font-style:normal;color:var(--accent)}
+.headline .q{color:var(--ink-mute);font-weight:500}
+
+/* 3-column deck */
+.deck-col{font-family:var(--serif-body);font-size:14px;line-height:2.1;color:var(--ink-2);column-rule:1px solid var(--ink-mute)}
+.deck-col:first-line{font-variant:small-caps;letter-spacing:.05em}
+.deck-col p{margin-bottom:14px}
+.deck-col b{font-weight:700;color:var(--ink)}
+.deck-col .dropcap::first-letter{font-family:var(--serif);font-weight:900;font-size:74px;float:left;line-height:.82;padding:6px 10px 0 0;color:var(--accent)}
+
+/* dateline */
+.dateline{grid-column:1 / 4;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-3);margin-top:36px;padding-top:18px;border-top:1px solid var(--ink-mute);display:flex;justify-content:space-between;text-transform:uppercase}
+.dateline .by b{color:var(--ink);font-weight:700}
+
+/* PORTRAIT ROW */
+.portrait-row{max-width:1400px;margin:0 auto;padding:56px 48px;display:grid;grid-template-columns:2fr 3fr;gap:48px;border-bottom:1px solid var(--rule);align-items:stretch}
+.portrait{position:relative;background:var(--paper-2);overflow:hidden;aspect-ratio:4/5;border:1px solid var(--rule)}
+.portrait img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(.85);mix-blend-mode:multiply}
+.portrait-cap{position:absolute;bottom:0;left:0;right:0;padding:18px 22px;background:linear-gradient(180deg, transparent, rgba(243,239,230,.96));font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--ink-2);text-transform:uppercase}
+
+.portrait-side{display:flex;flex-direction:column;justify-content:space-between}
+.subject-name-en{font-family:var(--sans);font-size:13px;letter-spacing:.35em;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:12px}
+.subject-name{font-family:var(--serif);font-weight:900;font-size:clamp(48px,7vw,96px);letter-spacing:-.025em;line-height:.95;color:var(--ink);margin-bottom:18px}
+.subject-role{font-family:var(--serif);font-weight:500;font-size:20px;color:var(--ink-2);margin-bottom:36px;font-style:italic}
+.subject-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);margin-top:auto}
+.stat{padding:18px 20px;border-right:1px solid var(--ink-mute)}
+.stat:last-child{border-right:none}
+.stat-k{font-family:var(--sans);font-size:9.5px;letter-spacing:.22em;color:var(--ink-3);text-transform:uppercase;margin-bottom:6px;font-weight:600}
+.stat-v{font-family:var(--serif);font-size:32px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1}
+.stat-v small{font-family:var(--sans);font-size:11px;color:var(--ink-3);margin-left:4px;font-weight:500;letter-spacing:.05em}
+
+/* EDITION / CHAPTERS */
+.edition-tag{max-width:1400px;margin:48px auto 0;padding:0 48px;text-align:center}
+.edition-tag span{display:inline-block;padding:6px 22px;border:1px solid var(--rule);font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--ink-2);text-transform:uppercase}
+
+/* chapter — newspaper feature */
+.feature{max-width:1400px;margin:0 auto;padding:56px 48px 32px}
+
+.ch-head{display:grid;grid-template-columns:1fr 3fr;gap:48px;margin-bottom:36px;padding-top:48px;border-top:5px double var(--rule);align-items:start}
+.ch-sigil{font-family:var(--serif);color:var(--accent)}
+.ch-sigil .act{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.ch-sigil .num{font-weight:900;font-size:120px;line-height:.9;color:var(--ink);letter-spacing:-.03em}
+.ch-sigil .cap{font-family:var(--sans);font-size:10px;letter-spacing:.25em;color:var(--ink-3);text-transform:uppercase;margin-top:8px}
+.ch-title{font-family:var(--serif);font-weight:900;font-size:clamp(40px,5.5vw,76px);line-height:1.05;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.ch-title em{font-style:normal;color:var(--accent)}
+.ch-subtitle{font-family:var(--serif);font-style:italic;font-weight:500;font-size:20px;color:var(--ink-3);margin-top:16px;line-height:1.6}
+
+/* 2-column body */
+.ch-body{columns:2;column-gap:48px;column-rule:1px solid var(--ink-mute);font-family:var(--serif-body);font-size:15px;line-height:2.15;color:var(--ink-2);margin-top:16px}
+.ch-body p{margin-bottom:18px;text-align:justify;text-justify:inter-ideograph;break-inside:avoid}
+.ch-body p:first-child::first-letter{font-family:var(--serif);font-weight:900;font-size:82px;float:left;line-height:.82;padding:8px 12px 0 0;color:var(--accent)}
+.ch-body b{color:var(--ink);font-weight:700}
+.ch-body h3{font-family:var(--serif);font-weight:800;font-size:22px;color:var(--ink);margin:24px 0 12px;letter-spacing:-.01em;break-after:avoid}
+.ch-body h3::before{content:'§ ';color:var(--accent);font-weight:500}
+
+/* pullquote — newspaper broadside */
+.broadside{margin:40px 0;padding:28px 0;border-top:3px double var(--rule);border-bottom:3px double var(--rule);break-inside:avoid;text-align:center}
+.broadside-q{font-family:var(--serif);font-weight:900;font-size:clamp(26px,3.4vw,44px);line-height:1.35;color:var(--ink);letter-spacing:-.01em;text-wrap:balance;margin-bottom:14px}
+.broadside-q em{font-style:normal;color:var(--accent)}
+.broadside-c{font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:var(--ink-3);text-transform:uppercase}
+
+/* side note / call out box */
+.sidenote{margin:36px 0;padding:24px 28px;background:var(--paper-2);border-left:4px solid var(--accent);break-inside:avoid}
+.sidenote-label{font-family:var(--sans);font-size:9px;letter-spacing:.3em;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:10px}
+.sidenote-body{font-family:var(--serif);font-size:15px;line-height:1.9;color:var(--ink-2);font-style:italic}
+.sidenote-body b{font-style:normal;color:var(--ink);font-weight:700}
+
+/* timeline — ledger */
+.ledger{max-width:1200px;margin:60px auto;padding:0 48px}
+.ledger-head{text-align:center;margin-bottom:32px}
+.ledger-head .k{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:10px}
+.ledger-head h3{font-family:var(--serif);font-size:clamp(32px,4vw,52px);font-weight:900;color:var(--ink);letter-spacing:-.02em}
+.ledger-table{width:100%;border-collapse:collapse;border-top:3px double var(--rule);border-bottom:3px double var(--rule)}
+.ledger-table tr{border-bottom:1px solid var(--ink-mute)}
+.ledger-table tr:last-child{border-bottom:none}
+.ledger-table td{padding:20px 16px;vertical-align:top}
+.ledger-table .y{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-3);width:140px;white-space:nowrap;padding-top:24px}
+.ledger-table .y b{font-family:var(--serif);font-size:28px;display:block;color:var(--ink);font-weight:800;letter-spacing:-.015em;line-height:1;margin-top:4px}
+.ledger-table .e{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);line-height:1.45;letter-spacing:-.005em}
+.ledger-table .e em{font-style:normal;color:var(--accent)}
+.ledger-table .n{font-family:var(--serif-body);font-size:13.5px;color:var(--ink-3);line-height:1.85;width:38%;padding-top:22px}
+.ledger-table .r{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em;text-align:right;width:120px;white-space:nowrap;padding-top:24px;font-weight:500}
+
+/* numbers splash */
+.splash{max-width:1400px;margin:80px auto;padding:0 48px}
+.splash-h{text-align:center;margin-bottom:40px}
+.splash-h .k{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:10px}
+.splash-h h3{font-family:var(--serif);font-size:clamp(36px,5vw,68px);font-weight:900;color:var(--ink);letter-spacing:-.02em;text-wrap:balance}
+.splash-h h3 em{font-style:normal;color:var(--accent)}
+.splash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:32px}
+.splash-cell{background:var(--paper);padding:36px 28px;text-align:center}
+.splash-cell-k{font-family:var(--sans);font-size:10px;letter-spacing:.25em;color:var(--ink-3);font-weight:600;text-transform:uppercase;margin-bottom:14px}
+.splash-cell-v{font-family:var(--serif);font-size:60px;font-weight:900;color:var(--ink);letter-spacing:-.03em;line-height:1;margin-bottom:8px}
+.splash-cell-v em{font-style:normal;color:var(--accent)}
+.splash-cell-v small{font-family:var(--sans);font-size:14px;color:var(--ink-3);margin-left:4px;font-weight:500;letter-spacing:.05em}
+.splash-cell-n{font-family:var(--serif-body);font-size:12.5px;color:var(--ink-3);line-height:1.7;margin-top:6px}
+
+/* creed / manifesto */
+.creed{max-width:1200px;margin:80px auto;padding:64px 48px;border-top:5px double var(--rule);border-bottom:5px double var(--rule);text-align:center;position:relative;background:
+  radial-gradient(ellipse at center, var(--paper-2) 0%, transparent 75%)}
+.creed-k{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:20px}
+.creed-h{font-family:var(--serif);font-size:clamp(42px,6vw,92px);font-weight:900;color:var(--ink);letter-spacing:-.025em;line-height:1.1;margin-bottom:40px;text-wrap:balance}
+.creed-h em{font-style:normal;color:var(--accent)}
+.creed-lines{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:48px;text-align:left}
+.creed-line{font-family:var(--serif)}
+.creed-line-n{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--accent);margin-bottom:12px;font-weight:700}
+.creed-line-t{font-family:var(--serif);font-weight:900;font-size:22px;color:var(--ink);line-height:1.4;letter-spacing:-.005em;margin-bottom:14px}
+.creed-line-d{font-family:var(--serif-body);font-size:13.5px;line-height:1.95;color:var(--ink-2)}
+.creed-line-d b{color:var(--ink);font-weight:700}
+
+/* closing manifesto */
+.closing{max-width:1400px;margin:100px auto 0;padding:100px 48px;background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.closing::before{content:'';position:absolute;inset:0;background-image:
+  radial-gradient(rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size:4px 4px;pointer-events:none}
+.closing-inner{position:relative;max-width:1000px;margin:0 auto;text-align:center}
+.closing-k{font-family:var(--sans);font-size:11px;letter-spacing:.35em;color:var(--brand);font-weight:700;text-transform:uppercase;margin-bottom:28px}
+.closing-h{font-family:var(--serif);font-size:clamp(40px,6vw,88px);font-weight:900;letter-spacing:-.025em;line-height:1.15;margin-bottom:40px;text-wrap:balance}
+.closing-h em{font-style:normal;color:var(--brand)}
+.closing-sub{font-family:var(--serif-body);font-size:16px;line-height:2.1;color:rgba(243,239,230,.72);max-width:620px;margin:0 auto 48px}
+.closing-sub b{color:var(--paper);font-weight:700}
+.closing-cta{display:inline-flex;align-items:center;gap:14px;padding:22px 44px;background:var(--brand);color:var(--ink);font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;transition:all .3s;border-radius:0}
+.closing-cta:hover{transform:translate(4px,-4px);box-shadow:-4px 4px 0 rgba(255,255,255,.3)}
+.closing-sig{margin-top:56px;font-family:var(--serif);font-style:italic;font-size:16px;color:rgba(243,239,230,.5);letter-spacing:.02em}
+.closing-sig b{font-family:var(--serif);font-style:normal;color:var(--paper);font-weight:700}
+
+/* other members (paper strip) */
+.others{max-width:1400px;margin:0 auto;padding:60px 48px;background:var(--paper-2)}
+.others-h{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--ink-3);font-weight:700;text-transform:uppercase;margin-bottom:28px;display:flex;gap:14px;align-items:center}
+.others-h::after{content:'';flex:1;height:1px;background:var(--ink-mute)}
+.others-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.o-card{display:flex;align-items:center;gap:14px;padding:16px;background:var(--paper);border:1px solid var(--ink-mute);transition:all .3s}
+.o-card:hover{background:var(--ink);color:var(--paper);transform:translate(2px,-2px)}
+.o-card img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.o-card-n{font-family:var(--serif);font-weight:700;font-size:14.5px;color:inherit}
+.o-card-r{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);margin-top:2px;text-transform:uppercase}
+.o-card:hover .o-card-r{color:var(--brand)}
+
+.footer{background:var(--ink);color:rgba(243,239,230,.5);padding:36px 48px;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s, transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:960px){
+  .masthead{padding:20px 20px 12px}
+  .front{padding:28px 20px;grid-template-columns:1fr;gap:20px}
+  .deck-col{column-rule:none}
+  .portrait-row{padding:36px 20px;grid-template-columns:1fr;gap:28px}
+  .feature{padding:36px 20px 20px}
+  .ch-head{grid-template-columns:1fr;gap:20px;padding-top:36px}
+  .ch-sigil .num{font-size:80px}
+  .ch-body{columns:1}
+  .ledger{padding:0 20px}
+  .ledger-table .y{width:auto}
+  .ledger-table .n{display:none}
+  .splash{padding:0 20px}
+  .splash-grid{grid-template-columns:1fr 1fr}
+  .creed{padding:48px 20px}
+  .creed-lines{grid-template-columns:1fr;gap:32px}
+  .closing{padding:64px 20px}
+  .others{padding:40px 20px}
+  .others-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<!-- ========= MASTHEAD ========= -->
+<header class="masthead">
+  <div class="mast-top">
+    <span>FUBAR Member Story — Special Edition</span>
+    <span class="vol">Vol. 01 / SAITO</span>
+    <span>2026. Spring Issue</span>
+  </div>
+  <div class="mast-logo">
+    THE FUBAR
+    <small>A Company, A People, A Manifesto</small>
+  </div>
+  <div class="mast-meta">
+    <span>EDITOR: THE FUBAR EDITORIAL</span>
+    <span>№ 01 — YUKI SAITO</span>
+    <span class="price">8 PAGES · ALL ARTICLES INSIDE</span>
+  </div>
+</header>
+
+<!-- ========= FRONT PAGE ========= -->
+<section class="front">
+  <div class="kicker" style="grid-column:1 / 4;">FRONT PAGE · MEMBER OF THE ISSUE</div>
+
+  <h1 class="headline">
+    「<em>人を幸せにする</em>」<br>
+    <span class="q">と、書いた。</span>
+  </h1>
+
+  <div class="deck-col dropcap">
+    <p>高校サッカーで<b>同期38人中最下位</b>から、3年で全国へ。学生で<b>売上2億</b>を叩き出し、「お金で集まった仲間」が「お金で揉めて」全員いなくなった。会社を畳み、リクルートに新卒の年に中途で入り、営業と組織づくりを現場で叩き込まれた。</p>
+    <p>27歳の今、FUBARは20人、クライアント200社。齋藤優輝は、3度目の「大きな賭け」に出ている。</p>
+  </div>
+
+  <div class="deck-col">
+    <p>「これまで理念はなかった」と本人は言う。「とにかく稼ぎたかった。受託を回すので必死だった」。その齋藤が、4期目になって<b>初めて書いた</b>言葉がある。</p>
+    <p>〈<b>人を幸せにする人間・組織になる</b>〉。この言葉を、本人が朝令暮改で変えないように、と念を押されて掲げた一行だ。</p>
+    <p>本誌はその齋藤に、半生と、失敗と、2030年の<b>年商10億</b>という「絶対」について聞いた。</p>
+  </div>
+
+  <div class="deck-col">
+    <p>取材は合計6時間。話題は、高校時代の劣等感、初めての起業の崩壊、リクルートの研修2日目で現場に放り込まれた話、そして「<b>自己肯定感は、そんなに高くないんですよ</b>」という意外な告白にまで及んだ。</p>
+    <p>経営者としての「強さ」の裏側に、どんな弱さと、どんな覚悟があるのか——本人の言葉を、できるだけ削らずに収録する。</p>
+  </div>
+
+  <div class="dateline">
+    <span class="by">BY <b>THE FUBAR EDITORIAL</b></span>
+    <span>TOKYO · LENGTH 6,800字 · READING TIME 14 MIN</span>
+    <span>FILED 2026 SPRING</span>
+  </div>
+</section>
+
+<!-- ========= PORTRAIT ROW ========= -->
+<section class="portrait-row">
+  <div class="portrait">
+    <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yuki.png" alt="齋藤 優輝">
+    <div class="portrait-cap">— Portrait · Yuki Saito · CEO of FUBAR inc.</div>
+  </div>
+  <div class="portrait-side">
+    <div>
+      <div class="subject-name-en">YUKI SAITO</div>
+      <h2 class="subject-name">齋藤 優輝</h2>
+      <div class="subject-role">代表取締役 / CEO  —  ファウンダー。</div>
+    </div>
+    <div class="subject-stats">
+      <div class="stat"><div class="stat-k">AGE</div><div class="stat-v">27<small>y/o</small></div></div>
+      <div class="stat"><div class="stat-k">FOUNDED</div><div class="stat-v">2022<small>.08.08</small></div></div>
+      <div class="stat"><div class="stat-k">CLIENTS</div><div class="stat-v">200<small>社</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= ACT I ========= -->
+<div class="edition-tag"><span>Part I — The Origin</span></div>
+
+<section class="feature">
+  <div class="ch-head">
+    <div class="ch-sigil">
+      <div class="act">Chapter</div>
+      <div class="num">I.</div>
+      <div class="cap">1999 — 2019<br>Yokohama · Soccer Field</div>
+    </div>
+    <div>
+      <h2 class="ch-title">同期<em>38人中最下位</em>の少年が、<br>3年後、全国のピッチに立った。</h2>
+      <div class="ch-subtitle">「自己肯定感は、そんなに高くないんですよ」——齋藤優輝のキャリアは、負けず嫌いと劣等感の奇妙な同居から始まっている。</div>
+    </div>
+  </div>
+
+  <div class="ch-body">
+    <p>齋藤優輝のキャリアを語るうえで、高校サッカー部の話は欠かせない。入部した時、同期は38人。その中で齋藤は最下位だった。身長は高くない。フィジカルで勝てる相手もいない。でも、辞めなかった。</p>
+
+    <p>「基本的に、自己肯定感はそんなに高くないんですよ。いじめられそうな経験もあったし、身長も高くないし。でも、人よりも頭は良かったんです。<b>だからその中で、自分の存在をアピールしたかった</b>」</p>
+
+    <p>3年後、38人中最下位だった選手は、全国大会のピッチに立っていた。メディアにも取り上げられた。この「最下位から全国へ」という原体験は、のちのFUBARの物語と重なっていく。1期目のカオスから年商1億、2億へ——齋藤のキャリアには、常に<b>「底から這い上がる」</b>というパターンがある。</p>
+
+    <h3>デザイナーで、年収2,000万</h3>
+
+    <p>高校・大学時代からWebマーケに特化したフリーランスとして活動を始めた。デザイナーとしてのスキルを軸に案件を積み上げ、<b>年間2,000万円近い収入</b>を得られる状態にまで成長させた。学生の時点で、だ。</p>
+
+    <div class="broadside">
+      <div class="broadside-q">ただ、このときの僕には、<br><em>「ビジョン」がなかった</em>。</div>
+      <div class="broadside-c">— Saito, on his student years</div>
+    </div>
+
+    <p>「稼げるから稼ぐ。できるからやる。スキルの延長線上に事業があっただけで、<b>『なぜやるのか』という問いには、まだ向き合っていなかった</b>」。同級生が就活に奔走している横で、齋藤はすでに自分の腕で稼ぐことを覚えていた。しかし、この「稼げる自分」が、次の章で手痛い敗北を喫することになる。</p>
+  </div>
+</section>
+
+<!-- ========= ACT II ========= -->
+<div class="edition-tag"><span>Part II — The Collapse</span></div>
+
+<section class="feature">
+  <div class="ch-head">
+    <div class="ch-sigil">
+      <div class="act">Chapter</div>
+      <div class="num">II.</div>
+      <div class="cap">2019 — 2022<br>First Company · Collapse</div>
+    </div>
+    <div>
+      <h2 class="ch-title">売上<em>2億</em>、そして<br>全員、<em>いなくなった</em>。</h2>
+      <div class="ch-subtitle">学生起業1社目。プロダクトは強かった。だが、齋藤は「もっと致命的なもの」を学ぶことになる。</div>
+    </div>
+  </div>
+
+  <div class="ch-body">
+    <p>齋藤にとってFUBARは「2社目」だ。</p>
+
+    <p>「学生起業は2回目なんですよ。最初の会社を起こした時って、どっかで働いたこともない状態で立ち上げて。でもプロダクトが良かったんで、<b>売上2億ぐらいまで一気に上がった</b>——」</p>
+
+    <p>売上2億。学生が立ち上げた会社としては、異常なスピードだった。ただ、この成功の裏には、致命的な欠陥があった。</p>
+
+    <h3>お金で集まった人間は、お金で散る</h3>
+
+    <p>「<b>お金で集まったせいで、お金で揉めてみんないなくなっちゃったんですよ</b>」</p>
+
+    <p>売上が伸びれば伸びるほど、分配を巡る衝突が起きた。ビジョンも理念もない状態で、「儲かるから」という理由だけで集まったチームは、お金という接着剤が弱まった瞬間に崩壊した。全員、いなくなった。「このままじゃあかんってなって。会社を解散しました」</p>
+
+    <div class="sidenote">
+      <div class="sidenote-label">Editor's Note</div>
+      <div class="sidenote-body">22歳にして、齋藤は「<b>組織が崩壊する</b>」という体験を全身で受け止めた。プロダクトが良くても、組織が壊れたら終わる。逆に言えば、組織さえ壊れなければ、何度でもやり直せる。この痛烈な学びが、のちのFUBARの設計思想——「人で集める」という原則に繋がる。</div>
+    </div>
+
+    <h3>リクルートに、新卒の年に「中途」で入った</h3>
+
+    <p>会社を畳んだ齋藤が次にとった行動は、意外なものだった。起業家がリクルートに入社する。しかも、新卒ではなく<b>中途として</b>。</p>
+
+    <p>「組織を作る力を、学びたかった。隣の同い年が3ヶ月の新卒研修を受けてる最中に、<b>僕は1日目だけ研修受けて、2日目から『ちょっと降りてこい』って現場に出された</b>」</p>
+
+    <div class="broadside">
+      <div class="broadside-q">プロダクトは作れた。売ることもできた。<br>でも、<em>人を束ねる力</em>だけは、<br>自力では学べなかった。</div>
+      <div class="broadside-c">— On joining Recruit</div>
+    </div>
+
+    <p>営業の型、組織の動かし方、数字の見方——すべてを実戦で叩き込まれた。同期が座学で学んでいる間に、齋藤は現場で打席に立ち続けた。この圧倒的な密度の経験が、FUBARの営業力と組織設計の土台になっている。</p>
+  </div>
+</section>
+
+<!-- ========= ACT III ========= -->
+<div class="edition-tag"><span>Part III — The Rebuild</span></div>
+
+<section class="feature">
+  <div class="ch-head">
+    <div class="ch-sigil">
+      <div class="act">Chapter</div>
+      <div class="num">III.</div>
+      <div class="cap">2022 — 2026<br>FUBAR · 4 Years</div>
+    </div>
+    <div>
+      <h2 class="ch-title">FUBARの誕生。<br><em>カオス</em>から<em>1.2億</em>へ。</h2>
+      <div class="ch-subtitle">2022年8月8日、法人設立。1期目のP/Lは、今でも「とんでもない会社状況だった」と齋藤自身が笑う。</div>
+    </div>
+  </div>
+
+  <div class="ch-body">
+    <p>FUBARの創業は、実は齋藤が主導したわけではない。落合流星と今村健人の二人から<b>「一緒に会社やろう」</b>と声がかかった。2021年の3月か4月ごろ。準備を進めて、2022年8月8日に法人を設立。事業は、LINEマーケティングとTikTokマーケティングの運用代行でスタートした。</p>
+
+    <p>スタート直後から、問題は噴出した。売上はほとんど上がらない。なのに、役員報酬を月30万×3人で払い、税理士・社労士に月20万の契約。経費の枠を渡していたら、毎月50〜60万くらい使われていた。<b>売上200万に対して、毎月の経費が300万</b>。</p>
+
+    <p>「とんでもない会社状況だった。でも、なんとか這い上がった」。1期目の着地は、売上2,852万円。2期目に入ると、TikTokから撤退する判断を下した。同時に営業のエースも抜けた。残ったのは、<b>LINE運用に集中する</b>という決断だけだった。</p>
+  </div>
+
+  <!-- LEDGER -->
+  <div class="ledger">
+    <div class="ledger-head">
+      <div class="k">— Financial Ledger —</div>
+      <h3>4年間の、嘘のない数字。</h3>
+    </div>
+    <table class="ledger-table">
+      <tr>
+        <td class="y">FY01<b>’22–’23</b></td>
+        <td class="e">創業 — <em>カオスの1年目</em>。売上200万 / 経費300万。</td>
+        <td class="n">役員3人で月30万の報酬。税理士・社労士で20万。経費枠を丸投げ。数字を見る習慣がなかった。</td>
+        <td class="r">¥28.5M</td>
+      </tr>
+      <tr>
+        <td class="y">FY02<b>’23–’24</b></td>
+        <td class="e">TikTok撤退。<em>LINE運用に集中</em>する決断。</td>
+        <td class="n">営業のエースが離脱。TikTok案件が伸ばせない。撤退は逃げではなく選択だった。</td>
+        <td class="r">¥57.8M</td>
+      </tr>
+      <tr>
+        <td class="y">FY03<b>’24–’25</b></td>
+        <td class="e">月25〜30万の<em>「型」</em>が完成。年商<em>1億</em>へ。</td>
+        <td class="n">LINE運用の単価と再現性が確立。ガンガン営業、ガンガン増やした。ただし理念はまだ無い。</td>
+        <td class="r">¥100.3M</td>
+      </tr>
+      <tr>
+        <td class="y">FY04<b>’25–’26</b></td>
+        <td class="e">咲縁 誕生。<em>AIが月180時間</em>を巻き取る。</td>
+        <td class="n">義輝さんと人材紹介「咲縁」を立ち上げ。AI自動化が本格稼働。組織20名・200社。</td>
+        <td class="r">¥120.0M</td>
+      </tr>
+      <tr>
+        <td class="y">FY05<b>’26–’27</b></td>
+        <td class="e">目標 <em>年商3億</em>。コンサル1.5億 + 咲縁1.5億。</td>
+        <td class="n">2026年7月期。第二の事業軸である咲縁が、既存のコンサル事業と肩を並べる規模に。</td>
+        <td class="r">¥300.0M</td>
+      </tr>
+      <tr>
+        <td class="y">FY08<b>2030</b></td>
+        <td class="e"><em>「絶対に」</em>年商<em>10億</em>を達成する。</td>
+        <td class="n">齋藤が「絶対に」という言葉をあえて使う、唯一の数字。約束として掲げている。</td>
+        <td class="r">¥1.0B</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="ch-body" style="margin-top:48px">
+    <h3>咲縁 — 義輝さんという転機</h3>
+
+    <p>4期目の途中で、齋藤は人材紹介業に手を伸ばした。クライアントで人材紹介をしている会社が7社くらいあって、マーケからCA（キャリアアドバイザー）まで全部を間近で見るようになっていた。<b>「これ、絶対にうちでもできるでしょ」</b>。</p>
+
+    <p>やりたいと思って「咲縁」というブランドは作った。ただ、何から手をつければいいかわからなかった。そのタイミングで、義輝さんがたまたま連絡をくれた。「今の咲縁があるのは、そこからです。義輝さんが入ってくれたことで、人材紹介という事業を形にしていく第一歩が踏み出せた。<b>咲縁は"人と縁"から始まっている</b>」</p>
+
+    <h3>AI自動化 — 寝ている間に56タスク</h3>
+
+    <p>4期後半から、齋藤はAIを本格的に業務に入れ始めた。SEO記事の自動生成・公開。DM営業の自動送信。経理のCSV自動生成。採用スカウトの自動送付。提案書のドラフト自動生成。ひとつひとつは地味だけど、積み上げると<b>月180時間分のタスクが自動で回る</b>ようになった。</p>
+
+    <p>夜間バッチという仕組みも作った。ある晩、寝ている間にAIが56タスクを完了し、32ファイルを生成し、8,633行の資料をバッチ生成した。FUBAR AI君——7人目のメンバーは、こうして生まれた。</p>
+  </div>
+</section>
+
+<!-- ========= NUMBERS SPLASH ========= -->
+<section class="splash">
+  <div class="splash-h">
+    <div class="k">— By the Numbers, Today —</div>
+    <h3>これが、<em>今日のFUBAR</em>だ。</h3>
+  </div>
+  <div class="splash-grid">
+    <div class="splash-cell">
+      <div class="splash-cell-k">Clients</div>
+      <div class="splash-cell-v"><em>200</em><small>社</small></div>
+      <div class="splash-cell-n">支援実績の累計。業種も規模もバラバラ。</div>
+    </div>
+    <div class="splash-cell">
+      <div class="splash-cell-k">Team</div>
+      <div class="splash-cell-v"><em>20</em><small>人</small></div>
+      <div class="splash-cell-n">正社員2 / フル業務委託4 / スポット10 / AI君。</div>
+    </div>
+    <div class="splash-cell">
+      <div class="splash-cell-k">AI Tasks / mo</div>
+      <div class="splash-cell-v"><em>180</em><small>h</small></div>
+      <div class="splash-cell-n">AIに巻き取らせた月次の作業時間。</div>
+    </div>
+    <div class="splash-cell">
+      <div class="splash-cell-k">FY 2026</div>
+      <div class="splash-cell-v">¥<em>3</em><small>億</small></div>
+      <div class="splash-cell-n">今期の目標。コンサル1.5 + 咲縁1.5。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= ACT IV — THE TRUE FACE ========= -->
+<div class="edition-tag"><span>Part IV — The True Face</span></div>
+
+<section class="feature">
+  <div class="ch-head">
+    <div class="ch-sigil">
+      <div class="act">Chapter</div>
+      <div class="num">IV.</div>
+      <div class="cap">The Real · Yuki Saito<br>Private Interview</div>
+    </div>
+    <div>
+      <h2 class="ch-title">強い経営者、の<br><em>意外な素顔</em>。</h2>
+      <div class="ch-subtitle">「自己肯定感は、そんなに高くない」。27歳CEOの、格好つけない自己分析。</div>
+    </div>
+  </div>
+
+  <div class="ch-body">
+    <p>ここまでの話を聞くと、齋藤優輝は「強い経営者」に見えるかもしれない。売上2億の経験。リクルートでの修行。年商1億達成。AI自動化。27歳で20人の組織のトップ。</p>
+
+    <p>でも、本人に聞くと、意外な答えが返ってくる。</p>
+
+    <h3>「優位に立ちたい」という本音</h3>
+
+    <p>「飲み会に行っても、存在が薄い状態でいたくない。同い年の飲み会では、内心『<b>自分の方が上だ</b>』と感じていた。先輩と飲む時は、『<b>3年後には絶対勝つ</b>』と思っていた」</p>
+
+    <p>「自分が優位に立ちたいっていうのが、かなり強かったですね。最近は丸くなったって言われるんですけど——<b>正直に言うと、周りが後輩や同期だから、ちょっと下に見てるから丸くなれてる可能性もある</b>なって。本当に対等な相手だったら、まだ出てくるかもしれない」</p>
+
+    <div class="sidenote">
+      <div class="sidenote-label">What makes him unique</div>
+      <div class="sidenote-body">この率直さが、齋藤優輝という人間の魅力だ。<b>格好つけない。自分の弱さも、ずるさも、言語化して晒す</b>。それができるから、メンバーも本音で話せる組織になっている。</div>
+    </div>
+
+    <h3>カフェに入ると、売上を計算してしまう</h3>
+
+    <p>齋藤の頭の中は、常に数字が走っている。「カフェに入ったら勝手に売上と原価を推定して、この店いくら売り上げてるんだろうって計算するんですよ。最近ポーカーに行ったんですけど、32席あって回転率が2周ぐらいだなって見てたら、平日のデイリー売上が50万ぐらいで……<b>めっちゃ利益率高くない？</b>って」</p>
+
+    <p>この数字感覚は、FUBARのサービスにもそのまま反映されている。「5L分析」というフレームワークは、クライアントのビジネスを集客→リスト化→育成→成約→LTV/リピートの5段階で分解し、どこがボトルネックかを数字で特定する。<b>感覚ではなく、データで改善する</b>。</p>
+
+    <h3>StrengthFinder — 「影響力」の人間</h3>
+
+    <p>自分では「人間関係を作るのが得意」だと思っていた。でもStrengthFinderを受けたら、人間関係構築力は低く、「影響力」が突出していた。「自分は人間関係構築力があまり高いわけじゃなくて、<b>人に影響させる力が高い人間</b>なんだなって気づいた」。</p>
+
+    <div class="broadside">
+      <div class="broadside-q">自己肯定感はそんなに高くない。でも、<br><em>人に影響を与える力</em>はある。だったらそれを、<br>メンバーの成長と、クライアントの成果のために使いたい。</div>
+      <div class="broadside-c">— Saito, on himself</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CREED ========= -->
+<section class="creed">
+  <div class="creed-k">— The Creed · My Three Principles —</div>
+  <h2 class="creed-h">僕がこの会社でやると、<br><em>決めた</em>こと。</h2>
+
+  <div class="creed-lines">
+    <div class="creed-line">
+      <div class="creed-line-n">PRINCIPLE ONE</div>
+      <div class="creed-line-t">「人」で集める組織を、<br>つくる。</div>
+      <div class="creed-line-d">1社目は「お金」で人が集まり、「お金」で崩壊した。だからFUBARでは、<b>「この人と一緒に働きたい」「ここにいると成長できる」</b>——そういう理由で集まるチームを作ると決めた。</div>
+    </div>
+    <div class="creed-line">
+      <div class="creed-line-n">PRINCIPLE TWO</div>
+      <div class="creed-line-t">太く・強く・長く、<br>じっくり成長する。</div>
+      <div class="creed-line-d">革新的な新事業はやらない。<b>伸びると確定している既存事業を、自社のアセットとナレッジで確実に構築する</b>。HRコンサル、人材紹介、マーケ、営業支援——BtoBに何でも提供できる会社へ。</div>
+    </div>
+    <div class="creed-line">
+      <div class="creed-line-n">PRINCIPLE THREE</div>
+      <div class="creed-line-t">2030年、年商10億。<br><em>「絶対に」</em>達成する。</div>
+      <div class="creed-line-d">「『絶対に』という言葉を、あえて使う。<b>一緒に乗ってくれる人に、覚悟と目標を、はっきり伝えたい</b>」。この数字は、目標ではなく約束として掲げている。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CLOSING MANIFESTO ========= -->
+<section class="closing">
+  <div class="closing-inner">
+    <div class="closing-k">— A Manifesto to Future Teammates —</div>
+    <h2 class="closing-h">
+      この船に、<em>一緒に</em>乗ってほしい。
+    </h2>
+    <p class="closing-sub">
+      僕たちは少数精鋭で、一人ひとりの守備範囲がめちゃくちゃ広い。大企業なら3年かかるポジションに、半年で立てる。LINEマーケ × 営業 × AI × コンサル——<b>スキルの掛け算</b>が起きるから、3年後にはどこに行っても食っていける人材になれる。<br><br>
+      泥臭いけど、再現性がある。だから一緒にやる仲間が増えれば増えるほど、<b>全員の戦闘力が上がっていく</b>仕組みになってる。
+    </p>
+    <a href="#" class="closing-cta">齋藤と直接、話す →</a>
+    <div class="closing-sig">— 2026年春 · <b>齋藤 優輝</b></div>
+  </div>
+</section>
+
+<!-- ========= OTHER MEMBERS ========= -->
+<section class="others">
+  <div class="others-h">Other Pages — Meet The Team</div>
+  <div class="others-grid">
+    <a href="kawate-v2.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_kawate.png" alt=""><div><div class="o-card-n">川手 麟太郎</div><div class="o-card-r">PM</div></div></a>
+    <a href="tanaka.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_tanaka.png" alt=""><div><div class="o-card-n">田中 勇冴</div><div class="o-card-r">PM</div></div></a>
+    <a href="takaoka.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_takaoka.png" alt=""><div><div class="o-card-n">高岡 凌世</div><div class="o-card-r">PM</div></div></a>
+    <a href="saito-yoshiki.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yoshiki.png" alt=""><div><div class="o-card-n">齋藤 義輝</div><div class="o-card-r">Division Lead</div></div></a>
+    <a href="saishu.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saishu.png" alt=""><div><div class="o-card-n">最首 翼</div><div class="o-card-r">Director</div></div></a>
+    <a href="ai-v2.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_ai.png" alt="" onerror="this.style.background='#67A671';this.style.display='inline-block'"><div><div class="o-card-n">FUBAR AI君</div><div class="o-card-r">AI PM</div></div></a>
+  </div>
+</section>
+
+<footer class="footer">
+  © 2026 FUBAR inc. — All Articles Inside · Printed in Tokyo
+</footer>
+
+<script>
+// progress
+const prog = document.getElementById('prog');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+  prog.style.width = pct + '%';
+},{passive:true});
+
+// reveal
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:.1, rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.ch-head,.ch-body p,.ch-body h3,.broadside,.sidenote,.ledger-table tr,.splash-cell,.creed-line,.closing-inner > *,.portrait,.portrait-side > *').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+
+</body>
+</html>

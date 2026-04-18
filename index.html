@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Member Stories — A / B プレビュー比較 | FUBAR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a; --bg-2:#111; --panel:#161616; --line:#222; --line-2:#2a2a2a;
+  --ink:#e8e8e8; --ink-dim:#999; --ink-mute:#666;
+  --brand:#67ff9a; --brand-dim:#67A671;
+  --a:#c85449;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --sans:'Inter','Noto Sans JP',sans-serif;
+  --serif:'Shippori Mincho',serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+.wrap{max-width:1680px;margin:0 auto;padding:28px 24px 80px}
+
+/* -------- Header -------- */
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:28px;flex-wrap:wrap}
+.hd-l h1{font-family:var(--serif);font-weight:800;font-size:32px;letter-spacing:-.01em;line-height:1.2}
+.hd-l h1 em{font-style:normal;color:var(--brand)}
+.hd-l p{font-family:var(--mono);font-size:11px;color:var(--ink-mute);letter-spacing:.1em;margin-top:8px;text-transform:uppercase}
+.hd-l p b{color:var(--ink-dim);font-weight:500}
+.hd-r{display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:11px;color:var(--ink-dim);letter-spacing:.1em}
+
+/* -------- Intro / instructions -------- */
+.intro{background:var(--bg-2);border:1px solid var(--line);padding:20px 24px;border-radius:6px;margin-bottom:28px;display:grid;grid-template-columns:1fr 1fr;gap:32px;font-family:var(--mono);font-size:11.5px;line-height:1.9;color:var(--ink-dim);letter-spacing:.02em}
+.intro b{color:var(--ink);font-weight:700}
+.intro em{font-style:normal;color:var(--brand);font-weight:600}
+.intro .lgnd{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.intro .lg{display:inline-flex;align-items:center;gap:8px}
+.intro .lg .b{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--brand)}
+.intro .lg.b .b{background:#eee}
+
+/* -------- Member tabs (horizontal) -------- */
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tab{padding:12px 18px;background:var(--bg-2);border:1px solid var(--line-2);color:#bbb;cursor:pointer;transition:all .15s;font-family:inherit;border-radius:5px;min-width:120px;text-align:left;position:relative}
+.tab:hover{border-color:var(--brand);color:#fff}
+.tab.active{background:var(--brand);color:#061;border-color:var(--brand)}
+.tab .n{font-weight:800;font-size:14px;letter-spacing:.01em;display:block}
+.tab .r{font-family:var(--mono);font-size:9.5px;opacity:.75;letter-spacing:.15em;margin-top:2px;font-weight:500;text-transform:uppercase;display:block}
+.tab .dot{position:absolute;top:8px;right:10px;width:6px;height:6px;border-radius:50%;background:var(--brand-dim);opacity:0}
+.tab.active .dot{opacity:0;display:none}
+
+/* -------- Compare toolbar -------- */
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:16px;flex-wrap:wrap}
+.current{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.005em}
+.current em{font-style:normal;color:var(--brand);font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.1em;margin-left:12px;padding:3px 8px;background:rgba(103,255,154,.1);border-radius:3px;vertical-align:middle}
+.current small{color:var(--ink-dim);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;margin-left:10px}
+
+.ctrls{display:flex;gap:8px;align-items:center;font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);letter-spacing:.1em;text-transform:uppercase}
+.ctrls .grp{display:flex;background:var(--bg-2);border:1px solid var(--line-2);border-radius:5px;overflow:hidden}
+.ctrls button{padding:8px 14px;background:transparent;border:0;color:#bbb;font-size:10.5px;cursor:pointer;font-family:inherit;letter-spacing:.1em;font-weight:600;text-transform:uppercase;border-right:1px solid var(--line)}
+.ctrls button:last-child{border-right:0}
+.ctrls button:hover{color:#fff;background:#1c1c1c}
+.ctrls button.on{background:var(--brand);color:#061}
+
+/* -------- Compare grid -------- */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+body[data-view="stack"] .cmp{grid-template-columns:1fr}
+
+.pane{background:var(--bg-2);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.pane-hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.pane-l{display:flex;align-items:center;gap:12px}
+.pane-badge{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.15em;padding:4px 10px;border-radius:3px}
+.pane-badge.a{background:rgba(255,255,255,.08);color:#ddd}
+.pane-badge.b{background:rgba(103,255,154,.15);color:var(--brand)}
+.pane-t{font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:-.005em}
+.pane-t small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--ink-mute);font-weight:500;letter-spacing:.15em;margin-top:2px;text-transform:uppercase}
+.pane-r{display:flex;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+.pane-r a{color:var(--ink-mute);padding:5px 10px;border:1px solid var(--line-2);border-radius:3px;transition:all .15s;font-weight:600;text-transform:uppercase}
+.pane-r a:hover{color:var(--brand);border-color:var(--brand)}
+
+.pane iframe{width:100%;border:0;background:#fff;display:block;flex:1}
+
+body[data-h="m"] .pane iframe{height:720px}
+body[data-h="l"] .pane iframe{height:1000px}
+body[data-h="xl"] .pane iframe{height:1600px}
+
+/* loading skel */
+.pane iframe{min-height:400px}
+
+/* footer */
+.ft{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:24px;font-family:var(--mono);font-size:10.5px;color:var(--ink-mute);letter-spacing:.1em;flex-wrap:wrap}
+.ft-keys{display:flex;gap:16px;flex-wrap:wrap}
+.ft-keys kbd{display:inline-block;padding:3px 8px;border:1px solid var(--line-2);border-radius:3px;background:var(--bg-2);color:var(--ink-dim);font-family:var(--mono);font-size:10px;margin-right:4px}
+
+/* Share block */
+.share{margin:28px 0;background:linear-gradient(135deg, #0f1a14 0%, #0a0a0a 100%);border:1px solid rgba(103,255,154,.25);border-radius:6px;padding:24px 28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.share-l{font-family:var(--sans)}
+.share-l h3{font-family:var(--serif);font-size:18px;font-weight:700;margin-bottom:6px}
+.share-l h3 em{font-style:normal;color:var(--brand)}
+.share-l p{font-family:var(--mono);font-size:11px;color:var(--ink-dim);line-height:1.8;letter-spacing:.02em}
+.share-l p b{color:var(--ink);font-weight:700}
+.share-r{display:flex;gap:10px;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;background:var(--brand);color:#061;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.15em;border-radius:4px;transition:all .2s;border:0;cursor:pointer;text-transform:uppercase}
+.share-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(103,255,154,.3)}
+.share-btn.g{background:#fff;color:#111}
+.share-btn svg{width:14px;height:14px}
+
+@media (max-width:1100px){
+  .cmp{grid-template-columns:1fr}
+  .intro{grid-template-columns:1fr;gap:14px}
+  .share{grid-template-columns:1fr}
+  .hd{align-items:flex-start}
+}
+</style>
+</head>
+<body data-h="m" data-view="split">
+
+<div class="wrap">
+
+  <!-- ========== HEADER ========== -->
+  <header class="hd">
+    <div class="hd-l">
+      <h1>Member Stories — <em>A / B 比較</em>プレビュー</h1>
+      <p><b>7名 × 2パターン = 全14ページ</b> · シンプル記事型(A) vs シネマティック型(B)</p>
+    </div>
+    <div class="hd-r">
+      FBR-PREVIEW-2026.04.18 · INTERNAL
+    </div>
+  </header>
+
+  <!-- ========== INTRO / Instructions ========== -->
+  <section class="intro">
+    <div>
+      <b style="color:var(--brand);font-family:var(--mono);font-size:10px;letter-spacing:.2em">— HOW TO USE</b><br>
+      <b>① メンバーを選ぶ</b> → 下のタブからメンバーを選択<br>
+      <b>② 左右で見比べる</b> → 左 = <em>A案 (シンプル記事型)</em> / 右 = <em>B案 (シネマティック型)</em><br>
+      <b>③ フィードバック</b> → どちらが好きか、どこが良い/悪いか、メンバー全員に聞く
+    </div>
+    <div>
+      <b style="color:var(--brand);font-family:var(--mono);font-size:10px;letter-spacing:.2em">— 2つのアプローチ</b><br>
+      <b>A (シンプル)</b> — 読みやすさ優先・普通のインタビュー記事UIで統一感あり・短時間で読める<br>
+      <b>B (シネマ)</b> — 一人ひとりに全く違う世界観・読み物として強い・印象に残る・7人見ると疲れるかも
+    </div>
+  </section>
+
+  <!-- ========== MEMBER TABS ========== -->
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-m="saito">     <span class="n">齋藤 優輝</span>  <span class="r">CEO · №01</span></button>
+    <button class="tab"        data-m="kawate">    <span class="n">川手 麟太郎</span> <span class="r">PM · №02</span></button>
+    <button class="tab"        data-m="tanaka">    <span class="n">田中 勇冴</span>  <span class="r">PM · №03</span></button>
+    <button class="tab"        data-m="takaoka">   <span class="n">高岡 凌世</span>  <span class="r">PM · №04</span></button>
+    <button class="tab"        data-m="yoshiki">   <span class="n">齋藤 義輝</span>  <span class="r">Div. Lead · №05</span></button>
+    <button class="tab"        data-m="saishu">    <span class="n">最首 翼</span>    <span class="r">Director · №06</span></button>
+    <button class="tab"        data-m="ai">        <span class="n">FUBAR AI君</span> <span class="r">AI PM · №07</span></button>
+  </nav>
+
+  <!-- ========== TOOLBAR ========== -->
+  <div class="toolbar">
+    <div class="current" id="current">
+      齋藤 優輝 <em>CEO</em> <small>№01 / 7</small>
+    </div>
+    <div class="ctrls">
+      <span>VIEW</span>
+      <div class="grp" id="vctrl">
+        <button data-v="split" class="on">SPLIT 左右</button>
+        <button data-v="stack">STACK 上下</button>
+      </div>
+      <span style="margin-left:10px">HEIGHT</span>
+      <div class="grp" id="hctrl">
+        <button data-h="m" class="on">M</button>
+        <button data-h="l">L</button>
+        <button data-h="xl">XL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== COMPARE PANES ========== -->
+  <section class="cmp" id="cmp">
+    <div class="pane">
+      <div class="pane-hd">
+        <div class="pane-l">
+          <span class="pane-badge a">A</span>
+          <div class="pane-t">シンプル記事型<small>Editorial · Unified Template</small></div>
+        </div>
+        <div class="pane-r">
+          <a id="a-open" href="saito.html" target="_blank">OPEN ↗</a>
+        </div>
+      </div>
+      <iframe id="a-frame" src="saito.html" title="A案 — シンプル記事型" loading="lazy"></iframe>
+    </div>
+    <div class="pane">
+      <div class="pane-hd">
+        <div class="pane-l">
+          <span class="pane-badge b">B</span>
+          <div class="pane-t">シネマティック型<small>Cinematic · Per-member World</small></div>
+        </div>
+        <div class="pane-r">
+          <a id="b-open" href="saito-v2.html" target="_blank">OPEN ↗</a>
+        </div>
+      </div>
+      <iframe id="b-frame" src="saito-v2.html" title="B案 — シネマティック型" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- ========== SHARE ========== -->
+  <section class="share">
+    <div class="share-l">
+      <h3>このページ自体を、<em>メンバー全員に共有</em>して意見をもらおう</h3>
+      <p>URLを共有すると、<b>全員が同じプレビューページで全14パターンを見比べられます</b>。GitHub Pages / Netlify 等にアップロードすれば、<b>公開URLで共有可能</b>。</p>
+    </div>
+    <div class="share-r">
+      <button class="share-btn" id="copy-url">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        URLをコピー
+      </button>
+      <a class="share-btn g" href="#" target="_blank" id="github-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.2.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>
+        GitHub にアップ
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="ft">
+    <div class="ft-keys">
+      <span><kbd>←</kbd><kbd>→</kbd> メンバー切替</span>
+      <span><kbd>S</kbd> SPLIT / STACK</span>
+      <span><kbd>A</kbd> A案のみ</span>
+      <span><kbd>B</kbd> B案のみ</span>
+    </div>
+    <div>© 2026 FUBAR · MEMBER STORIES A/B TEST</div>
+  </footer>
+
+</div>
+
+<script>
+const MEMBERS = [
+  {k:'saito',   name:'齋藤 優輝',   role:'CEO',         n:1, a:'saito.html',         b:'saito-v2.html'},
+  {k:'kawate',  name:'川手 麟太郎', role:'PM',          n:2, a:'kawate.html',        b:'kawate-v2.html'},
+  {k:'tanaka',  name:'田中 勇冴',   role:'PM',          n:3, a:'tanaka.html',        b:'tanaka-v3.html'},
+  {k:'takaoka', name:'高岡 凌世',   role:'PM',          n:4, a:'takaoka.html',       b:'takaoka-v3.html'},
+  {k:'yoshiki', name:'齋藤 義輝',   role:'Div. Lead',   n:5, a:'saito-yoshiki.html', b:'saito-yoshiki-v2.html'},
+  {k:'saishu',  name:'最首 翼',     role:'Director',    n:6, a:'saishu.html',        b:'saishu.html'},
+  {k:'ai',      name:'FUBAR AI君',  role:'AI PM',       n:7, a:'ai.html',            b:'ai-v2.html'},
+];
+
+const $ = q => document.querySelector(q);
+const $$ = q => document.querySelectorAll(q);
+const aFrame = $('#a-frame'), bFrame = $('#b-frame');
+const aOpen  = $('#a-open'),  bOpen  = $('#b-open');
+
+function pick(k){
+  const m = MEMBERS.find(x=>x.k===k) || MEMBERS[0];
+  aFrame.src = m.a; bFrame.src = m.b;
+  aOpen.href = m.a; bOpen.href = m.b;
+  $('#current').innerHTML = `${m.name} <em>${m.role}</em> <small>№${String(m.n).padStart(2,'0')} / 7</small>`;
+  $$('.tab').forEach(t=>t.classList.toggle('active', t.dataset.m===k));
+  try{ history.replaceState(null,'', '#'+k) }catch(e){}
+  // note: saishu currently has no v2 — show the same file on both sides, with a gentle hint
+  if(m.k==='saishu'){
+    // overlay note in B pane header
+    document.querySelector('.pane:nth-child(2) .pane-t small').textContent = 'B案 作成予定 (現在はA案を表示)';
+  } else {
+    document.querySelector('.pane:nth-child(2) .pane-t small').textContent = 'Cinematic · Per-member World';
+  }
+}
+
+$$('.tab').forEach(t=>t.addEventListener('click',()=>pick(t.dataset.m)));
+
+// view & height controls
+$$('#vctrl button').forEach(b=>b.addEventListener('click',()=>{
+  $$('#vctrl button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.body.dataset.view = b.dataset.v;
+}));
+$$('#hctrl button').forEach(b=>b.addEventListener('click',()=>{
+  $$('#hctrl button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.body.dataset.h = b.dataset.h;
+}));
+
+// keyboard
+document.addEventListener('keydown',e=>{
+  if(['INPUT','TEXTAREA'].includes(e.target.tagName)) return;
+  const active = $$('.tab').values ? [...$$('.tab')].findIndex(t=>t.classList.contains('active')) : 0;
+  if(e.key==='ArrowLeft'){ pick(MEMBERS[(active-1+7)%7].k); }
+  else if(e.key==='ArrowRight'){ pick(MEMBERS[(active+1)%7].k); }
+  else if(e.key==='s' || e.key==='S'){ const cur = document.body.dataset.view==='split'?'stack':'split'; document.body.dataset.view=cur; $$('#vctrl button').forEach(b=>b.classList.toggle('on', b.dataset.v===cur)); }
+});
+
+// copy URL
+$('#copy-url').addEventListener('click',async ()=>{
+  try{
+    await navigator.clipboard.writeText(location.href);
+    const btn = $('#copy-url');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✓ コピー完了';
+    setTimeout(()=>{btn.innerHTML=orig}, 1500);
+  }catch(e){ alert(location.href) }
+});
+
+// init from hash
+const h = (location.hash||'').replace('#','');
+if(MEMBERS.find(m=>m.k===h)) pick(h); else pick('saito');
+</script>
+
+</body>
+</html>

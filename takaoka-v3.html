@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>TAKAOKA — Spring 2026 Issue №04 | FUBAR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4ede0;           /* magazine paper cream */
+  --paper-2:#ebe1cd;
+  --paper-3:#e2d5bb;
+  --paper-dark:#2a241c;
+  --ink:#1a1612;
+  --ink-2:#3d362b;
+  --ink-3:#6e6454;
+  --mute:#a39883;
+  --rule:#bfb39a;
+  --rose:#c25a4a;            /* magazine red */
+  --rose-soft:#d8a494;
+  --gold:#a68549;
+  --sage:#768c6b;
+
+  --serif-d:'Cormorant Garamond',serif;
+  --serif-j:'Shippori Mincho',serif;
+  --sans:'Noto Sans JP',sans-serif;
+  --mono:'Inter',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.9;overflow-x:hidden}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(0,0,0,.04) 1px, transparent 1px),
+    radial-gradient(circle at 80% 60%, rgba(0,0,0,.03) 1px, transparent 1px),
+    radial-gradient(circle at 45% 80%, rgba(0,0,0,.04) 1px, transparent 1px);
+  background-size:3px 3px, 5px 5px, 7px 7px;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:0;left:0;height:2px;background:var(--rose);z-index:200;width:0%;transition:width .1s}
+
+/* ============================================== */
+/* 1. COVER — magazine front cover                */
+/* ============================================== */
+.cover{position:relative;min-height:100vh;max-width:1600px;margin:0 auto;padding:0;overflow:hidden;background:var(--paper)}
+.cover-frame{position:relative;margin:24px;border:1px solid var(--ink);min-height:calc(100vh - 48px);padding:28px 36px;display:grid;grid-template-rows:auto 1fr auto}
+
+/* cover header — masthead */
+.cover-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:24px;border-bottom:1px solid var(--ink);padding-bottom:14px}
+.cover-top-l{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
+.cover-top-l b{font-weight:700}
+.cover-top-r{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;text-align:right;color:var(--ink)}
+.cover-masthead{text-align:center;font-family:var(--serif-d);font-weight:400;font-size:88px;letter-spacing:.02em;line-height:1;font-style:italic;color:var(--ink)}
+.cover-masthead .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--rose);vertical-align:super;margin-left:4px}
+
+/* cover body — portrait + big title */
+.cover-body{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:stretch;padding:32px 0}
+.cover-left{display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:2}
+.cover-issue{font-family:var(--mono);font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--rose);font-weight:600;margin-bottom:24px}
+.cover-title{font-family:var(--serif-d);font-weight:300;font-size:clamp(64px,8.6vw,148px);line-height:.86;letter-spacing:-.02em;color:var(--ink);font-style:italic}
+.cover-title em{font-style:normal;font-weight:500;color:var(--rose);display:inline-block}
+.cover-title .and{font-family:var(--serif-d);font-style:italic;font-weight:300;color:var(--gold)}
+.cover-jp{font-family:var(--serif-j);font-weight:700;font-size:26px;letter-spacing:.02em;line-height:1.7;margin-top:32px;color:var(--ink);max-width:460px}
+.cover-jp .mk{background:linear-gradient(transparent 60%, var(--rose-soft) 60%);padding:0 2px}
+
+.cover-cuetag{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;background:var(--rose);color:var(--paper);font-family:var(--mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;font-weight:600;width:fit-content;margin-top:24px}
+.cover-cuetag::before{content:'●';font-size:8px}
+
+/* cover portrait */
+.cover-right{position:relative}
+.cover-photo{position:relative;width:100%;height:100%;min-height:560px;background:var(--paper-2);overflow:hidden}
+.cover-photo img{width:100%;height:100%;object-fit:cover;filter:contrast(1.03) saturate(.88) sepia(.08)}
+.cover-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 65%,rgba(244,237,224,.1) 100%)}
+.cover-photo-name{position:absolute;right:-8px;top:28px;padding:8px 12px;background:var(--paper);font-family:var(--mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;font-weight:600;color:var(--ink);border:1px solid var(--ink)}
+
+/* cover-lines — teaser list */
+.cover-lines{position:absolute;left:0;bottom:0;display:grid;gap:14px;z-index:3}
+.cover-line{display:flex;align-items:baseline;gap:14px;max-width:360px}
+.cover-line-n{font-family:var(--serif-d);font-style:italic;font-weight:400;font-size:26px;color:var(--rose);line-height:1;min-width:32px}
+.cover-line-t{font-family:var(--serif-j);font-weight:600;font-size:14px;line-height:1.5;color:var(--ink);letter-spacing:.01em}
+.cover-line-t em{font-style:normal;color:var(--rose);font-weight:700}
+
+/* cover-right-teasers — stickers */
+.cover-sticker{position:absolute;z-index:3;font-family:var(--mono);text-transform:uppercase;font-weight:700;text-align:center}
+.sticker-1{top:-14px;right:40px;background:var(--rose);color:var(--paper);padding:16px 18px;font-size:10px;letter-spacing:.2em;line-height:1.5;transform:rotate(4deg);border-radius:50%;width:100px;height:100px;display:flex;align-items:center;justify-content:center}
+.sticker-2{bottom:32px;right:-14px;background:var(--ink);color:var(--paper);padding:12px 18px;font-size:11px;letter-spacing:.2em;transform:rotate(-3deg)}
+.sticker-2 big{display:block;font-family:var(--serif-d);font-style:italic;font-size:26px;letter-spacing:0;font-weight:400;margin-bottom:2px;text-transform:none}
+
+/* cover footer — barcode + price */
+.cover-bot{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding-top:18px;border-top:1px solid var(--ink)}
+.cover-bot-l{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.cover-bot-r{display:flex;gap:14px;align-items:end}
+.barcode{display:flex;gap:1.5px;height:36px;align-items:end}
+.barcode span{width:2px;background:var(--ink)}
+.barcode span:nth-child(odd){height:100%}
+.barcode span:nth-child(2n){height:80%;width:1.5px}
+.barcode span:nth-child(3n){width:3px}
+.barcode span:nth-child(4n){height:90%;width:1px}
+.barcode span:nth-child(5n){width:2.5px;height:70%}
+.barcode-num{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink);margin-top:4px}
+.price{text-align:right;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink)}
+.price b{display:block;font-family:var(--serif-d);font-style:italic;font-weight:400;font-size:22px;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:2px}
+
+/* ============================================== */
+/* 2. CONTENTS — index page                        */
+/* ============================================== */
+.contents{max-width:1440px;margin:40px auto;padding:80px 64px;background:var(--paper);position:relative}
+.contents-folio{font-family:var(--mono);font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px;display:flex;justify-content:space-between}
+.contents-h{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:end;margin-bottom:48px;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+.contents-title{font-family:var(--serif-d);font-weight:400;font-size:108px;line-height:.9;font-style:italic;color:var(--ink);letter-spacing:-.02em}
+.contents-title .amp{color:var(--rose)}
+.contents-sub{font-family:var(--serif-j);font-weight:500;font-size:14px;line-height:1.9;color:var(--ink-2);max-width:320px;padding-bottom:14px}
+.contents-date{font-family:var(--mono);font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink);font-weight:600;padding-bottom:16px;text-align:right;line-height:1.8}
+
+.contents-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px 64px}
+.toc-section{border-top:1px solid var(--rule);padding-top:12px}
+.toc-section-k{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);font-weight:600;margin-bottom:16px}
+.toc-item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px dashed var(--rule);transition:background .3s}
+.toc-item:hover{background:var(--paper-2)}
+.toc-num{font-family:var(--serif-d);font-style:italic;font-weight:400;font-size:26px;color:var(--rose);line-height:1}
+.toc-info{min-width:0}
+.toc-t{font-family:var(--serif-j);font-weight:700;font-size:16px;color:var(--ink);line-height:1.4;margin-bottom:4px}
+.toc-t em{font-style:normal;color:var(--rose)}
+.toc-sub{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.toc-page{font-family:var(--serif-d);font-style:italic;font-weight:500;font-size:22px;color:var(--ink);line-height:1}
+
+.contents-foot{margin-top:40px;padding-top:20px;border-top:2px solid var(--ink);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.contents-ed{font-family:var(--serif-j);font-weight:500;font-size:13px;color:var(--ink-2);line-height:1.9;max-width:640px;text-wrap:pretty}
+.contents-ed b{color:var(--rose);font-weight:700}
+.contents-sig{font-family:var(--serif-d);font-style:italic;font-weight:400;font-size:20px;color:var(--ink-3)}
+
+/* ============================================== */
+/* Page header helper                              */
+/* ============================================== */
+.page{max-width:1440px;margin:0 auto;padding:80px 64px;position:relative}
+.page-folio{display:grid;grid-template-columns:1fr 1fr;font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-3);margin-bottom:24px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.page-folio-r{text-align:right}
+
+.pg-head{margin:24px 0 48px}
+.pg-num{font-family:var(--mono);font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--rose);font-weight:700;margin-bottom:12px}
+.pg-kicker{font-family:var(--serif-d);font-style:italic;font-weight:300;font-size:72px;line-height:.95;color:var(--ink);letter-spacing:-.015em;margin-bottom:8px}
+.pg-kicker em{font-style:normal;font-weight:500;color:var(--rose)}
+.pg-jp{font-family:var(--serif-j);font-weight:700;font-size:28px;letter-spacing:.02em;line-height:1.5;color:var(--ink-2);max-width:800px;text-wrap:balance}
+.pg-jp em{font-style:normal;color:var(--rose)}
+.pg-lead{font-family:var(--serif-j);font-weight:400;font-size:15px;line-height:2.1;color:var(--ink-3);max-width:720px;margin-top:20px;text-wrap:pretty}
+.pg-lead b{color:var(--ink);font-weight:700}
+
+/* ============================================== */
+/* 3. FEATURE — TAKAOKA 50 QUESTIONS               */
+/* ============================================== */
+.q-section{background:var(--paper-2);padding:80px 64px;max-width:1440px;margin:40px auto}
+.q-section .pg-folio{border-bottom-color:var(--mute)}
+.q-intro{margin:32px 0 40px;display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:end}
+.q-note{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);line-height:2}
+.q-note b{color:var(--rose)}
+
+.q-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px}
+.qa{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.qa-n{font-family:var(--serif-d);font-style:italic;font-weight:500;font-size:32px;color:var(--rose);line-height:1;min-width:44px}
+.qa-q{font-family:var(--serif-j);font-weight:700;font-size:14px;color:var(--ink);line-height:1.6;margin-bottom:8px}
+.qa-a{font-family:var(--serif-j);font-weight:400;font-size:14px;color:var(--ink-2);line-height:1.9;text-wrap:pretty}
+.qa-a em{font-style:normal;font-weight:700;color:var(--ink);border-bottom:1.5px solid var(--rose-soft);padding-bottom:1px}
+.qa-a b{font-weight:700;color:var(--ink)}
+
+/* ============================================== */
+/* 4. FEATURE — A DAY IN THE LIFE                  */
+/* ============================================== */
+.day{background:var(--ink);color:var(--paper);max-width:1440px;margin:40px auto;padding:80px 64px;position:relative;overflow:hidden}
+.day::before{content:'';position:absolute;inset:0;background:
+  radial-gradient(circle at 80% 20%, rgba(194,90,74,.08) 0%, transparent 50%),
+  radial-gradient(circle at 20% 80%, rgba(118,140,107,.06) 0%, transparent 50%);
+  pointer-events:none}
+.day > *{position:relative;z-index:2}
+.day .page-folio{color:var(--rose-soft);border-bottom-color:rgba(255,255,255,.15)}
+.day .pg-num{color:var(--rose-soft)}
+.day .pg-kicker{color:var(--paper)}
+.day .pg-jp{color:var(--paper)}
+.day .pg-lead{color:rgba(244,237,224,.7)}
+.day .pg-lead b{color:var(--paper)}
+
+.day-grid{display:grid;grid-template-columns:220px 1fr;gap:0;margin-top:40px;position:relative}
+.day-grid::before{content:'';position:absolute;left:220px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.2)}
+.day-row{display:contents}
+.day-time{font-family:var(--serif-d);font-style:italic;font-weight:400;font-size:34px;line-height:1;color:var(--rose-soft);padding:24px 32px 24px 0;text-align:right;border-bottom:1px solid rgba(255,255,255,.1);position:relative}
+.day-time::after{content:'';position:absolute;right:-5px;top:30px;width:9px;height:9px;border-radius:50%;background:var(--rose);border:2px solid var(--ink)}
+.day-time small{font-family:var(--mono);font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:block;margin-top:4px;font-weight:500}
+.day-body{padding:24px 0 24px 40px;border-bottom:1px solid rgba(255,255,255,.1)}
+.day-act{font-family:var(--serif-j);font-weight:700;font-size:18px;color:var(--paper);line-height:1.5;margin-bottom:8px}
+.day-act em{font-style:normal;color:var(--rose-soft)}
+.day-desc{font-family:var(--serif-j);font-weight:400;font-size:13px;color:rgba(244,237,224,.65);line-height:2;max-width:620px}
+.day-desc b{color:var(--paper);font-weight:700}
+.day-tag{display:inline-block;padding:3px 8px;background:rgba(194,90,74,.2);color:var(--rose-soft);font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-top:10px;border:1px solid rgba(194,90,74,.3)}
+
+/* ============================================== */
+/* 5. BIG PULL — full-bleed quote                  */
+/* ============================================== */
+.bigpull{max-width:1440px;margin:80px auto;padding:100px 64px;background:var(--paper);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);position:relative}
+.bigpull::before{content:'"';position:absolute;top:20px;left:48px;font-family:var(--serif-d);font-size:220px;font-style:italic;font-weight:400;color:var(--rose);opacity:.4;line-height:1}
+.bigpull-inner{max-width:1100px;margin:0 auto;text-align:center;position:relative;z-index:2}
+.bigpull-k{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);font-weight:600;margin-bottom:20px}
+.bigpull-q{font-family:var(--serif-d);font-weight:400;font-style:italic;font-size:clamp(40px,6vw,82px);line-height:1.15;color:var(--ink);letter-spacing:-.015em;text-wrap:balance;margin-bottom:24px}
+.bigpull-q em{font-style:normal;font-weight:600;color:var(--rose)}
+.bigpull-jp{font-family:var(--serif-j);font-weight:700;font-size:22px;line-height:1.8;color:var(--ink-2);text-wrap:balance;max-width:780px;margin:0 auto}
+.bigpull-cite{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-3);margin-top:32px;font-weight:500}
+
+/* ============================================== */
+/* 6. FEATURE — THE 5L (武器ページ)                  */
+/* ============================================== */
+.weapons{max-width:1440px;margin:40px auto;padding:80px 64px;background:var(--paper-2);position:relative}
+.weapons-hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:24px;align-items:center}
+.weapons-hero-l{}
+.weapons-hero-r{}
+.weapons-label{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.weapons-label::before{content:'';width:32px;height:1px;background:var(--rose)}
+.weapons-title{font-family:var(--serif-d);font-weight:300;font-style:italic;font-size:94px;line-height:.9;color:var(--ink);letter-spacing:-.02em;margin-bottom:16px}
+.weapons-title em{font-style:normal;color:var(--rose);font-weight:500}
+.weapons-jp{font-family:var(--serif-j);font-weight:700;font-size:20px;line-height:1.8;color:var(--ink);margin-bottom:20px;text-wrap:pretty}
+.weapons-lead{font-family:var(--serif-j);font-weight:400;font-size:14px;line-height:2.1;color:var(--ink-2);text-wrap:pretty}
+.weapons-lead b{font-weight:700;color:var(--ink)}
+
+.weapons-spec{background:var(--paper);border:1px solid var(--ink);padding:32px;position:relative}
+.weapons-spec::before{content:'';position:absolute;top:8px;left:8px;right:8px;bottom:8px;border:1px solid var(--rule);pointer-events:none}
+.weapons-spec-h{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.weapons-spec-l{font-family:var(--mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.weapons-spec-r{font-family:var(--serif-d);font-style:italic;font-size:22px;color:var(--rose);font-weight:500}
+.wspec-list{display:grid;gap:2px}
+.wspec{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:baseline;padding:10px 0}
+.wspec + .wspec{border-top:1px dashed var(--rule)}
+.wspec-n{font-family:var(--serif-d);font-style:italic;font-weight:500;font-size:22px;color:var(--rose);line-height:1}
+.wspec-t{font-family:var(--serif-j);font-weight:700;font-size:14px;color:var(--ink);line-height:1.4}
+.wspec-t small{display:block;font-family:var(--sans);font-weight:400;font-size:11px;color:var(--ink-3);margin-top:2px;letter-spacing:.05em}
+.wspec-v{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);font-weight:600;padding:3px 8px;border:1px solid var(--ink);white-space:nowrap}
+
+/* case study — bottom */
+.weapons-case{margin-top:64px;display:grid;grid-template-columns:1fr 2fr;gap:48px;padding-top:32px;border-top:2px solid var(--ink)}
+.weapons-case-k{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);font-weight:700;margin-bottom:16px}
+.weapons-case-t{font-family:var(--serif-j);font-weight:700;font-size:24px;line-height:1.5;color:var(--ink);margin-bottom:16px;letter-spacing:-.005em}
+.weapons-case-t em{font-style:normal;color:var(--rose)}
+.weapons-case-body{font-family:var(--serif-j);font-weight:400;font-size:15px;line-height:2.1;color:var(--ink-2);text-wrap:pretty}
+.weapons-case-body p + p{margin-top:14px}
+.weapons-case-body b{font-weight:700;color:var(--ink)}
+
+/* ============================================== */
+/* 7. NUMBERS — infographic spread                 */
+/* ============================================== */
+.numbers{max-width:1440px;margin:40px auto;padding:80px 64px;background:var(--paper);position:relative}
+.num-big{display:grid;grid-template-columns:3fr 2fr;gap:48px;margin-top:32px;align-items:center;padding:40px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.num-big-l{}
+.num-big-kick{font-family:var(--mono);font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--rose);font-weight:700;margin-bottom:14px}
+.num-big-v{font-family:var(--serif-d);font-style:italic;font-weight:300;font-size:clamp(120px,20vw,280px);line-height:.82;color:var(--ink);letter-spacing:-.04em}
+.num-big-v em{font-style:normal;font-weight:500;color:var(--rose)}
+.num-big-u{font-family:var(--serif-j);font-weight:500;font-size:22px;color:var(--ink-3);margin-top:8px}
+.num-big-r{font-family:var(--serif-j);font-weight:500;font-size:17px;line-height:2;color:var(--ink-2);text-wrap:pretty}
+.num-big-r b{font-weight:700;color:var(--ink)}
+
+.num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:48px;background:var(--rule)}
+.num-cell{background:var(--paper);padding:28px 22px;text-align:left;position:relative}
+.num-cell-k{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:16px;display:flex;align-items:baseline;gap:8px}
+.num-cell-k::before{content:attr(data-n);color:var(--rose);font-family:var(--serif-d);font-style:italic;font-size:18px;font-weight:500;letter-spacing:0}
+.num-cell-v{font-family:var(--serif-d);font-style:italic;font-weight:400;font-size:62px;line-height:.9;color:var(--ink);letter-spacing:-.02em;margin-bottom:8px}
+.num-cell-v em{font-style:italic;color:var(--rose);font-weight:500}
+.num-cell-v small{font-family:var(--sans);font-size:13px;color:var(--ink-3);margin-left:4px;font-style:normal;font-weight:500;letter-spacing:.02em}
+.num-cell-d{font-family:var(--serif-j);font-weight:400;font-size:12px;color:var(--ink-3);line-height:1.8}
+
+/* ============================================== */
+/* 8. EDITOR'S LETTER — closing                    */
+/* ============================================== */
+.letter{max-width:1440px;margin:40px auto 0;padding:120px 64px;background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.letter::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%, rgba(194,90,74,.12) 0%, transparent 60%);
+  pointer-events:none}
+.letter > *{position:relative;z-index:2}
+.letter-frame{max-width:1000px;margin:0 auto;border:1px solid rgba(244,237,224,.2);padding:64px}
+.letter-k{font-family:var(--mono);font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--rose-soft);font-weight:600;margin-bottom:28px;text-align:center}
+.letter-h{font-family:var(--serif-d);font-style:italic;font-weight:300;font-size:clamp(56px,7.5vw,108px);line-height:1;letter-spacing:-.02em;color:var(--paper);text-align:center;margin-bottom:16px}
+.letter-h em{font-style:normal;color:var(--rose-soft);font-weight:500}
+.letter-jp{font-family:var(--serif-j);font-weight:700;font-size:24px;line-height:1.7;color:var(--paper);text-align:center;margin-bottom:40px;text-wrap:balance}
+.letter-body{font-family:var(--serif-j);font-weight:400;font-size:15.5px;line-height:2.3;color:rgba(244,237,224,.82);text-wrap:pretty;max-width:680px;margin:0 auto;padding:32px 0;border-top:1px solid rgba(244,237,224,.15);border-bottom:1px solid rgba(244,237,224,.15)}
+.letter-body p + p{margin-top:18px}
+.letter-body b{color:var(--paper);font-weight:700}
+
+.letter-cta{text-align:center;margin-top:40px}
+.letter-btn{display:inline-flex;align-items:center;gap:14px;padding:20px 56px;background:var(--rose);color:var(--paper);font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.25em;text-transform:uppercase;transition:all .3s}
+.letter-btn:hover{transform:translate(4px,-4px);box-shadow:-4px 4px 0 rgba(194,90,74,.4)}
+
+.letter-sig{margin-top:48px;text-align:center;font-family:var(--serif-d);font-style:italic;font-size:20px;color:var(--rose-soft);font-weight:400;letter-spacing:.01em}
+.letter-sig b{font-family:var(--serif-j);font-style:normal;color:var(--paper);font-weight:700;margin-left:10px}
+
+/* ============================================== */
+/* 9. NEXT ISSUE — other members                   */
+/* ============================================== */
+.next{max-width:1440px;margin:40px auto;padding:80px 64px;background:var(--paper)}
+.next-h{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:end;padding-bottom:20px;border-bottom:2px solid var(--ink);margin-bottom:40px}
+.next-title{font-family:var(--serif-d);font-style:italic;font-weight:300;font-size:82px;line-height:.9;color:var(--ink);letter-spacing:-.02em}
+.next-title em{font-style:normal;color:var(--rose);font-weight:500}
+.next-sub{font-family:var(--serif-j);font-weight:500;font-size:13px;line-height:1.9;color:var(--ink-3);padding-bottom:12px}
+.next-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.next-card{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:16px;background:var(--paper-2);border:1px solid var(--rule);transition:all .3s;min-width:0}
+.next-card:hover{background:var(--paper-3);transform:translate(3px,-3px);box-shadow:-3px 3px 0 rgba(26,22,18,.15)}
+.next-card img{width:56px;height:56px;border-radius:50%;object-fit:cover;filter:sepia(.1) contrast(1.05)}
+.next-card-i{min-width:0}
+.next-card-n{font-family:var(--serif-j);font-weight:700;font-size:15px;color:var(--ink);margin-bottom:2px}
+.next-card-r{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.next-card-a{font-family:var(--serif-d);font-style:italic;font-size:22px;color:var(--rose);font-weight:500}
+
+.footer{padding:28px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.25em;text-transform:uppercase}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .9s, transform .9s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .cover-frame{padding:18px 20px;margin:12px}
+  .cover-masthead{font-size:48px}
+  .cover-body{grid-template-columns:1fr;gap:24px}
+  .cover-photo{min-height:380px}
+  .cover-title{font-size:60px}
+  .cover-jp{font-size:18px}
+  .cover-lines{position:static;margin-top:24px}
+  .cover-sticker{position:static;display:inline-block;margin:8px 8px 0 0}
+  .sticker-1{border-radius:0;width:auto;height:auto;transform:none}
+
+  .contents{padding:48px 20px}
+  .contents-h{grid-template-columns:1fr;gap:16px}
+  .contents-title{font-size:52px}
+  .contents-grid{grid-template-columns:1fr;gap:32px}
+
+  .page{padding:48px 20px}
+  .pg-kicker{font-size:44px}
+  .pg-jp{font-size:20px}
+
+  .q-section{padding:48px 20px}
+  .q-grid{grid-template-columns:1fr;gap:0 0}
+  .q-intro{grid-template-columns:1fr;gap:16px}
+
+  .day{padding:48px 20px}
+  .day-grid{grid-template-columns:1fr}
+  .day-grid::before{display:none}
+  .day-time{padding:16px 0 4px;text-align:left;border-bottom:none;font-size:28px}
+  .day-time::after{display:none}
+  .day-body{padding:0 0 16px}
+
+  .bigpull{padding:64px 20px}
+  .bigpull-q{font-size:32px}
+  .bigpull-jp{font-size:17px}
+
+  .weapons{padding:48px 20px}
+  .weapons-hero{grid-template-columns:1fr;gap:32px}
+  .weapons-title{font-size:52px}
+  .weapons-spec{padding:22px}
+  .weapons-case{grid-template-columns:1fr;gap:24px}
+
+  .numbers{padding:48px 20px}
+  .num-big{grid-template-columns:1fr;gap:16px}
+  .num-big-v{font-size:120px}
+  .num-grid{grid-template-columns:1fr 1fr}
+
+  .letter{padding:64px 20px}
+  .letter-frame{padding:32px 20px}
+  .letter-h{font-size:42px}
+  .letter-jp{font-size:18px}
+
+  .next{padding:48px 20px}
+  .next-h{grid-template-columns:1fr;gap:12px}
+  .next-title{font-size:44px}
+  .next-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<!-- ============================================ -->
+<!-- 1. COVER                                      -->
+<!-- ============================================ -->
+<section class="cover">
+  <div class="cover-frame">
+    <header class="cover-top">
+      <div class="cover-top-l"><b>FUBAR</b> Editorial · № 04</div>
+      <div class="cover-top-c"></div>
+      <div class="cover-top-r">Spring 2026 · ¥0 Career Feature</div>
+    </header>
+
+    <div class="cover-body">
+      <div class="cover-left">
+        <div>
+          <div class="cover-issue">THE RYOSEI TAKAOKA ISSUE</div>
+          <h1 class="cover-title">
+            Still<br>
+            <em>becoming</em>,<br>
+            <span class="and">&amp;</span> still<br>
+            <em>growing</em>.
+          </h1>
+          <p class="cover-jp">
+            "<span class="mk">まだまだ</span>"だから、<br>ここが面白い。
+          </p>
+          <div class="cover-cuetag">Cover Story · Portrait of a PM</div>
+        </div>
+
+        <div class="cover-lines">
+          <div class="cover-line"><span class="cover-line-n">i.</span><span class="cover-line-t">時給<em>1,500円</em>の自分を、<em>10,000円</em>まで運ぶ話。</span></div>
+          <div class="cover-line"><span class="cover-line-n">ii.</span><span class="cover-line-t">地方在住、リモート、そして<em>結婚</em>。</span></div>
+          <div class="cover-line"><span class="cover-line-n">iii.</span><span class="cover-line-t">入社半年で、<em>11案件のPM</em>に。</span></div>
+        </div>
+      </div>
+
+      <div class="cover-right">
+        <div class="cover-photo">
+          <span class="cover-photo-name">Takaoka Ryosei — PM</span>
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_takaoka.png" alt="高岡 凌世">
+        </div>
+        <div class="cover-sticker sticker-1">NEW<br>ISSUE<br>04</div>
+        <div class="cover-sticker sticker-2">50 Q&amp;A Inside · <big>a day with TAKAOKA</big></div>
+      </div>
+    </div>
+
+    <footer class="cover-bot">
+      <div class="cover-bot-l">
+        特集 / 高岡 凌世 · プロジェクトマネージャー ／ 地方在住、リモート、新婚、11案件 —— 等身大のPMの1ヶ月を、まるごと誌面化。
+      </div>
+      <div class="cover-bot-r">
+        <div>
+          <div class="barcode"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="barcode-num">4 971234 560044</div>
+        </div>
+        <div class="price">Vol.04 TAKAOKA<b>Spring '26</b></div>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 2. CONTENTS                                   -->
+<!-- ============================================ -->
+<section class="contents">
+  <div class="contents-folio"><span>FUBAR Editorial — Spring 2026</span><span>P. 002 / 003</span></div>
+
+  <div class="contents-h">
+    <div class="contents-title">Contents<span class="amp">.</span></div>
+    <div class="contents-sub">26歳、地方在住、新婚、PM。<br>『高岡 凌世』という一人の人間を、雑誌一冊ぶんかけて誌面化した、特集号。</div>
+    <div class="contents-date">
+      Issue № 04<br>
+      Spring 2026<br>
+      April Edition
+    </div>
+  </div>
+
+  <div class="contents-grid">
+    <div class="toc-section">
+      <div class="toc-section-k">— Part I · Portrait</div>
+      <a href="#q50" class="toc-item">
+        <span class="toc-num">01.</span>
+        <div class="toc-info">
+          <div class="toc-t">TAKAOKA, in <em>50 questions</em>.</div>
+          <div class="toc-sub">26 Q&amp;A · 自己紹介も、自己分析も、全部ここに。</div>
+        </div>
+        <span class="toc-page">006</span>
+      </a>
+      <a href="#day" class="toc-item">
+        <span class="toc-num">02.</span>
+        <div class="toc-info">
+          <div class="toc-t">A day in <em>the life of a PM</em>.</div>
+          <div class="toc-sub">06:30 — 23:00 · 平均的な火曜日の、完全タイムテーブル。</div>
+        </div>
+        <span class="toc-page">018</span>
+      </a>
+      <a href="#pull" class="toc-item">
+        <span class="toc-num">03.</span>
+        <div class="toc-info">
+          <div class="toc-t">The <em>one line</em> that changed everything.</div>
+          <div class="toc-sub">Quote · 齋藤の一言を、彼はこう受け取った。</div>
+        </div>
+        <span class="toc-page">024</span>
+      </a>
+    </div>
+
+    <div class="toc-section">
+      <div class="toc-section-k">— Part II · The Work</div>
+      <a href="#weapons" class="toc-item">
+        <span class="toc-num">04.</span>
+        <div class="toc-info">
+          <div class="toc-t">The <em>weapon</em>: 5L framework.</div>
+          <div class="toc-sub">Feature · 毎日使っている武器を、スペックで紹介。</div>
+        </div>
+        <span class="toc-page">028</span>
+      </a>
+      <a href="#numbers" class="toc-item">
+        <span class="toc-num">05.</span>
+        <div class="toc-info">
+          <div class="toc-t">The month, <em>in numbers</em>.</div>
+          <div class="toc-sub">Infographic · 数字で読む、TAKAOKAの1ヶ月。</div>
+        </div>
+        <span class="toc-page">034</span>
+      </a>
+      <a href="#letter" class="toc-item">
+        <span class="toc-num">06.</span>
+        <div class="toc-info">
+          <div class="toc-t">Editor's letter to <em>the next one</em>.</div>
+          <div class="toc-sub">Closing · 次に入ってくる誰かへの、編集部からの手紙。</div>
+        </div>
+        <span class="toc-page">040</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="contents-foot">
+    <div class="contents-ed">
+      <b>EDITOR'S NOTE —</b> この号の主役は、入社半年で11案件のPMに抜擢された26歳。「まだまだ、だからこそ」が口癖の彼を、装飾ではなく構造そのもので捉えるため、今号は『50問のQ&amp;A』と『1日密着』を軸に誌面化しました。読み終えたとき、あなたの中に "TAKAOKA" の輪郭が残っていますように。
+    </div>
+    <div class="contents-sig">— FUBAR Editors.</div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 3. FEATURE — 50 QUESTIONS                     -->
+<!-- ============================================ -->
+<section class="q-section" id="q50">
+  <div class="page-folio"><span>Feature № 01 · 50 Questions</span><span class="page-folio-r">P. 006 / 017</span></div>
+
+  <div class="pg-head">
+    <div class="pg-num">— Feature No.01</div>
+    <h2 class="pg-kicker">TAKAOKA, in <em>26 questions</em>.</h2>
+    <p class="pg-jp">そもそも、<em>この人</em>、<br>どんな人なんですか？</p>
+  </div>
+
+  <div class="q-intro">
+    <div class="pg-lead">
+      履歴書にも、面談にも出てこない、<b>TAKAOKA RYOSEI という人間そのもの</b>。<br>
+      答えは全て本人の口から。装飾なし、ワンテイク。<br>読み終わる頃には、たぶん彼と一度話した気になっています。
+    </div>
+    <div class="q-note">
+      <b>Q.01 — Q.26</b><br>
+      Interview · 2026.03.28<br>
+      Location · Remote, from 群馬
+    </div>
+  </div>
+
+  <div class="q-grid">
+    <div class="qa"><span class="qa-n">01.</span><div><div class="qa-q">自己紹介を一行で。</div><div class="qa-a">地方在住、リモート、新婚、<em>26歳のPM</em>。そして"まだまだ"な人間です。</div></div></div>
+    <div class="qa"><span class="qa-n">02.</span><div><div class="qa-q">今、何案件抱えてますか？</div><div class="qa-a"><em>11案件</em>です。PMに昇格したのが今年の1月で、そこからずっと同時進行で回してます。</div></div></div>
+    <div class="qa"><span class="qa-n">03.</span><div><div class="qa-q">入社からPMまで、どれくらい？</div><div class="qa-a"><em>半年</em>です。2025年7月入社、2026年1月にPM昇格。自分でもちょっとびっくりしました。</div></div></div>
+    <div class="qa"><span class="qa-n">04.</span><div><div class="qa-q">前職は？</div><div class="qa-a">ディレクションの仕事をしてました。間に立つ仕事ですね。自分で手を動かすわけじゃないけど、<b>自分がいないと回らない</b>っていう感覚はそこで掴みました。</div></div></div>
+    <div class="qa"><span class="qa-n">05.</span><div><div class="qa-q">転職のきっかけは？</div><div class="qa-a">自分の時給を計算したら<em>1,500円</em>だった。コンビニとほぼ同じで、正直ショックで。</div></div></div>
+    <div class="qa"><span class="qa-n">06.</span><div><div class="qa-q">どこまで上げたい？</div><div class="qa-a">コンサル帯の<em>8,000〜10,000円</em>まで。3年以内には行きたいです。</div></div></div>
+    <div class="qa"><span class="qa-n">07.</span><div><div class="qa-q">FUBARを知ったときの第一印象。</div><div class="qa-a">『<b>LINEマーケの会社？ ニッチだな</b>』でした。今思うと、何も理解してなかったですね。</div></div></div>
+    <div class="qa"><span class="qa-n">08.</span><div><div class="qa-q">印象が変わった瞬間は？</div><div class="qa-a">齋藤さんから<em>"5L分析"</em>の話を聞いたとき。「ああ、これは配信代行じゃなくてコンサルだ」って。</div></div></div>
+    <div class="qa"><span class="qa-n">09.</span><div><div class="qa-q">入社の決め手は？</div><div class="qa-a">「<b>自分が求めてた"上流"の仕事が、ここにある</b>」って直感的に思ったこと。迷いはなかったです。</div></div></div>
+    <div class="qa"><span class="qa-n">10.</span><div><div class="qa-q">今日、一番長く担当してる案件は？</div><div class="qa-a"><em>マネトレ大学</em>さん。投資・マネーリテラシーの教育事業。30〜50代、年収高めで、NISA経験者。動機づけが一番難しい層です。</div></div></div>
+    <div class="qa"><span class="qa-n">11.</span><div><div class="qa-q">逆に一番神経使う案件は？</div><div class="qa-a"><em>DIOクリニックのサイトリニューアル</em>。医療系は表現規制が厳しくて、一言一言が命取り。知らなかったことだらけでした。</div></div></div>
+    <div class="qa"><span class="qa-n">12.</span><div><div class="qa-q">月に何件くらい書く？</div><div class="qa-a">LINE配信コピー、<em>月670件</em>。バナー制作ディレクションが<em>30件</em>。これを11案件ぶん、ですね。</div></div></div>
+    <div class="qa"><span class="qa-n">13.</span><div><div class="qa-q">今、自分の課題は？</div><div class="qa-a">PMとディレクターの切り替え。『<em>予熱管理</em>』ができてないんです。フライパン、温めとかなきゃいけないのに。</div></div></div>
+    <div class="qa"><span class="qa-n">14.</span><div><div class="qa-q">"予熱管理"って？</div><div class="qa-a">朝の段階で「今日の前半はPM脳、後半はディレクター脳」って決めておくこと。それをせずに始めるから、どっちも中途半端になるんですよね。</div></div></div>
+    <div class="qa"><span class="qa-n">15.</span><div><div class="qa-q">自分の強みは？</div><div class="qa-a"><em>素直さ</em>。カッコつけて『わかってます』って言わない。わからないことは素直にわからないって言う。結果、成長スピードが速くなる。</div></div></div>
+    <div class="qa"><span class="qa-n">16.</span><div><div class="qa-q">自分の弱みは？</div><div class="qa-a"><em>全体感の把握</em>。11案件、まだ全部を同時に見切れてない瞬間がある。目の前のタスクに引っ張られちゃう。</div></div></div>
+    <div class="qa"><span class="qa-n">17.</span><div><div class="qa-q">最近一番嬉しかった仕事は？</div><div class="qa-a">ある案件で、開封率は高いのにCVが出なかったんです。5Lで分析したら<b>LPのフォームが長すぎ</b>てた。出口を短くしたら一気に刺さった。</div></div></div>
+    <div class="qa"><span class="qa-n">18.</span><div><div class="qa-q">齋藤さんから一番心に残った言葉は？</div><div class="qa-a">『<em>高岡くん、粘ったね。この粘りが大事なんだよ</em>』。3ヶ月CVR改善に粘ったときに言われた。短期じゃなくプロセスを見てくれる人なんだって確信した瞬間。</div></div></div>
+    <div class="qa"><span class="qa-n">19.</span><div><div class="qa-q">AI君とは、どう付き合ってる？</div><div class="qa-a">下書きは任せて、文脈調整は自分。<em>作業じゃなくて思考に時間を使える</em>ようになった感覚です。</div></div></div>
+    <div class="qa"><span class="qa-n">20.</span><div><div class="qa-q">リモートでの朝のルーティンは？</div><div class="qa-a">起きて、顔洗って、着替えて、コーヒー入れて、PCの前。この<em>順番</em>が、僕のスイッチなんです。</div></div></div>
+    <div class="qa"><span class="qa-n">21.</span><div><div class="qa-q">Slackで大事にしてることは？</div><div class="qa-a">文末に<em>温度感</em>を入れること。『お疲れ様です！』とか『助かりました！』とか。テキスト、放っておくと冷たくなる。</div></div></div>
+    <div class="qa"><span class="qa-n">22.</span><div><div class="qa-q">FUBARを一言で表すと？</div><div class="qa-a">『<em>泥臭く、でも再現性をもって</em>』。カッコよさじゃなくて、成果のために愚直に、かつ仕組みに落とす。</div></div></div>
+    <div class="qa"><span class="qa-n">23.</span><div><div class="qa-q">結婚して変わったことは？</div><div class="qa-a">『<em>自分だけの人生じゃない</em>』という意識。パートナーを幸せにするためにも、もっと稼ぐ、もっと伸びる、と明確になった。</div></div></div>
+    <div class="qa"><span class="qa-n">24.</span><div><div class="qa-q">次の目標は？</div><div class="qa-a"><em>東京</em>へ行くこと。FUBARの本拠地で、メンバーと毎日顔を合わせて仕事したい。</div></div></div>
+    <div class="qa"><span class="qa-n">25.</span><div><div class="qa-q">5年後、どうなってたい？</div><div class="qa-a">担当クライアントが軒並み伸びていて、『<em>FUBARに頼んでよかった</em>』って言われてる状態。それだけです。</div></div></div>
+    <div class="qa"><span class="qa-n">26.</span><div><div class="qa-q">これから入るかもしれない人へ、一言。</div><div class="qa-a">楽な会社じゃないです。でも、<em>楽な会社の5年より、FUBARの1年のほうが濃い</em>。僕はそう信じてます。</div></div></div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 4. A DAY IN THE LIFE                          -->
+<!-- ============================================ -->
+<section class="day" id="day">
+  <div class="page-folio"><span>Feature № 02 · A Day in the Life</span><span class="page-folio-r">P. 018 / 023</span></div>
+
+  <div class="pg-head">
+    <div class="pg-num">— Feature No.02</div>
+    <h2 class="pg-kicker">A day <em>with</em> Takaoka.</h2>
+    <p class="pg-jp">平均的な火曜日の、<em>完全</em>タイムテーブル。</p>
+    <p class="pg-lead">地方在住、リモート、11案件のPM——彼の1日は<b>06:30に始まり、23:00に閉じる</b>。その間に起きていることの全部を、時系列で追った。</p>
+  </div>
+
+  <div class="day-grid">
+    <div class="day-row">
+      <div class="day-time">06:30<small>Wake up</small></div>
+      <div class="day-body">
+        <div class="day-act">起床 → <em>5ステップのスイッチ儀式</em>。</div>
+        <div class="day-desc">起きて、顔洗って、着替えて、コーヒー入れて、PCの前に座る。<b>この順番が崩れると、1日も崩れる</b>。リモートで働く上で、自分に課した最低限のルール。</div>
+        <span class="day-tag">Routine</span>
+      </div>
+    </div>
+    <div class="day-row">
+      <div class="day-time">07:00<small>Brief</small></div>
+      <div class="day-body">
+        <div class="day-act">Slack未読チェック / <em>今日の予熱セット</em>。</div>
+        <div class="day-desc">深夜帯のクライアント反応、他PMの動き、AI君の夜間ログを一気に目通し。"今日の前半はPMモード、後半はディレクターモード"——と<b>自分でモードを宣言してから</b>、業務に入る。</div>
+      </div>
+    </div>
+    <div class="day-row">
+      <div class="day-time">08:30<small>Deep work</small></div>
+      <div class="day-body">
+        <div class="day-act">マネトレ大学の<em>配信企画レビュー</em>。</div>
+        <div class="day-desc">30〜50代・年収高め・NISA経験者に刺す配信。この層、一番難しい。<b>「ある程度できてる」と思ってる人をどう動機づけるか</b>——5LのL3（育成）を中心に、訴求軸をローテーションで組み立てる。</div>
+        <span class="day-tag">Client A · マネトレ大学</span>
+      </div>
+    </div>
+    <div class="day-row">
+      <div class="day-time">10:00<small>Client MTG</small></div>
+      <div class="day-body">
+        <div class="day-act">DIOクリニック定例。<em>表現規制との格闘</em>。</div>
+        <div class="day-desc">ビフォーアフターの写真ルール、効果訴求の表現制限。医療系は一言が命取り。<b>ガイドラインを踏まないコピー設計</b>を、クライアントの法務担当と一緒に詰める。</div>
+        <span class="day-tag">Client B · DIOクリニック</span>
+      </div>
+    </div>
+    <div class="day-row">
+      <div class="day-time">12:30<small>Lunch</small></div>
+      <div class="day-body">
+        <div class="day-act">昼食 / <em>思考のオフを意識的に作る</em>。</div>
+        <div class="day-desc">PC閉じる。スマホも見ない。15分でいいから空白を作らないと、午後が"惰性モード"になる。<b>PMの質は、この15分にかかっている</b>、と本気で思う。</div>
+      </div>
+    </div>
+    <div class="day-row">
+      <div class="day-time">13:30<small>Direction</small></div>
+      <div class="day-body">
+        <div class="day-act"><em>ディレクターモード</em>へ切り替え。</div>
+        <div class="day-desc">バナー30件分の素材発注、デザイナーへのフィードバック、社内レビュー。<b>「素材依頼が1日遅れると全体が3日ずれる」</b>——PMの自分が、いちばん先手を打たなきゃいけない時間帯。</div>
+        <span class="day-tag">11 Projects</span>
+      </div>
+    </div>
+    <div class="day-row">
+      <div class="day-time">16:00<small>Review</small></div>
+      <div class="day-body">
+        <div class="day-act">配信結果を<em>5Lに落とす</em>。</div>
+        <div class="day-desc">今日の配信、どこのLで刺さった？ どこで漏れた？ L1の母数が足りないのか、L4の出口が詰まってるのか。<b>数字を5Lの枠組みで仕分ける</b>——この習慣が、PMとしての判断速度を決めている。</div>
+      </div>
+    </div>
+    <div class="day-row">
+      <div class="day-time">18:00<small>Team</small></div>
+      <div class="day-body">
+        <div class="day-act">社内シェア / <em>温度感を乗せたSlack</em>。</div>
+        <div class="day-desc">他PMへのナレッジ共有、お礼、感謝、気づき。<b>『お疲れ様です！』『助かりました！』</b>——小さい温度を、意識的に文末に乗せる。これが地味にチーム全体の空気を作る。</div>
+        <span class="day-tag">Culture</span>
+      </div>
+    </div>
+    <div class="day-row">
+      <div class="day-time">20:00<small>Dinner</small></div>
+      <div class="day-body">
+        <div class="day-act">夕食 / <em>パートナーの時間</em>。</div>
+        <div class="day-desc">3月に結婚したばかり。<b>『自分だけの人生じゃない』</b>という感覚が、モチベーションの芯になってる。ここは絶対に仕事を持ち込まない。</div>
+      </div>
+    </div>
+    <div class="day-row">
+      <div class="day-time">22:00<small>Solo study</small></div>
+      <div class="day-body">
+        <div class="day-act"><em>1日の復習</em>と、小さなインプット。</div>
+        <div class="day-desc">齋藤さんがSlackに流した知見、他PMの成功パターン、AI君のアウトプットログ。<b>「1人で経験するより、何倍も速く成長できる」</b>のは、この時間があるから。</div>
+        <span class="day-tag">Input</span>
+      </div>
+    </div>
+    <div class="day-row">
+      <div class="day-time">23:00<small>End</small></div>
+      <div class="day-body">
+        <div class="day-act">就寝 / <em>明日の予熱を、今、仕込む</em>。</div>
+        <div class="day-desc">明日最初に触るタスクだけ、<b>今のうちにピン止め</b>しておく。朝の自分への、夜の自分からの贈り物。フライパンを温めておく——それが"予熱管理"。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 5. BIG PULL                                   -->
+<!-- ============================================ -->
+<section class="bigpull" id="pull">
+  <div class="page-folio" style="color:var(--ink-3);border-color:var(--rule)"><span>Feature № 03 · The One Line</span><span class="page-folio-r">P. 024 / 027</span></div>
+  <div class="bigpull-inner">
+    <div class="bigpull-k">— The one line that changed everything</div>
+    <blockquote class="bigpull-q">
+      "High&nbsp;<em>kun</em>,<br>you <em>held on</em>."
+    </blockquote>
+    <p class="bigpull-jp">
+      『高岡くん、<em>粘ったね</em>。<br>この粘りが、大事なんだよ』
+    </p>
+    <div class="bigpull-cite">— CEO 齋藤の、CVR改善3ヶ月目に投げられた、一言。</div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 6. WEAPONS — 5L SPECSHEET                     -->
+<!-- ============================================ -->
+<section class="weapons" id="weapons">
+  <div class="page-folio"><span>Feature № 04 · The Weapon</span><span class="page-folio-r">P. 028 / 033</span></div>
+
+  <div class="pg-head">
+    <div class="pg-num">— Feature No.04 · Gear of a PM</div>
+  </div>
+
+  <div class="weapons-hero">
+    <div class="weapons-hero-l">
+      <div class="weapons-label">The Framework · 毎日の武器</div>
+      <h2 class="weapons-title">The <em>5L</em><br>Framework.</h2>
+      <p class="weapons-jp">集客から<em>LTV</em>まで、<br>クライアントを"通しで"見る目。</p>
+      <p class="weapons-lead">
+        「LINEの配信代行」ではない。<b>ビジネスをファネル全体で捉え、ボトルネックを特定し、構造から解く</b>——これが、高岡が毎日使っている武器。入社半年の彼がPMに昇格した理由も、結局ここに尽きる。
+      </p>
+    </div>
+    <div class="weapons-spec">
+      <div class="weapons-spec-h">
+        <div class="weapons-spec-l">Spec Sheet · 5L Breakdown</div>
+        <div class="weapons-spec-r">L1 → L5</div>
+      </div>
+      <div class="wspec-list">
+        <div class="wspec"><span class="wspec-n">L1.</span><span class="wspec-t">集客<small>/ Lead Acquisition — 友だち追加の絶対数</small></span><span class="wspec-v">母数</span></div>
+        <div class="wspec"><span class="wspec-n">L2.</span><span class="wspec-t">リスト化<small>/ List Building — 属性データを取る</small></span><span class="wspec-v">準備</span></div>
+        <div class="wspec"><span class="wspec-n">L3.</span><span class="wspec-t">育成<small>/ Lead Nurturing — 訴求軸のローテーション</small></span><span class="wspec-v">温度</span></div>
+        <div class="wspec"><span class="wspec-n">L4.</span><span class="wspec-t">成約<small>/ Landing &amp; CV — LP・フォーム設計</small></span><span class="wspec-v">出口</span></div>
+        <div class="wspec"><span class="wspec-n">L5.</span><span class="wspec-t">LTV<small>/ Lifetime Value — リピートと継続関係</small></span><span class="wspec-v">継続</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="weapons-case">
+    <div>
+      <div class="weapons-case-k">— Case Study · 5Lで掴んだ構造</div>
+      <div class="weapons-case-t">開封率は高いのに、<em>CVが出ない</em>。<br>以前なら配信を書き直していた。</div>
+    </div>
+    <div class="weapons-case-body">
+      <p>「5Lで分析してみたら、問題は<b>L4（成約）の導線</b>だったんです。LINEの配信文自体は悪くなくて、その先の<b>LPのフォームが長すぎて離脱</b>してた。配信文をいくら改善しても、出口がボトルネックだったら意味がない」</p>
+      <p>配信側の打ち手ではなく、LP側のフォーム短縮を提案。<b>3ヶ月後、CVRは2倍</b>に。齋藤はこの粘りをこう評した——『この粘りが、大事なんだよ』。</p>
+      <p>「結局、5Lが身についたから、こういう<b>構造的な視点</b>が持てるようになった。これが、PMとしての自分の、一番の成長です」</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 7. NUMBERS                                    -->
+<!-- ============================================ -->
+<section class="numbers" id="numbers">
+  <div class="page-folio"><span>Feature № 05 · By the Numbers</span><span class="page-folio-r">P. 034 / 039</span></div>
+
+  <div class="pg-head">
+    <div class="pg-num">— Feature No.05 · Infographic</div>
+    <h2 class="pg-kicker">The month, <em>in numbers</em>.</h2>
+    <p class="pg-jp">数字で読む、<em>TAKAOKAの1ヶ月</em>。</p>
+  </div>
+
+  <div class="num-big">
+    <div class="num-big-l">
+      <div class="num-big-kick">— Headline Figure · 月間アウトプット</div>
+      <div class="num-big-v"><em>670</em></div>
+      <div class="num-big-u">本 / LINE配信コピー · per month</div>
+    </div>
+    <div class="num-big-r">
+      11案件ぶんの配信コピーを<b>月670本</b>、同時に管理している。<br><br>
+      AI君が下書きを生成し、高岡が<b>クライアントの文脈に合わせて調整</b>する。<b>作業</b>はAIに、<b>思考</b>は人間に——その分業が、この数字を現実にしている。
+    </div>
+  </div>
+
+  <div class="num-grid">
+    <div class="num-cell">
+      <div class="num-cell-k" data-n="01">Banner Direction</div>
+      <div class="num-cell-v"><em>30</em><small>件/月</small></div>
+      <div class="num-cell-d">ディレクション起点で制作チームへ。<b>素材の出しが1日遅れると全体が3日ずれる</b>——起点として先手を打つ。</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-cell-k" data-n="02">Simultaneous</div>
+      <div class="num-cell-v"><em>11</em><small>案件</small></div>
+      <div class="num-cell-d">11の異なる業界、11のルール、11の言語。<b>毎日、11の世界を同時に回している</b>。</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-cell-k" data-n="03">Time to PM</div>
+      <div class="num-cell-v"><em>6</em><small>ヶ月でPM</small></div>
+      <div class="num-cell-d">2025年7月入社 → 2026年1月にPM昇格。<b>標準キャリアを半分以下で走破</b>した。</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-cell-k" data-n="04">Hourly Target</div>
+      <div class="num-cell-v"><em>¥1.5k → ¥10k</em></div>
+      <div class="num-cell-d">自己分析した現在の時給と、コンサル帯の目標時給。<b>この距離を埋める3年</b>が、今、始まっている。</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-cell-k" data-n="05">CVR Improved</div>
+      <div class="num-cell-v"><em>×2.0</em><small>/ 3ヶ月</small></div>
+      <div class="num-cell-d">粘って粘って、3ヶ月かけてCVRを2倍に。『粘りが大事なんだよ』という齋藤の一言が生まれた案件。</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-cell-k" data-n="06">Age</div>
+      <div class="num-cell-v"><em>26</em><small>歳</small></div>
+      <div class="num-cell-d">地方在住、リモート、2026年3月に結婚。<b>"まだまだ"な26歳</b>、だからこそ伸びしろしかない。</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-cell-k" data-n="07">Remote Base</div>
+      <div class="num-cell-v"><em>1</em><small>拠点</small></div>
+      <div class="num-cell-d">地方のデスクから、東京のクライアント11社を回す。<b>次は東京へ</b>——それが、彼の次の座標。</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-cell-k" data-n="08">FUBAR Tenure</div>
+      <div class="num-cell-v"><em>9</em><small>mo.</small></div>
+      <div class="num-cell-d">入社から約9ヶ月。彼いわく『楽な会社の5年より、FUBARの1年のほうが濃い』——その<b>濃度</b>の、9ヶ月ぶん。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 8. EDITOR'S LETTER                            -->
+<!-- ============================================ -->
+<section class="letter" id="letter">
+  <div class="page-folio" style="color:var(--rose-soft);border-color:rgba(255,255,255,.15)"><span>Closing · Editor's Letter</span><span class="page-folio-r">P. 040 / 044</span></div>
+
+  <div class="letter-frame">
+    <div class="letter-k">— To the next one, from Editors —</div>
+    <h2 class="letter-h"><em>Still</em> becoming.<br><em>Still</em> growing.</h2>
+    <p class="letter-jp">"まだまだ"な自分を、<br>認めて、動ける場所。</p>
+
+    <div class="letter-body">
+      <p>楽な会社じゃない。でも<b>楽な会社の5年</b>より、<b>FUBARの1年</b>のほうが濃い——そう高岡は言い切る。そしてこれは、強がりでも決め台詞でもなく、彼の9ヶ月が現実に証明したことだ。</p>
+      <p>「全体感の把握がまだしきれてない」と素直に言える謙虚さ。「予熱管理ができてないからですかね」と自問できる自己分析力。そして「東京に行きたいです」と迷いなく言えるビジョン。<b>等身大のままで、上に行ける</b>——高岡凌世という人間の魅力は、この3つの同居にある。</p>
+      <p>次にこの号を読んでいるあなたが、<b>"まだまだ"な自分を言い訳ではなく、燃料として使える人</b>なら、きっとここが居場所になる。FUBAR編集部は、そういうあなたを、待っています。</p>
+    </div>
+
+    <div class="letter-cta">
+      <a href="#" class="letter-btn">高岡と、話す →</a>
+    </div>
+
+    <div class="letter-sig">— Spring 2026 ·<b>高岡 凌世</b></div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 9. NEXT ISSUE                                 -->
+<!-- ============================================ -->
+<section class="next">
+  <div class="page-folio"><span>Next Issue · Other Members</span><span class="page-folio-r">P. 045 / 048</span></div>
+  <div class="next-h">
+    <h3 class="next-title">Next <em>issues</em>.</h3>
+    <div class="next-sub">FUBAR Editorial — Other Member Features<br>他メンバーの号は、それぞれ別冊として。</div>
+  </div>
+  <div class="next-grid">
+    <a href="saito-v2.html" class="next-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yuki.png" alt=""><div class="next-card-i"><div class="next-card-n">齋藤 優輝</div><div class="next-card-r">№ 01 · CEO</div></div><div class="next-card-a">→</div></a>
+    <a href="kawate-v2.html" class="next-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_kawate.png" alt=""><div class="next-card-i"><div class="next-card-n">川手 麟太郎</div><div class="next-card-r">№ 02 · PM</div></div><div class="next-card-a">→</div></a>
+    <a href="tanaka-v3.html" class="next-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_tanaka.png" alt=""><div class="next-card-i"><div class="next-card-n">田中 勇冴</div><div class="next-card-r">№ 03 · PM</div></div><div class="next-card-a">→</div></a>
+    <a href="saito-yoshiki.html" class="next-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yoshiki.png" alt=""><div class="next-card-i"><div class="next-card-n">齋藤 義輝</div><div class="next-card-r">№ 05 · Division Lead</div></div><div class="next-card-a">→</div></a>
+    <a href="saishu.html" class="next-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saishu.png" alt=""><div class="next-card-i"><div class="next-card-n">最首 翼</div><div class="next-card-r">№ 06 · Director</div></div><div class="next-card-a">→</div></a>
+    <a href="ai-v2.html" class="next-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_ai.png" alt=""><div class="next-card-i"><div class="next-card-n">FUBAR AI君</div><div class="next-card-r">№ 07 · AI PM</div></div><div class="next-card-a">→</div></a>
+  </div>
+</section>
+
+<footer class="footer">© 2026 FUBAR EDITORIAL — ISSUE № 04 / TAKAOKA RYOSEI / SPRING 2026</footer>
+
+<script>
+const prog=document.getElementById('prog');
+window.addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.pg-head,.qa,.day-row,.bigpull-inner > *,.weapons-hero-l > *,.weapons-spec,.weapons-case > *,.num-big > *,.num-cell,.letter-frame > *,.next-card').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+</body>
+</html>

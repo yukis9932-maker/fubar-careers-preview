@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>齋藤 義輝 インタビュー | 株式会社FUBAR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', 'Noto Sans JP', sans-serif; color: #333; background: #fff; line-height: 1.9; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: #67A671; text-decoration: none; transition: opacity 0.3s; }
+    a:hover { opacity: 0.7; }
+
+    .iv-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .iv-header-logo { font-size: 20px; font-weight: 900; color: #222; letter-spacing: -0.5px; }
+    .iv-header-nav { display: flex; gap: 24px; align-items: center; }
+    .iv-header-nav a { font-size: 13px; font-weight: 500; color: #686868; }
+    .iv-header-nav a:hover { color: #67A671; opacity: 1; }
+
+    .iv-hero { margin-top: 64px; position: relative; height: 520px; overflow: hidden; background: #f5f5f5; }
+    .iv-hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .iv-hero-gradient { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.65) 100%); }
+    .iv-hero-content { position: absolute; bottom: 48px; left: 0; right: 0; padding: 0 48px; max-width: 900px; margin: 0 auto; color: #fff; }
+    .iv-hero-label { display: inline-block; padding: 4px 12px; background: #67A671; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+    .iv-hero-name { font-size: 42px; font-weight: 900; letter-spacing: -1px; margin-bottom: 4px; }
+    .iv-hero-name-en { font-size: 14px; font-weight: 500; opacity: 0.7; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .iv-hero-role { font-size: 15px; font-weight: 500; opacity: 0.85; }
+
+    .iv-article { max-width: 720px; margin: 0 auto; padding: 56px 24px 80px; }
+
+    .iv-lead { font-size: 17px; font-weight: 500; color: #444; line-height: 2; margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid #eee; }
+
+    .iv-chapter { display: flex; align-items: center; gap: 12px; margin: 72px 0 12px; }
+    .iv-chapter-num { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #67A671; text-transform: uppercase; }
+    .iv-chapter-line { flex: 1; height: 1px; background: #eee; }
+
+    .iv-heading { font-size: 22px; font-weight: 900; color: #222; margin: 8px 0 20px; line-height: 1.6; position: relative; padding-left: 20px; }
+    .iv-heading::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 4px; background: #67A671; border-radius: 2px; }
+
+    .iv-subheading { font-size: 18px; font-weight: 700; color: #333; margin: 40px 0 16px; line-height: 1.6; }
+
+    .iv-text { font-size: 15px; color: #444; line-height: 2.1; margin-bottom: 24px; }
+
+    .iv-list { font-size: 15px; color: #444; line-height: 2.1; margin: 0 0 24px 24px; padding-left: 16px; }
+    .iv-list li { margin-bottom: 8px; }
+
+    .iv-quote { margin: 40px 0; padding: 28px 32px; background: #fafafa; border-left: 4px solid #67A671; border-radius: 4px; }
+    .iv-quote p { font-size: 16px; font-weight: 500; color: #333; line-height: 1.9; }
+    .iv-quote cite { display: block; font-size: 13px; color: #999; font-style: normal; margin-top: 12px; }
+
+    .iv-pullquote { margin: 48px 0; padding: 40px; background: #fafafa; border-radius: 16px; position: relative; text-align: center; }
+    .iv-pullquote::before { content: '\2014'; display: block; font-size: 32px; color: #67A671; margin-bottom: 16px; }
+    .iv-pullquote p { font-size: 22px; font-weight: 900; color: #222; line-height: 1.7; }
+    .iv-pullquote cite { display: block; font-size: 13px; color: #999; font-style: normal; margin-top: 16px; }
+
+    .iv-photo { margin: 40px -40px; }
+    .iv-photo img { width: 100%; border-radius: 0; }
+    .iv-photo-caption { font-size: 12px; color: #999; text-align: center; margin-top: 8px; padding: 0 40px; }
+
+    .iv-closing { margin-top: 64px; padding: 48px; background: linear-gradient(135deg, #111 0%, #1a2e1d 100%); border-radius: 16px; color: #fff; }
+    .iv-closing-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #67A671; margin-bottom: 16px; text-transform: uppercase; }
+    .iv-closing-text { font-size: 20px; font-weight: 900; line-height: 1.8; margin-bottom: 24px; }
+    .iv-closing-sub { font-size: 14px; color: #999; line-height: 1.8; }
+
+    .iv-cta { text-align: center; margin-top: 48px; }
+    .iv-cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 48px; background: #67A671; color: #fff; font-size: 15px; font-weight: 700; border-radius: 8px; transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
+    .iv-cta-btn:hover { opacity: 1; transform: translate(4px, -4px); box-shadow: -4px 4px 0 rgba(103,166,113,0.3); }
+
+    .iv-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 64px; padding-top: 48px; border-top: 1px solid #eee; }
+    .iv-nav a { display: block; padding: 20px; border: 1px solid #eee; border-radius: 10px; transition: all 0.3s; }
+    .iv-nav a:hover { border-color: #67A671; opacity: 1; }
+    .iv-nav-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #999; margin-bottom: 8px; text-transform: uppercase; }
+    .iv-nav-name { font-size: 16px; font-weight: 700; color: #222; }
+    .iv-nav-role { font-size: 12px; color: #999; margin-top: 4px; }
+    .iv-nav-next { text-align: right; }
+
+    .iv-others { margin-top: 64px; padding-top: 48px; border-top: 1px solid #eee; }
+    .iv-others-title { font-size: 14px; font-weight: 700; color: #999; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 24px; }
+    .iv-others-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .iv-others-card { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid #eee; border-radius: 10px; transition: all 0.3s; text-decoration: none; color: inherit; }
+    .iv-others-card:hover { border-color: #67A671; opacity: 1; }
+    .iv-others-card img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .iv-others-card-name { font-size: 14px; font-weight: 700; color: #222; }
+    .iv-others-card-role { font-size: 11px; color: #999; }
+
+    .iv-footer { margin-top: 80px; padding: 40px; text-align: center; background: #1a1a1a; }
+    .iv-footer p { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+    @media (max-width: 768px) {
+      .iv-header { padding: 0 20px; }
+      .iv-header-nav { display: none; }
+      .iv-hero { height: 400px; }
+      .iv-hero-content { bottom: 32px; padding: 0 24px; }
+      .iv-hero-name { font-size: 30px; }
+      .iv-heading { font-size: 19px; }
+      .iv-subheading { font-size: 16px; }
+      .iv-pullquote { padding: 28px 20px; }
+      .iv-pullquote p { font-size: 18px; }
+      .iv-photo { margin: 32px -24px; }
+      .iv-closing { padding: 32px 24px; }
+      .iv-closing-text { font-size: 18px; }
+      .iv-nav { grid-template-columns: 1fr; }
+      .iv-others-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="iv-header">
+    <a href="#" class="iv-header-logo">FUBAR.</a>
+    <nav class="iv-header-nav">
+      <a href="#">MEMBER</a>
+      <a href="#">CAREERS</a>
+      <a href="/booking/">カジュアル面談</a>
+    </nav>
+  </header>
+
+  <section class="iv-hero">
+    <!-- TODO PHOTO: 齋藤義輝さんのポートレート写真（落ち着いた雰囲気、ビジネスカジュアル） -->
+    <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yoshiki.png" alt="齋藤 義輝" class="iv-hero-img">
+    <div class="iv-hero-gradient"></div>
+    <div class="iv-hero-content">
+      <div class="iv-hero-label">Member Interview</div>
+      <div class="iv-hero-name">齋藤 義輝</div>
+      <div class="iv-hero-name-en">Yoshiki Saito</div>
+      <div class="iv-hero-role">咲縁事業部責任者</div>
+    </div>
+  </section>
+
+  <article class="iv-article">
+
+    <p class="iv-lead">
+      2025年10月、株式会社咲縁を設立。ゼロから人材紹介事業を立ち上げた齋藤義輝、32歳。「ノウハウもナレッジもゼロからのスタート」と語る彼が、なぜFUBARグループで人材事業を始めたのか。月10〜20件の求職者面談を重ねながら、「縁を咲かせる」というビジョンに込めた想いを聞いた。
+    </p>
+
+    <!-- 第1章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 01</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">過去——「何が本当の問題か」を見抜く思考の原点</h2>
+
+    <p class="iv-text">齋藤義輝の思考には、常に「本質を見極める」という軸がある。</p>
+
+    <p class="iv-text">それは生まれ持ったものというよりも、これまでのキャリアで培われたものだ。さまざまなビジネスシーンを経験する中で、「表面的な問題にとらわれず、根本原因を特定する」という習慣が自然と身についていった。</p>
+
+    <p class="iv-text">「ビジネスって、だいたい問題が起きたときにパニックになるじゃないですか。『あれもこれもうまくいかない』って。でも冷静に見ると、本当の問題って1つか2つなんですよね。そこさえ解決すれば、他の問題も連鎖的に解消されることが多い。だから僕は、まず『何が本当の問題か』を特定することから始めるようにしてます」</p>
+
+    <p class="iv-text">この思考法は、後に咲縁事業を立ち上げる際にも大きな武器になる。人材紹介という業界は、参入障壁が比較的低い反面、差別化が非常に難しい。大手エージェントがひしめく中で、ゼロからスタートする新興企業がどう戦うか。齋藤義輝は、その問いに対して独自の答えを持っていた。</p>
+
+    <div class="iv-quote">
+      <p>「人材紹介って、正直に言うと"人を商品として扱う"ビジネスモデルになりがちなんですよね。求職者をたくさん集めて、企業に紹介して、マッチングしたら手数料をもらう。効率を追求すると、どうしてもそうなる。でも、それって本当にいいことなのかって、ずっと疑問に思ってたんです」</p>
+      <cite>齋藤 義輝</cite>
+    </div>
+
+    <p class="iv-text">その疑問が、後の「咲縁」という事業コンセプトの核になっていく。</p>
+
+    <p class="iv-text">齋藤義輝のバックグラウンドを語る上で欠かせないのが、人との関わり方へのこだわりだ。ビジネスにおいて、数字は大事。効率も大事。だが、それだけでは長続きしない。齋藤義輝は、「人と人の間に立つ」ことの意味を深く理解している人間だった。</p>
+
+    <p class="iv-text">「僕のキャリアを振り返ると、一貫しているのは『誰かの課題を解決する』仕事をしてきたということです。それが商品であれ、サービスであれ、人材であれ、根本は同じ。困っている人がいて、その困りごとを解消する手段を提供する。そのシンプルな構造に、僕は惹かれるんですよね」</p>
+
+    <p class="iv-text">20代の頃、齋藤義輝はさまざまな業種のビジネスに触れてきた。営業、マーケティング、事業開発。一つの会社に長く留まるというよりも、さまざまなフィールドで経験を積むタイプだった。その中で出会った人たちとの「縁」が、後に咲縁事業の礎となる。</p>
+
+    <div class="iv-quote">
+      <p>「20代のとき、仕事で出会った人に『義輝さんって、人の話を聞くのがうまいよね』って言われたことがあるんです。自分ではそんな自覚はなかったんですけど、考えてみれば、相手の話を聞いて、本当に困っていることを見つけて、それに対して何ができるかを考える——そういうことは自然とやってたかもしれません」</p>
+      <cite>齋藤 義輝</cite>
+    </div>
+
+    <p class="iv-text">「聞く力」と「本質を見抜く力」。この2つが、齋藤義輝のキャリアの根幹にある。そしてそれは、人材紹介という仕事において、最も重要なスキルだった。</p>
+
+    <p class="iv-text">30歳を超えたあたりから、齋藤義輝の中で一つの確信が生まれ始めた。「自分は、人と企業を繋ぐ仕事がしたい」。漠然とした想いではなく、自分の強みと市場のニーズが交わるポイントとして、人材紹介に可能性を感じていた。</p>
+
+    <!-- TODO PHOTO: 齋藤義輝さんが面談をしている様子、またはオフィスでの一コマ -->
+
+    <!-- 第2章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 02</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">FUBARとの出会い——たまたまの連絡が、すべての始まりだった</h2>
+
+    <p class="iv-text">齋藤義輝とFUBAR代表・齋藤優輝の付き合いは約5年にわたる。</p>
+
+    <p class="iv-text">長い時間をかけて築かれた信頼関係。それがあったからこそ、咲縁事業は生まれた。</p>
+
+    <p class="iv-text">「優輝さんとの関係は、ビジネスパートナーというよりも、戦友みたいな感覚ですかね。お互いの考え方とか、仕事へのスタンスとか、そういうところで深く共感してる。だから、一緒に事業をやろうって話が出たとき、迷いはなかったです」</p>
+
+    <p class="iv-text">きっかけは、何気ない一本の連絡だった。CEO齋藤優輝は経営合宿の場で、こう振り返っている。「義輝さんがたまたま連絡をくれた。今の咲縁があるのはそこからだ」と。</p>
+
+    <div class="iv-quote">
+      <p>「正直なところ、あの連絡がなかったら咲縁は存在してなかったかもしれません。タイミングって本当に大事で。優輝さんがちょうど事業の多角化を考えてるタイミングで、僕が人材紹介に興味を持ち始めてるタイミングで。その2つが重なったんですよね」</p>
+      <cite>齋藤 義輝</cite>
+    </div>
+
+    <p class="iv-text">FUBARには、コンサル事業で培った500社以上の企業ネットワークがある。LINEマーケティングのクライアントとして関わってきた企業群は、そのまま「人材を求めている企業」のリストでもある。この強力なアセットを活用できることが、咲縁が他のスタートアップ人材紹介会社と決定的に異なるポイントだった。</p>
+
+    <p class="iv-text">「人材紹介をゼロから始めるとき、一番大変なのは『企業との接点を作ること』なんです。求職者を集めることも大変だけど、それ以上に『この人にはこの会社を紹介したい』って思える企業との関係性を構築するのが難しい。そこがFUBARにはすでにある。これは圧倒的なアドバンテージです」</p>
+
+    <p class="iv-text">しかし、齋藤義輝がFUBARグループを選んだ理由は、アセットの話だけではない。</p>
+
+    <p class="iv-text">齋藤義輝が感じたFUBARの魅力は、アセットだけではない。組織の雰囲気、メンバー同士の関係性、そして「失敗を恐れずにチャレンジできる」カルチャー。すべてが、新しい事業を立ち上げるための理想的な土壌だった。</p>
+
+    <p class="iv-text">「スタートアップって、失敗の連続なんです。新しいことをやるから当然失敗する。そのとき、組織がどう反応するかが重要で。FUBARは、失敗を"学び"として共有する文化がある。これは、ゼロから事業を立ち上げる僕にとって、本当にありがたい環境です」</p>
+
+    <p class="iv-text">「優輝さんの会社のビジョンに共感したんです。『人を幸せにする』っていう。ビジネスって究極的にはそこに行き着くと思っていて。お金を稼ぐのは手段であって、目的じゃない。じゃあ目的は何かっていったら、関わる人が幸せになること。そのシンプルな考え方が、僕の中の軸ともぴったり合った」</p>
+
+    <p class="iv-text">設立に至るまでの準備期間も、決して短くはなかった。人材紹介業の仕組み、法規制、市場動向。齋藤義輝は約半年間にわたって徹底的にリサーチを行った。</p>
+
+    <p class="iv-text">「準備期間中に一番やったのは、実際に人材紹介会社で転職した人の話を聞くことでした。良かった経験も、悪かった経験も、全部聞いた。そこから見えてきたのは、"寄り添ってもらえた人"と"数字として扱われた人"の差。前者は転職先で活躍してて、後者は早期離職してるケースが多かった。つまり、面談の質がその後のキャリアを左右してるんです」</p>
+
+    <p class="iv-text">2025年10月、株式会社咲縁を設立。「咲縁」という社名には、「縁を咲かせる」という想いが込められている。人と人の縁、人と企業の縁。その縁が花開くように導く——それが咲縁のミッションだ。</p>
+
+    <div class="iv-pullquote">
+      <p>人材紹介って聞くと、<br>ドライなイメージがあるじゃないですか。<br>でも、縁というものを大切にして、<br>その縁が咲くお手伝いをする</p>
+      <cite>齋藤 義輝</cite>
+    </div>
+
+    <p class="iv-text">設立から半年。齋藤義輝は今、人材紹介の免許取得を目前に控えている。2026年4月に取得予定のこの免許が揃えば、事業は本格的なフェーズに入る。新卒中心（80%）の現在の比率から、中途採用にもシフトし、より幅広い人材ニーズに応えていく計画だ。</p>
+
+    <!-- TODO PHOTO: 「咲縁」のロゴやオフィス環境 -->
+
+    <!-- 第3章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 03</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">今やっていること——ゼロからの事業構築、その泥臭いリアル</h2>
+
+    <p class="iv-text">「何から手をつければいいか、最初はわかんなかったですけどね」</p>
+
+    <p class="iv-text">齋藤義輝は正直にそう語る。事業を立ち上げるということは、すべてを自分で作るということだ。業務フロー、面談プロセス、求人開拓、求職者集客、契約書のテンプレート、報酬設計。一つひとつを手探りで形にしていく日々。</p>
+
+    <p class="iv-text">「ノウハウもナレッジもゼロからスタートする形でした。人材紹介の業界経験があるわけじゃないので、本を読んで、業界の人に話を聞いて、実際に面談をやってみて、失敗して、修正して。その繰り返しです」</p>
+
+    <p class="iv-text">現在、齋藤義輝は月に10〜20件の求職者面談を実施している。一人ひとりの求職者と向き合い、その人の強み、希望、不安を丁寧に聞き取る。そして、FUBARの企業ネットワークから最適な企業を選び、マッチングしていく。</p>
+
+    <div class="iv-quote">
+      <p>「面談って、1時間くらい話すんですけど、最初の15分で大体その人の"本音"が見えるんです。何を言ってるかじゃなくて、何を言ってないか。そこを引き出すのが僕の仕事。履歴書に書いてあることだけじゃわからない、その人の本当の価値を見つけたい」</p>
+      <cite>齋藤 義輝</cite>
+    </div>
+
+    <p class="iv-text">この「言ってないことを聞く」というスキルは、齋藤義輝の最大の武器だ。多くの求職者は、面談の場では「いいこと」を言おうとする。それは自然なことだが、本当のマッチングを実現するためには、表面的な希望だけでなく、その奥にある本音を引き出す必要がある。</p>
+
+    <p class="iv-text">「たとえば、『年収を上げたい』って言う人は多いんですけど、よくよく聞いてみると、本当に求めてるのは年収じゃなくて"認められたい"っていう気持ちだったりするんですよね。今の会社で評価されてないから、年収が低い。年収を上げたいというよりも、自分の仕事を正当に評価してくれる環境が欲しい。そこまで掘り下げないと、本当にその人に合った企業は見つからないです」</p>
+
+    <h3 class="iv-subheading">面談の具体的なプロセス</h3>
+
+    <p class="iv-text">齋藤義輝の面談プロセスは、独自のメソッドに基づいている。ただ聞くだけでなく、相手が自分でも気づいていない可能性を引き出す「発掘型面談」だ。</p>
+
+    <p class="iv-text">「面談は大きく3フェーズに分けてます。最初の20分は"アイスブレイク＋現状把握"。ここでは相手に自由に話してもらう。次の20分が"深掘り"。ここが一番大事で、表面的な希望の裏にある本音を引き出す。最後の20分が"提案"。ヒアリングした内容をもとに、具体的なキャリアの選択肢を提示する」</p>
+
+    <p class="iv-text">深掘りフェーズでは、齋藤義輝ならではの質問テクニックが光る。</p>
+
+    <p class="iv-text">「"なぜ"を3回繰り返すようにしてます。『転職したい理由は？』→『給料を上げたいから』→『なぜ給料を上げたいの？』→『もっと評価されたいから』→『なぜ評価されてないと感じるの？』→『上司が自分の仕事を見てくれてないから』。ここまで来ると、本当の問題は"給料"じゃなくて"マネジメント環境"だってわかる。それなら、給料が高い会社じゃなくて、マネジメントがしっかりしている会社を紹介したほうがいい」</p>
+
+    <div class="iv-quote">
+      <p>「面談で一番嬉しい瞬間は、求職者の方が『自分でも気づいてなかったけど、そういうことかもしれません』って言ってくれたとき。自分の本当の望みに気づけた瞬間って、表情が変わるんですよね。その表情を見るために、この仕事をしてるんだと思います」</p>
+      <cite>齋藤 義輝</cite>
+    </div>
+
+    <h3 class="iv-subheading">「商品にしない」という覚悟</h3>
+
+    <p class="iv-text">咲縁の事業方針の中で、齋藤義輝が最もこだわっているのが「求職者を商品にしない」というスタンスだ。</p>
+
+    <p class="iv-text">人材紹介業界では、求職者を"商品"として扱い、とにかく多くの企業に紹介して、どこかでマッチすればいい——という効率重視のアプローチが少なくない。短期的には売上が立つかもしれないが、求職者にとっても企業にとっても不幸な結果を生みかねない。</p>
+
+    <p class="iv-text">「僕たちは、求職者の方に『納得して選んでほしい』と思ってるんです。だから、無理に転職を勧めることは絶対にしない。今の会社に残ったほうがいいと思えば、そう伝える。それで売上がゼロになったとしても、その方が"縁を咲かせた"ことにはならないから」</p>
+
+    <div class="iv-quote">
+      <p>「正直なところ、事業としてはまだ収益化のフェーズです。毎月の面談数を増やしていかなきゃいけないし、企業との関係構築も進めなきゃいけない。でも、そのプレッシャーのために求職者を"数字"として見るようになったら、咲縁を作った意味がなくなる。そのバランスは常に意識してます」</p>
+      <cite>齋藤 義輝</cite>
+    </div>
+
+    <h3 class="iv-subheading">事業の数字</h3>
+
+    <p class="iv-text">咲縁の事業構造を数字で見てみよう。</p>
+
+    <ul class="iv-list">
+      <li>月間面談数：10〜20件（目標：160件/月）</li>
+      <li>現在の比率：新卒80%、中途20%</li>
+      <li>成約単価：80万円〜</li>
+      <li>契約率目標：10%（160面談 → 月16件成約 = 月1,250万円）</li>
+      <li>労働分配率：最大40%</li>
+    </ul>
+
+    <p class="iv-text">月160面談で月1,250万円。これが咲縁の中期目標だ。現在の月10〜20件から、約10倍にスケールさせる必要がある。そのためには、齋藤義輝一人では到底足りない。チームの拡大が不可欠だ。</p>
+
+    <p class="iv-text">「今は僕が全部やってますけど、これをいつまでも続けるわけにはいかない。面談、企業開拓、書類作成、進捗管理。全部一人でやってたら、月20件が限界です。だから、同じ想いを持ったメンバーを仲間に迎えて、チームとして面談数を増やしていきたい。それが今の最優先課題です」</p>
+
+    <p class="iv-text">齋藤義輝は、咲縁の報酬設計にも強いこだわりを持っている。労働分配率MAX 40%という数字は、人材紹介業界の中でもかなり高い水準だ。これは「頑張った人が、ちゃんと報われる」という齋藤義輝の信念の表れでもある。</p>
+
+    <p class="iv-text">「人材紹介の仕事って、正直なところ精神的にきつい場面もあるんですよ。求職者の人生に関わるわけだから、プレッシャーもある。だからこそ、報酬でちゃんと報いたい。頑張ったら頑張った分だけ返ってくる仕組みじゃないと、いい人材は集まらないし、長く続けてもらえない」</p>
+
+    <!-- TODO PHOTO: 齋藤義輝さんがホワイトボードの前で事業計画を説明している様子 -->
+
+    <!-- 第4章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 04</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">FUBARの文化——「縁」を大切にする組織のDNA</h2>
+
+    <p class="iv-text">齋藤義輝がFUBARグループの文化について語るとき、必ず出てくるのが「縁」という言葉だ。</p>
+
+    <p class="iv-text">「FUBARって、数字にシビアな会社です。KPIもきっちり追うし、成果を出すことにコミットしてる。でも、その根底にあるのは『人を大切にする』っていう考え方なんですよね。数字は結果であって、プロセスは常に"人"。そこがブレない会社です」</p>
+
+    <p class="iv-text">咲縁の事業名自体が、この文化を体現している。「縁を咲かせる」。それは、単なるビジネス上のマッチングではなく、人と人の間に生まれる関係性そのものを大切にするという宣言だ。</p>
+
+    <div class="iv-quote">
+      <p>「FUBARのコンサル事業で200社以上のクライアントと関係を築いてきたわけですけど、その一つひとつが"縁"なんですよね。数字だけの関係だったら、契約が終わったら終わり。でもFUBARの場合、契約が終わった後も連絡を取り合ってたり、別の案件で再びご一緒したり。そういう関係性が自然にできる会社なんです」</p>
+      <cite>齋藤 義輝</cite>
+    </div>
+
+    <p class="iv-text">その文化は、咲縁事業にも色濃く反映されている。求職者との面談は、単なる「情報収集」ではない。その人の人生の岐路に立ち会い、最善の選択をサポートする。企業との関係も、単なる「求人票のやり取り」ではない。その企業の組織文化、成長フェーズ、課題を深く理解し、本当にマッチする人材を紹介する。</p>
+
+    <p class="iv-text">「FUBARグループの中にいることで、コンサル事業とのシナジーも生まれてます。たとえば、LINEマーケティングのコンサルをしているクライアントが『人が足りない』って言ったとき、咲縁が人材を紹介できる。逆に、咲縁で面談した求職者がマーケティングに興味があれば、FUBARの研修を受けてもらうこともできる。一つの縁が、複数の縁に繋がっていく。それがグループであることの強みです」</p>
+
+    <p class="iv-text">FUBARのカルチャーで齋藤義輝が特に好きな部分は、「Empathy Pipeline」だ。気づき→伝え→伴走する。この3ステップの考え方は、咲縁の求職者対応にもそのまま活きている。</p>
+
+    <p class="iv-text">「求職者の方と話してて、『あ、この人は自分では気づいてないけど、こういう強みがあるな』って気づく瞬間があるんです。それを伝えて、その強みを活かせる企業を一緒に探して、入社後も困ったことがないかフォローする。これってまさにEmpathy Pipelineなんですよね」</p>
+
+    <div class="iv-quote">
+      <p>「32歳になって思うのは、ビジネスの成功って結局のところ"人の力"に集約されるということ。どんなに優れたビジネスモデルがあっても、それを動かすのは人。だからこそ、人を大切にする文化を持つFUBARグループで事業をやることに、大きな意味があると思ってます」</p>
+      <cite>齋藤 義輝</cite>
+    </div>
+
+    <p class="iv-text">齋藤義輝自身の「一日」についても聞いてみた。</p>
+
+    <p class="iv-text">「朝は求職者の方から来ているメッセージを確認するところから始めます。転職活動中の方って、夜に不安になってメッセージを送ってくることが多いんですよ。だから、朝一番に返信して安心してもらう。午前中は面談が入ることが多くて、午後は企業との打ち合わせや、求人情報の整理。夕方以降は翌日の面談の準備。求職者の方の業界研究をしたり、紹介する企業のことを改めて調べたり」</p>
+
+    <p class="iv-text">「面談の準備って、実は面談以上に大事なんです。その人の経歴を読み込んで、『この経験ならこの企業にハマりそうだな』っていうイメージを最低3つは持った状態で面談に臨む。準備なしで面談すると、ただの雑談になっちゃうんですよね。プロとして、求職者の方の時間を無駄にしない。それは最低限のマナーだと思ってます」</p>
+
+    <p class="iv-text">齋藤義輝は、FUBARの「研修文化」にも注目している。FUBAR塾に代表される教育体制は、メンバーの成長を加速させる仕組みだ。咲縁でも同様に、新メンバーが入ったときには手厚い研修を行い、面談スキルを磨いていく計画を立てている。</p>
+
+    <p class="iv-text">「人材紹介のCA（キャリアアドバイザー）って、スキルの差がものすごく出るんです。同じ求職者と面談しても、一流のCAなら30分でその人の本音を引き出せるけど、未熟なCAだと1時間かけても表面的な情報しか取れない。そのスキル差を埋めるのが研修。咲縁でも、FUBARの研修文化を踏襲して、全員が一定レベル以上の面談ができるようにしていきたいです」</p>
+
+    <p class="iv-text">AIの活用にも積極的だ。FUBARグループが開発した「FUBAR AI君」は、履歴書・職務経歴書の自動生成、面談記録の要約、企業マッチングのサポートなど、CAの業務を大幅に効率化している。</p>
+
+    <p class="iv-text">「AIがあるからって、人間の面談が不要になるわけじゃない。むしろ逆で、AIが事務作業を引き受けてくれるからこそ、人間は"人と向き合う時間"に集中できる。その使い分けがうまくいってるのは、FUBARがテクノロジーと人間性の両方を大切にしてるからだと思います」</p>
+
+    <!-- TODO PHOTO: チームミーティングや、求職者との面談の様子 -->
+
+    <!-- 第5章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 05</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">これから——月160面談、年商1.5億。その先にある「咲縁の世界観」</h2>
+
+    <p class="iv-text">齋藤義輝のビジョンは明確だ。</p>
+
+    <p class="iv-text">まず数字の目標。月160面談を回せる組織を構築し、契約率10%で月16件の成約。成約単価80万円以上で、月商1,250万円。年商にして1.5億円。これが、FUBARグループの5期（2026年度）における咲縁事業の目標だ。</p>
+
+    <p class="iv-text">「正直、今の月10〜20件から160件って聞くと、途方もない数字に感じるかもしれません。でも、仕組みとチームがあれば実現できると思ってます。一人で160件は無理でも、10人いれば一人16件。それなら現実的です」</p>
+
+    <p class="iv-text">そのためには、まず人材紹介の免許を取得すること。2026年4月に取得予定のこの免許が揃えば、中途採用の紹介も本格的に開始できる。現在の新卒80%・中途20%という比率を、免許取得後は中途の比率を大幅に引き上げていく計画だ。</p>
+
+    <div class="iv-quote">
+      <p>「新卒市場と中途市場って、まったく別物なんですよね。新卒はポテンシャル採用だから、マッチングの基準が曖昧になりがち。中途はスキルと経験が明確だから、よりピンポイントなマッチングができる。咲縁としては、中途市場にこそ"縁を咲かせる"力が発揮できると思ってます」</p>
+      <cite>齋藤 義輝</cite>
+    </div>
+
+    <p class="iv-text">数字の先にある「咲縁の世界観」について聞いてみた。</p>
+
+    <p class="iv-text">「僕が目指してるのは、咲縁を通じて転職した人たちが、5年後、10年後に『あのとき咲縁に出会えてよかった』って思ってもらえる状態です。単に転職先を紹介しただけじゃなくて、人生が良い方向に変わったと感じてもらえること。それが、咲縁の本当の価値だと思ってます」</p>
+
+    <p class="iv-text">齋藤義輝の目には、もっと遠い未来が映っている。</p>
+
+    <p class="iv-text">「将来的には、咲縁のOB・OGネットワークみたいなものができたらいいなと思ってるんです。咲縁を通じて転職した人たちが、数年後にまた誰かを紹介してくれる。『咲縁で転職して良かったから、友達にも勧めたい』って。そういう循環が生まれたら、それこそ"縁が咲く"ってことだと思うんですよね」</p>
+
+    <p class="iv-text">FUBARグループの2030年目標は年商10億円。そのうち咲縁事業が占める割合は大きい。齋藤義輝はその責任を背負いながらも、焦ることなく着実に一歩一歩進んでいる。</p>
+
+    <div class="iv-quote">
+      <p>「焦ったら負けだと思ってます。人材紹介って信頼のビジネスだから、短期で数字を追うと必ず歪みが出る。求職者を"商品"として扱い始めたり、企業に無理なマッチングをしたり。そうなったら、咲縁の存在意義がなくなる。だから、太く強く長く。FUBARのテーマそのものが、咲縁の成長方針でもあるんです」</p>
+      <cite>齋藤 義輝</cite>
+    </div>
+
+    <p class="iv-text">「太く強く長く、じっくり成長する」——FUBARグループのテーマを、咲縁は体現しようとしている。</p>
+
+    <p class="iv-text">チームの拡大について、齋藤義輝は具体的な人物像も描いている。</p>
+
+    <p class="iv-text">「求めてるのは、"人の話を聞ける人"です。スキルは後から身につく。でも、相手の立場に立って物事を考えられるかどうか——それは根本的な資質だと思ってます。テクニックを教えることはできるけど、共感力を教えるのは難しい。だから、採用の段階でそこを見極めたいですね」</p>
+
+    <p class="iv-text">齋藤義輝が描く咲縁の未来は、単なる人材紹介会社の成長ストーリーではない。人と人の縁を大切にし、その縁が咲く瞬間を一つでも多く生み出す。そのシンプルだけれど深い想いが、咲縁のすべての活動の原動力になっている。</p>
+
+    <!-- TODO PHOTO: 齋藤義輝さんが将来のビジョンについて語っているカット -->
+
+    <!-- メッセージ -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Message</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">未来の仲間へ</h2>
+
+    <p class="iv-text">最後に、これから咲縁に加わるかもしれない人へのメッセージを聞いた。</p>
+
+    <p class="iv-text">齋藤義輝は、いつもの落ち着いた口調でこう語った。</p>
+
+    <div class="iv-quote">
+      <p>「正直に言うと、今の咲縁はまだスタートラインに立ったばかりです。ノウハウもナレッジも、これから一緒に作っていく段階。だからこそ、『一緒に作り上げたい』と思える人に来てほしい。完成された環境で安定して働きたいという人には、うちは向いてません。でも、ゼロから何かを生み出す喜びを知りたい人にとっては、これ以上ない環境だと思います」</p>
+      <cite>齋藤 義輝</cite>
+    </div>
+
+    <p class="iv-text">「人材紹介の経験がなくても、まったく問題ないです。僕自身がゼロからスタートしてますから。大事なのは経験じゃなくて、人に対する興味と、『この人のために何ができるか』を考え続けられるかどうか。それさえあれば、スキルは必ず後からついてきます」</p>
+
+    <p class="iv-text">「それと、もう一つ伝えたいのは、報酬面でもちゃんと報いるということ。労働分配率MAX 40%は、業界でもかなり高い水準です。頑張った人が頑張った分だけ稼げる。それがフェアだと僕は思ってるし、そうじゃないと長く続かない。咲縁は、"稼ぎたい人"にとっても魅力的な場所にしていきます」</p>
+
+    <p class="iv-text">齋藤義輝は、咲縁のCA（キャリアアドバイザー）に求める資質についてもさらに詳しく語った。</p>
+
+    <p class="iv-text">「面談のスキルは教えられます。企業情報も覚えられます。でも、"人の痛みがわかるかどうか"は教えられない。転職って、多くの人にとって人生の大きな決断なんですよね。不安もあるし、期待もある。その両方を受け止められる器の大きさが必要です。テクニックよりも、人間性。僕はそこを一番大事にしてます」</p>
+
+    <p class="iv-text">「あとは、"長期的に考えられる人"ですかね。人材紹介って、目の前の成約に飛びつきたくなる瞬間があるんです。この人をこの企業に紹介すれば、今月の売上が立つ。でも、その人にとって本当にベストな選択かどうかは別問題。短期的な売上よりも、長期的な信頼を選べる人。そういう人と一緒に咲縁を作っていきたいです」</p>
+
+    <p class="iv-text">齋藤義輝は最後に、こう締めくくった。</p>
+
+    <p class="iv-text">「僕たちは、人の人生に関わる仕事をしています。それは重い責任だけど、同時にとてつもないやりがいでもある。自分が紹介した企業で、求職者の方がイキイキと働いている姿を見たとき——その瞬間のために、この仕事をやっているんだと思います。一緒に縁を咲かせてくれる仲間を、待っています」</p>
+
+    <div class="iv-closing">
+      <div class="iv-closing-label">Message</div>
+      <div class="iv-closing-text">
+        人材紹介の経験がなくても、<br>
+        まったく問題ない。僕もゼロから始めた。<br>
+        一緒に縁を咲かせてくれる仲間を、待っています。
+      </div>
+      <div class="iv-closing-sub">齋藤 義輝 — 咲縁事業部責任者</div>
+    </div>
+
+    <!-- TODO PHOTO: 齋藤義輝さんの笑顔のポートレート（記事の締めくくり用） -->
+
+    <div class="iv-cta">
+      <a href="/booking/" class="iv-cta-btn">カジュアル面談に申し込む →</a>
+    </div>
+
+    <!-- 前後ナビ -->
+    <div class="iv-nav">
+      <a href="takaoka.html">
+        <div class="iv-nav-label">← Prev</div>
+        <div class="iv-nav-name">高岡 凌世</div>
+        <div class="iv-nav-role">PM</div>
+      </a>
+      <a href="saishu.html" class="iv-nav-next">
+        <div class="iv-nav-label">Next →</div>
+        <div class="iv-nav-name">最首 翼</div>
+        <div class="iv-nav-role">ディレクター</div>
+      </a>
+    </div>
+
+    <!-- 他のメンバー -->
+    <div class="iv-others">
+      <div class="iv-others-title">Other Members</div>
+      <div class="iv-others-grid">
+        <a href="saito.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yuki.png" alt="">
+          <div>
+            <div class="iv-others-card-name">齋藤 優輝</div>
+            <div class="iv-others-card-role">代表取締役 / CEO</div>
+          </div>
+        </a>
+        <a href="kawate.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_kawate.png" alt="">
+          <div>
+            <div class="iv-others-card-name">川手 麟太郎</div>
+            <div class="iv-others-card-role">事業責任者 / PM</div>
+          </div>
+        </a>
+        <a href="tanaka.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_tanaka.png" alt="">
+          <div>
+            <div class="iv-others-card-name">田中 勇冴</div>
+            <div class="iv-others-card-role">事業責任者 / PM</div>
+          </div>
+        </a>
+        <a href="takaoka.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_takaoka.png" alt="">
+          <div>
+            <div class="iv-others-card-name">高岡 凌世</div>
+            <div class="iv-others-card-role">PM</div>
+          </div>
+        </a>
+        <a href="saishu.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saishu.png" alt="">
+          <div>
+            <div class="iv-others-card-name">最首 翼</div>
+            <div class="iv-others-card-role">ディレクター</div>
+          </div>
+        </a>
+        <a href="ai.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_ai.png" alt="">
+          <div>
+            <div class="iv-others-card-name">FUBAR AI君</div>
+            <div class="iv-others-card-role">AI PM</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </article>
+
+  <footer class="iv-footer">
+    <p>&copy; 2026 株式会社FUBAR</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>田中 勇冴 — Career Report | FUBAR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;
+  --bg-2:#111;
+  --bg-3:#181818;
+  --panel:#1c1c1c;
+  --grid:#222;
+  --line:rgba(255,255,255,.1);
+  --line-2:rgba(255,255,255,.04);
+  --ink:#f0f0f0;
+  --ink-dim:#9a9a9a;
+  --ink-mute:#555;
+  --red:#ff3a20;
+  --red-dk:#c22912;
+  --gold:#ffcc00;
+  --court:#2a5a3a;
+  --chalk:#f0f0f0;
+  --stadium:'Bebas Neue',sans-serif;
+  --anton:'Anton',sans-serif;
+  --oswald:'Oswald',sans-serif;
+  --sans:'Noto Sans JP',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* noise */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.08;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.6'/></svg>")}
+
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--red);z-index:400;width:0%;transition:width .1s}
+
+/* =========================
+   SCOREBOARD NAV
+   ========================= */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;background:#000;border-bottom:2px solid var(--red);display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;height:56px}
+.nav-logo{background:var(--red);padding:0 20px;display:flex;align-items:center;gap:10px;font-family:var(--stadium);font-size:18px;letter-spacing:.15em;color:#000}
+.nav-logo .dot{width:8px;height:8px;background:#000;border-radius:50%;animation:nb 1s infinite}
+@keyframes nb{0%,100%{opacity:1}50%{opacity:.3}}
+.nav-mid{display:flex;align-items:center;gap:32px;padding:0 24px;font-family:var(--stadium);letter-spacing:.15em;font-size:14px;color:var(--ink-dim)}
+.nav-mid .live{color:var(--red);font-weight:700}
+.nav-mid .live::before{content:'● ';font-size:10px;vertical-align:middle}
+.nav-right{display:flex;align-items:center;gap:0;height:100%}
+.nav-right a{display:flex;align-items:center;padding:0 20px;height:100%;font-family:var(--stadium);font-size:12px;letter-spacing:.2em;color:var(--ink-dim);border-left:1px solid var(--line)}
+.nav-right a:hover{color:var(--red);background:rgba(255,58,32,.05)}
+
+/* =========================
+   HERO — PLAYER CARD
+   ========================= */
+.hero{padding-top:56px;background:
+  linear-gradient(180deg, #000 0%, var(--bg) 40%),
+  radial-gradient(ellipse at 30% 40%, rgba(255,58,32,.1) 0%, transparent 50%);
+  min-height:100vh;position:relative;overflow:hidden}
+.hero-stripes{position:absolute;inset:56px 0 0 0;opacity:.04;pointer-events:none;
+  background-image:repeating-linear-gradient(45deg, transparent 0 24px, #fff 24px 25px)}
+
+.hero-inner{max-width:1500px;margin:0 auto;padding:60px 40px 80px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:stretch;position:relative}
+
+/* Left: player card (baseball card style) */
+.player-card{background:linear-gradient(135deg, #222 0%, #0a0a0a 100%);border:3px solid var(--red);padding:0;position:relative;display:flex;flex-direction:column;box-shadow:12px 12px 0 rgba(255,58,32,.15), 0 40px 80px rgba(0,0,0,.5)}
+.player-card::before{content:'';position:absolute;top:6px;left:6px;right:6px;bottom:6px;border:1px solid rgba(255,255,255,.15);pointer-events:none;z-index:3}
+
+.pc-band{background:var(--red);color:#000;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;font-family:var(--stadium);letter-spacing:.15em}
+.pc-band-l{font-size:14px;font-weight:700}
+.pc-band-r{font-size:13px;background:#000;color:var(--red);padding:4px 10px}
+
+.pc-photo{position:relative;aspect-ratio:1/1;background:#000;overflow:hidden;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+.pc-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.15)}
+.pc-photo::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%, transparent 30%, rgba(0,0,0,.4) 100%);pointer-events:none}
+
+.pc-num{position:absolute;top:14px;right:14px;font-family:var(--anton);font-size:96px;line-height:.8;color:var(--red);font-weight:400;text-shadow:3px 3px 0 #000;letter-spacing:-.03em;z-index:2}
+.pc-pos{position:absolute;bottom:18px;left:18px;background:var(--gold);color:#000;font-family:var(--stadium);font-size:13px;font-weight:700;padding:5px 12px;letter-spacing:.15em;z-index:2}
+
+.pc-name{padding:22px 20px 10px}
+.pc-name-jp{font-family:var(--sans);font-size:14px;color:var(--ink-dim);letter-spacing:.25em;margin-bottom:4px}
+.pc-name-en{font-family:var(--anton);font-size:48px;line-height:.95;color:var(--ink);letter-spacing:.01em}
+.pc-name-role{font-family:var(--stadium);font-size:13px;color:var(--red);letter-spacing:.2em;margin-top:8px}
+
+.pc-vitals{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.1);margin-top:10px}
+.pc-vital{padding:14px 10px;text-align:center;border-right:1px solid rgba(255,255,255,.08)}
+.pc-vital:last-child{border-right:none}
+.pc-vital-k{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--ink-mute);margin-bottom:4px;text-transform:uppercase}
+.pc-vital-v{font-family:var(--anton);font-size:22px;color:var(--ink);letter-spacing:.02em;line-height:1}
+.pc-vital-v em{color:var(--red);font-style:normal}
+
+.pc-foot{padding:14px 20px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-mute);background:#000;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between}
+
+/* Right: hero headline + season stats */
+.hero-side{display:flex;flex-direction:column;justify-content:space-between}
+.hero-kick{font-family:var(--stadium);font-size:14px;letter-spacing:.3em;color:var(--red);margin-bottom:20px}
+.hero-kick::before{content:'';display:inline-block;width:30px;height:2px;background:var(--red);vertical-align:middle;margin-right:14px}
+
+.hero-headline{font-family:var(--anton);font-weight:400;font-size:clamp(64px,10vw,160px);line-height:.82;letter-spacing:-.02em;color:var(--ink);margin-bottom:24px;text-transform:uppercase}
+.hero-headline .y1{color:var(--red);font-size:1em;display:inline-block}
+.hero-headline small{font-family:var(--sans);font-weight:700;font-size:.18em;color:var(--ink-dim);letter-spacing:.08em;display:block;margin-top:24px;line-height:1.5}
+
+/* season stats */
+.season-stats{margin-top:32px;border:2px solid var(--line);background:var(--bg-2)}
+.season-stats-head{background:#000;color:var(--ink);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-family:var(--stadium);letter-spacing:.2em;font-size:12px;border-bottom:1px solid var(--red)}
+.season-stats-head .t{color:var(--red)}
+.season-stats table{width:100%;border-collapse:collapse;font-family:var(--oswald);font-size:13px}
+.season-stats th, .season-stats td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line-2)}
+.season-stats th{font-family:var(--stadium);font-size:10px;letter-spacing:.22em;color:var(--ink-mute);text-transform:uppercase;background:var(--bg-3);font-weight:500;padding:8px 10px}
+.season-stats td{color:var(--ink);font-weight:500}
+.season-stats td.y{font-family:var(--stadium);color:var(--ink-dim);letter-spacing:.1em}
+.season-stats td.t{text-align:left;color:var(--ink);font-weight:500;font-family:var(--sans);font-size:12px;letter-spacing:.02em}
+.season-stats td.hi{color:var(--red);font-weight:700}
+.season-stats tr:last-child td{border-bottom:none}
+.season-stats tr:hover td{background:rgba(255,58,32,.04)}
+
+/* =========================
+   TICKER BAND
+   ========================= */
+.ticker{background:#000;border-top:2px solid var(--red);border-bottom:2px solid var(--red);overflow:hidden;padding:14px 0;font-family:var(--stadium);font-size:15px;letter-spacing:.18em;color:var(--ink);white-space:nowrap;display:flex;gap:40px}
+.ticker span{display:inline-flex;gap:12px;align-items:center}
+.ticker span::before{content:'◆';color:var(--red);font-size:10px}
+.ticker-inner{display:flex;gap:40px;animation:slide 60s linear infinite}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* =========================
+   SECTION BASE
+   ========================= */
+.section{padding:100px 40px 60px;max-width:1400px;margin:0 auto;position:relative}
+.section-head{border-top:3px solid var(--red);padding-top:20px;margin-bottom:56px;display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:end}
+.section-num{font-family:var(--anton);font-size:120px;color:var(--red);line-height:.8;letter-spacing:-.02em}
+.section-num sup{font-family:var(--mono);font-size:10px;color:var(--ink-mute);letter-spacing:.25em;vertical-align:top;display:block;margin-bottom:8px;font-weight:500}
+.section-title{padding-bottom:14px}
+.section-title .k{font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:var(--ink-dim);margin-bottom:10px;text-transform:uppercase}
+.section-title h2{font-family:var(--anton);font-size:clamp(40px,5vw,72px);line-height:.95;letter-spacing:-.01em;color:var(--ink);text-transform:uppercase}
+.section-title h2 em{font-style:normal;color:var(--red)}
+.section-title .jp{font-family:var(--sans);font-weight:700;font-size:18px;color:var(--ink-dim);margin-top:12px;letter-spacing:.02em;line-height:1.6}
+.section-meta{font-family:var(--mono);font-size:10px;color:var(--ink-mute);letter-spacing:.15em;text-align:right;line-height:1.8;padding-bottom:16px}
+.section-meta b{color:var(--red);font-weight:700}
+
+/* =========================
+   TRANSACTION HISTORY (trades)
+   ========================= */
+.trans{margin-top:40px;border:2px solid var(--line);background:var(--bg-2)}
+.trans-head{background:#000;color:var(--ink);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--red);font-family:var(--stadium);letter-spacing:.2em;font-size:14px}
+.trans-head b{color:var(--red)}
+
+.trans-row{display:grid;grid-template-columns:140px 1fr 1fr 140px;padding:24px 20px;gap:24px;align-items:start;border-bottom:1px solid var(--line-2);transition:background .2s}
+.trans-row:last-child{border-bottom:none}
+.trans-row:hover{background:rgba(255,58,32,.03)}
+.trans-date{font-family:var(--stadium);font-size:13px;color:var(--ink-dim);letter-spacing:.15em}
+.trans-date b{color:var(--red);display:block;font-size:28px;font-family:var(--anton);letter-spacing:-.01em;margin-bottom:2px}
+
+.trans-from, .trans-to{padding:0}
+.trans-arrow-row{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;color:var(--ink-mute);letter-spacing:.25em;margin-bottom:6px;text-transform:uppercase}
+.trans-arrow-row.to{color:var(--red)}
+.trans-name{font-family:var(--anton);font-size:24px;color:var(--ink);letter-spacing:-.005em;line-height:1.15;text-transform:uppercase}
+.trans-name em{font-style:normal;color:var(--red)}
+.trans-desc{font-size:12.5px;color:var(--ink-dim);line-height:1.8;margin-top:8px;font-family:var(--sans)}
+.trans-type{font-family:var(--stadium);font-size:11px;letter-spacing:.2em;padding:6px 10px;text-align:center;align-self:start;white-space:nowrap}
+.trans-type.debut{background:var(--gold);color:#000}
+.trans-type.setback{background:#444;color:var(--ink)}
+.trans-type.trade{background:var(--red);color:#000}
+.trans-type.signed{background:var(--ink);color:#000}
+
+/* =========================
+   PLAY-BY-PLAY / COMMENTARY
+   ========================= */
+.pbp{background:#000;padding:80px 40px;margin:60px 0 0 0}
+.pbp-inner{max-width:1200px;margin:0 auto;border:2px solid var(--line);background:var(--bg-2);padding:0}
+.pbp-head{background:var(--red);color:#000;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font-family:var(--stadium);letter-spacing:.2em;font-size:13px}
+.pbp-head .q{font-size:18px;letter-spacing:.25em;font-weight:700}
+.pbp-head .c{opacity:.7;font-size:11px}
+
+.pbp-row{display:grid;grid-template-columns:80px 1fr;gap:0;padding:0;border-bottom:1px solid var(--line-2);transition:background .2s}
+.pbp-row:last-child{border-bottom:none}
+.pbp-row:hover{background:rgba(255,58,32,.04)}
+.pbp-time{padding:20px 16px 20px 20px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--red);background:rgba(255,58,32,.06);border-right:1px solid var(--line-2);font-weight:700;text-align:center;align-self:stretch;display:flex;align-items:flex-start;justify-content:center;padding-top:24px}
+.pbp-body{padding:20px 24px}
+.pbp-event{font-family:var(--stadium);font-size:11px;letter-spacing:.25em;color:var(--gold);margin-bottom:8px;font-weight:600}
+.pbp-text{font-size:14.5px;line-height:1.95;color:var(--ink);font-family:var(--sans)}
+.pbp-text b{color:var(--red);font-weight:700}
+.pbp-quote{font-family:var(--anton);font-size:22px;line-height:1.35;letter-spacing:-.005em;color:var(--ink);margin-top:14px;padding:14px 0 14px 20px;border-left:3px solid var(--red);text-transform:none}
+.pbp-quote::before{content:'"';color:var(--red);margin-right:4px}
+.pbp-quote::after{content:'"';color:var(--red);margin-left:4px}
+
+/* =========================
+   SCOUTING REPORT
+   ========================= */
+.scout{padding:100px 40px;background:var(--bg-2);margin:80px 0 0 0}
+.scout-inner{max-width:1400px;margin:0 auto}
+.scout-head{text-align:center;margin-bottom:48px}
+.scout-kick{font-family:var(--stadium);letter-spacing:.35em;font-size:13px;color:var(--red);margin-bottom:16px}
+.scout-kick::before,.scout-kick::after{content:'◆';margin:0 12px;font-size:9px;vertical-align:middle}
+.scout-title{font-family:var(--anton);font-size:clamp(44px,5.5vw,80px);color:var(--ink);letter-spacing:-.01em;line-height:.95;text-transform:uppercase}
+.scout-title em{font-style:normal;color:var(--red)}
+.scout-sub{font-size:14px;color:var(--ink-dim);margin-top:16px;letter-spacing:.02em;max-width:700px;margin-left:auto;margin-right:auto;line-height:1.9}
+
+.scout-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:0;margin-top:48px;border:2px solid var(--line);background:var(--bg-3)}
+.scout-left{padding:40px;border-right:2px solid var(--line)}
+.scout-right{padding:40px;background:var(--bg-2)}
+
+/* radar */
+.scout-skills h4, .scout-traits h4{font-family:var(--stadium);font-size:16px;letter-spacing:.25em;color:var(--red);margin-bottom:28px;padding-bottom:10px;border-bottom:1px solid var(--line);text-transform:uppercase}
+.skill{margin-bottom:22px}
+.skill-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.skill-name{font-family:var(--oswald);font-size:14px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.skill-val{font-family:var(--anton);font-size:22px;color:var(--red);line-height:1}
+.skill-val small{color:var(--ink-mute);font-size:12px;margin-left:2px}
+.skill-bar{height:6px;background:rgba(255,255,255,.05);position:relative;overflow:hidden}
+.skill-bar::before{content:'';position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg, var(--red) 0%, var(--gold) 100%);width:var(--w,0%);transition:width 1.4s cubic-bezier(.2,.9,.3,1)}
+.skill-scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;color:var(--ink-mute);letter-spacing:.1em;margin-top:4px}
+
+/* traits list */
+.trait{padding:16px 0;border-bottom:1px solid var(--line-2)}
+.trait:last-child{border-bottom:none}
+.trait-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.trait-tag{font-family:var(--stadium);font-size:11px;letter-spacing:.2em;color:#000;background:var(--gold);padding:3px 8px}
+.trait-tag.red{background:var(--red);color:#000}
+.trait-title{font-family:var(--oswald);font-size:16px;font-weight:600;color:var(--ink);letter-spacing:.01em}
+.trait-body{font-size:13px;color:var(--ink-dim);line-height:1.85}
+
+/* =========================
+   HIGHLIGHT REEL (quotes w/ subtitles)
+   ========================= */
+.reel{padding:100px 40px;max-width:1400px;margin:0 auto}
+.reel-head{display:flex;align-items:flex-end;gap:24px;border-top:3px solid var(--red);padding-top:20px;margin-bottom:48px;justify-content:space-between}
+.reel-h-l .k{font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:var(--red);margin-bottom:8px;text-transform:uppercase}
+.reel-h-l h2{font-family:var(--anton);font-size:clamp(40px,5vw,72px);color:var(--ink);letter-spacing:-.01em;line-height:.95;text-transform:uppercase}
+.reel-h-l h2 em{font-style:normal;color:var(--red)}
+.reel-h-r{font-family:var(--mono);font-size:10px;color:var(--ink-mute);letter-spacing:.15em;text-align:right}
+
+.clip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.clip{background:#000;border:1px solid var(--line);position:relative;overflow:hidden;min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;padding:0;transition:border-color .3s, transform .3s}
+.clip:hover{border-color:var(--red);transform:translateY(-4px)}
+.clip-tape{position:absolute;top:16px;right:16px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--red);padding:4px 10px;border:1px solid var(--red);text-transform:uppercase}
+.clip-timecode{position:absolute;top:16px;left:16px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--ink-dim);font-weight:600}
+.clip-timecode::before{content:'● REC';color:var(--red);margin-right:8px;font-size:9px}
+.clip-body{padding:40px 32px 28px;background:linear-gradient(180deg, transparent 0%, #000 70%)}
+.clip-sub{font-family:var(--anton);font-size:clamp(26px,3vw,40px);line-height:1.1;color:var(--ink);letter-spacing:-.005em;margin-bottom:14px;text-transform:uppercase}
+.clip-sub em{font-style:normal;color:var(--red)}
+.clip-caption{font-family:var(--sans);font-size:13px;color:var(--ink-dim);line-height:1.8;max-width:440px}
+.clip-caption b{color:var(--ink);font-weight:700}
+.clip-id{position:absolute;bottom:14px;right:16px;font-family:var(--mono);font-size:9px;color:var(--ink-mute);letter-spacing:.2em}
+
+/* bg 'still' treatment */
+.clip.c1{background:linear-gradient(135deg, #3a1408 0%, #0a0a0a 60%)}
+.clip.c2{background:linear-gradient(135deg, #1a1a1a 0%, #1a0000 100%)}
+.clip.c3{background:linear-gradient(135deg, #080808 0%, #2a1a00 100%)}
+.clip.c4{background:linear-gradient(135deg, #200500 0%, #0a0a0a 70%)}
+
+/* =========================
+   PLAY DIAGRAM (X/O diagram)
+   ========================= */
+.play{padding:100px 40px;background:var(--court);margin:0;position:relative;overflow:hidden;color:var(--chalk)}
+.play::before{content:'';position:absolute;inset:0;background-image:
+  radial-gradient(circle at 50% 50%, rgba(255,255,255,.04) 0%, transparent 60%),
+  repeating-linear-gradient(0deg, transparent 0 40px, rgba(255,255,255,.04) 40px 41px),
+  repeating-linear-gradient(90deg, transparent 0 40px, rgba(255,255,255,.04) 40px 41px);
+  pointer-events:none}
+.play-inner{max-width:1200px;margin:0 auto;position:relative}
+.play-head{text-align:center;margin-bottom:48px}
+.play-kick{font-family:var(--stadium);letter-spacing:.35em;font-size:13px;color:var(--gold);margin-bottom:14px}
+.play-title{font-family:var(--anton);font-size:clamp(44px,5.5vw,84px);letter-spacing:-.01em;line-height:.95;text-transform:uppercase;color:var(--chalk)}
+.play-title em{font-style:normal;color:var(--gold)}
+.play-sub{font-size:14px;color:rgba(255,255,255,.7);margin-top:14px;letter-spacing:.02em;line-height:1.8;max-width:720px;margin-left:auto;margin-right:auto}
+
+.diagram{position:relative;margin:48px auto 0;max-width:1000px;background:rgba(0,0,0,.25);border:2px dashed rgba(255,255,255,.2);aspect-ratio:2/1;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0}
+
+.lane{border-right:1px dashed rgba(255,255,255,.15);padding:24px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.lane:last-child{border-right:none}
+.lane-num{font-family:var(--anton);font-size:42px;color:var(--gold);line-height:.85;letter-spacing:.02em;margin-bottom:6px;opacity:.8}
+.lane-name{font-family:var(--stadium);font-size:14px;letter-spacing:.2em;color:var(--chalk);margin-bottom:12px}
+.lane-desc{font-size:12px;color:rgba(255,255,255,.75);line-height:1.7;max-width:220px}
+
+.lane-marker{position:absolute;top:12px;left:12px;display:flex;gap:4px}
+.lane-marker span{width:14px;height:14px;border:1.5px solid var(--chalk);border-radius:50%;display:inline-block;font-family:var(--mono);font-size:9px;color:var(--chalk);text-align:center;line-height:11px}
+.lane-marker span.x{border-radius:0;border:none;color:var(--red);font-size:14px;font-weight:700;line-height:14px}
+
+.arrow{position:absolute;top:50%;right:-14px;transform:translateY(-50%);z-index:2;font-family:var(--anton);font-size:32px;color:var(--gold);text-shadow:0 0 10px rgba(0,0,0,.5)}
+.lane:last-child .arrow{display:none}
+
+.play-note{text-align:center;margin-top:40px;font-family:var(--oswald);font-size:14px;color:rgba(255,255,255,.8);letter-spacing:.08em;font-weight:400}
+.play-note b{color:var(--gold);font-weight:700;font-family:var(--stadium);letter-spacing:.2em}
+
+/* =========================
+   PROJECTIONS — future roster
+   ========================= */
+.proj{padding:100px 40px;max-width:1400px;margin:0 auto}
+.proj-head{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;border-top:3px solid var(--red);padding-top:20px;margin-bottom:40px}
+.proj-h-l .k{font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:var(--red);margin-bottom:8px;text-transform:uppercase}
+.proj-h-l h2{font-family:var(--anton);font-size:clamp(40px,5vw,72px);color:var(--ink);letter-spacing:-.01em;line-height:.95;text-transform:uppercase}
+.proj-h-l h2 em{font-style:normal;color:var(--red)}
+
+.proj-table{width:100%;border-collapse:collapse;font-family:var(--oswald);font-size:14px;border:2px solid var(--line);background:var(--bg-2)}
+.proj-table th{font-family:var(--stadium);font-size:11px;letter-spacing:.22em;color:var(--ink-mute);text-align:left;padding:14px 18px;background:#000;border-bottom:1px solid var(--red);text-transform:uppercase;font-weight:500}
+.proj-table td{padding:18px;border-bottom:1px solid var(--line-2);vertical-align:top}
+.proj-table tr:last-child td{border-bottom:none}
+.proj-table tr.future{background:rgba(255,58,32,.05)}
+.proj-table tr.future td{color:var(--ink)}
+.proj-table tr.projected td{background:rgba(255,204,0,.03)}
+.proj-table td.y{font-family:var(--stadium);color:var(--ink-dim);letter-spacing:.15em;font-size:13px;white-space:nowrap}
+.proj-table td.t{font-family:var(--anton);font-size:18px;color:var(--ink);letter-spacing:.005em;line-height:1.2;text-transform:uppercase}
+.proj-table td.t small{font-family:var(--sans);font-size:11px;color:var(--ink-dim);font-weight:400;display:block;margin-top:4px;letter-spacing:.02em;text-transform:none}
+.proj-table td.hi{color:var(--red);font-weight:700;font-family:var(--anton);font-size:20px;white-space:nowrap}
+.proj-table td.proj{color:var(--gold)}
+.proj-legend{margin-top:14px;font-family:var(--mono);font-size:10px;color:var(--ink-mute);letter-spacing:.1em;display:flex;gap:20px;flex-wrap:wrap}
+.proj-legend span::before{content:'■';margin-right:6px}
+.proj-legend .past::before{color:var(--ink-dim)}
+.proj-legend .now::before{color:var(--red)}
+.proj-legend .fut::before{color:var(--gold)}
+
+/* =========================
+   POSTGAME — CTA
+   ========================= */
+.post{margin-top:100px;padding:120px 40px;background:
+  linear-gradient(180deg, #000 0%, var(--red-dk) 50%, var(--red) 100%);
+  color:#000;text-align:center;position:relative;overflow:hidden}
+.post::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg, transparent 0 20px, rgba(0,0,0,.04) 20px 21px);pointer-events:none}
+.post::after{content:'';position:absolute;bottom:0;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg, #000 0 30px, var(--gold) 30px 60px)}
+.post-inner{max-width:1000px;margin:0 auto;position:relative}
+.post-kick{font-family:var(--stadium);letter-spacing:.4em;font-size:14px;color:#000;margin-bottom:24px;font-weight:700}
+.post-kick::before,.post-kick::after{content:'◆';margin:0 14px;color:#000;font-size:10px;vertical-align:middle}
+.post-title{font-family:var(--anton);font-weight:400;font-size:clamp(56px,8vw,140px);line-height:.85;color:#000;letter-spacing:-.02em;text-transform:uppercase}
+.post-title em{font-style:normal;color:#fff;-webkit-text-stroke:2px #000}
+.post-title .jp{display:block;font-family:var(--sans);font-size:.2em;color:#000;letter-spacing:.05em;font-weight:900;margin-top:24px;-webkit-text-stroke:0}
+.post-sub{font-size:16px;line-height:2;color:#000;max-width:600px;margin:32px auto 44px;font-weight:600}
+.post-sub b{background:#000;color:var(--red);padding:2px 8px;font-weight:900}
+.post-cta{display:inline-flex;align-items:center;gap:14px;padding:22px 48px;background:#000;color:var(--gold);font-family:var(--stadium);font-weight:700;font-size:15px;letter-spacing:.25em;transition:all .3s;text-transform:uppercase;border:3px solid #000}
+.post-cta:hover{transform:translate(6px,-6px);box-shadow:-6px 6px 0 rgba(255,255,255,.3), -6px 6px 0 0 var(--chalk)}
+.post-cta::after{content:'→'}
+
+.post-sig{margin-top:56px;font-family:var(--stadium);font-size:13px;letter-spacing:.25em;color:#000;opacity:.7}
+
+/* =========================
+   ROSTER — other members
+   ========================= */
+.roster{padding:60px 40px 40px;max-width:1400px;margin:0 auto}
+.roster-head{display:flex;align-items:center;gap:16px;margin-bottom:24px;font-family:var(--stadium);font-size:12px;letter-spacing:.3em;color:var(--ink-mute)}
+.roster-head::before,.roster-head::after{content:'';flex:1;height:1px;background:var(--line)}
+.roster-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:var(--bg-2)}
+.r-card{display:flex;align-items:center;gap:14px;padding:18px 20px;border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);transition:background .2s}
+.r-card:nth-child(3n){border-right:none}
+.r-card:hover{background:rgba(255,58,32,.05)}
+.r-card img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.r-num{font-family:var(--anton);font-size:24px;color:var(--red);line-height:1;min-width:28px}
+.r-info .n{font-family:var(--oswald);font-weight:600;font-size:14px;color:var(--ink);letter-spacing:.01em}
+.r-info .p{font-family:var(--stadium);font-size:10px;color:var(--ink-dim);letter-spacing:.2em;margin-top:2px}
+
+.footer{padding:20px 40px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--ink-mute);letter-spacing:.2em;text-transform:uppercase;border-top:1px solid var(--line)}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s, transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr;padding:40px 20px}
+  .player-card{max-width:440px;margin:0 auto}
+  .hero-headline{font-size:56px}
+  .section{padding:60px 20px 32px}
+  .section-head{grid-template-columns:1fr;gap:12px}
+  .section-num{font-size:72px}
+  .trans-row{grid-template-columns:1fr;gap:12px;padding:20px}
+  .pbp{padding:48px 20px}
+  .pbp-row{grid-template-columns:1fr}
+  .pbp-time{padding:10px 16px;text-align:left;justify-content:flex-start}
+  .scout{padding:60px 20px}
+  .scout-grid{grid-template-columns:1fr}
+  .scout-left{border-right:none;border-bottom:2px solid var(--line);padding:24px}
+  .scout-right{padding:24px}
+  .reel{padding:60px 20px}
+  .clip-grid{grid-template-columns:1fr}
+  .play{padding:60px 20px}
+  .diagram{aspect-ratio:auto;grid-template-columns:1fr;gap:2px}
+  .lane{border-right:none;border-bottom:1px dashed rgba(255,255,255,.15);padding:24px}
+  .lane:last-child{border-bottom:none}
+  .arrow{top:auto;bottom:-14px;right:50%;transform:translateX(50%) rotate(90deg)}
+  .proj{padding:60px 20px}
+  .proj-head{grid-template-columns:1fr}
+  .proj-table{font-size:12px}
+  .proj-table th, .proj-table td{padding:12px}
+  .post{padding:80px 24px}
+  .roster{padding:40px 20px}
+  .roster-grid{grid-template-columns:1fr;border:none}
+  .r-card{border-right:none;border:1px solid var(--line-2)}
+  .nav-mid{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo"><span class="dot"></span>FUBAR SPORTS</div>
+  <div class="nav-mid">
+    <span>CAREER REPORT — FILE 03</span>
+    <span class="live">LIVE BROADCAST</span>
+  </div>
+  <div class="nav-right">
+    <a href="../index.html#member">← ROSTER</a>
+    <a href="../index.html">FUBAR.CO.JP</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-stripes"></div>
+  <div class="hero-inner">
+    <!-- PLAYER CARD -->
+    <div class="player-card">
+      <div class="pc-band">
+        <span class="pc-band-l">CAREER REPORT · FILE №03</span>
+        <span class="pc-band-r">2026 SEASON</span>
+      </div>
+      <div class="pc-photo">
+        <span class="pc-num">03</span>
+        <span class="pc-pos">PM · SALES</span>
+        <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_tanaka.png" alt="田中 勇冴">
+      </div>
+      <div class="pc-name">
+        <div class="pc-name-jp">TANAKA YUSAE / 田中 勇冴</div>
+        <div class="pc-name-en">TANAKA, Y.</div>
+        <div class="pc-name-role">POSITION · PROJECT MANAGER</div>
+      </div>
+      <div class="pc-vitals">
+        <div class="pc-vital"><div class="pc-vital-k">AGE</div><div class="pc-vital-v">24</div></div>
+        <div class="pc-vital"><div class="pc-vital-k">BATS</div><div class="pc-vital-v">ENG</div></div>
+        <div class="pc-vital"><div class="pc-vital-k">BORN</div><div class="pc-vital-v">FUK</div></div>
+        <div class="pc-vital"><div class="pc-vital-k">SINCE</div><div class="pc-vital-v"><em>'23</em></div></div>
+      </div>
+      <div class="pc-foot">
+        <span>FUBAR ROSTER</span>
+        <span>OFFICIAL · 2026</span>
+      </div>
+    </div>
+
+    <!-- HEADLINE + SEASON -->
+    <div class="hero-side">
+      <div>
+        <div class="hero-kick">PLAYER PROFILE · 2026 SEASON</div>
+        <h1 class="hero-headline">
+          <span class="y1">Y1</span>, №1.<br>
+          <small>入社1年目で営業トップを取った男が、<br>次に狙うのは「やることがない世界」。</small>
+        </h1>
+      </div>
+
+      <!-- SEASON STATS TABLE -->
+      <div class="season-stats">
+        <div class="season-stats-head">
+          <span>CAREER HIGHLIGHTS — 選手通算</span>
+          <span class="t">UPDATED '26</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>SEASON</th><th>ORG</th><th>ROLE</th><th>KEY STAT</th><th>RESULT</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="y">'20-'22</td><td class="t">UNI EVENTS</td><td>Founder</td><td>100人</td><td class="hi">BUILD</td></tr>
+            <tr><td class="y">'22</td><td class="t">COVID</td><td>—</td><td>100→0</td><td>LOSS</td></tr>
+            <tr><td class="y">'22-'23</td><td class="t">KOVAL INC.</td><td>Sales</td><td>¥7M/unit</td><td class="hi">RANK №1</td></tr>
+            <tr><td class="y">'23-</td><td class="t">FUBAR</td><td>PM</td><td>月¥144M</td><td class="hi">ACTIVE</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>TANAKA Y. '22-'23 KOVAL RANK №1 IN YEAR 1</span>
+    <span>¥7M COPY MACHINE · SALES UNIT</span>
+    <span>LED 100-PERSON UNI EVENTS TEAM BEFORE COVID</span>
+    <span>FORMER CLIENT · NOW ON FUBAR ROSTER</span>
+    <span>PM RESPONSIBLE FOR ¥144M/MO CLIENT BUDGETS</span>
+    <span>LEADS HUBSPOT INTL. MEETINGS · EN</span>
+    <span>BUILDING LINE-AI AUTOMATION PIPELINE</span>
+    <span>TANAKA Y. '22-'23 KOVAL RANK №1 IN YEAR 1</span>
+    <span>¥7M COPY MACHINE · SALES UNIT</span>
+    <span>LED 100-PERSON UNI EVENTS TEAM BEFORE COVID</span>
+    <span>FORMER CLIENT · NOW ON FUBAR ROSTER</span>
+    <span>PM RESPONSIBLE FOR ¥144M/MO CLIENT BUDGETS</span>
+  </div>
+</div>
+
+<!-- SECTION 01 — TRANSACTION HISTORY -->
+<section class="section">
+  <div class="section-head">
+    <div class="section-num"><sup>CHAPTER</sup>01</div>
+    <div class="section-title">
+      <div class="k">— TRANSACTION HISTORY</div>
+      <h2>移籍履歴。<em>一度、ゼロ</em>になった男。</h2>
+      <div class="jp">大学時代の100人組織、コロナ、コーバル、そしてFUBAR。田中の4年間は「移籍」の連続だった。</div>
+    </div>
+    <div class="section-meta">FILE №03 · TANAKA, Y.<br>TRANSACTIONS <b>×4</b></div>
+  </div>
+
+  <div class="trans">
+    <div class="trans-head">
+      <span>CAREER MOVES — '20 → '26</span>
+      <span><b>4 MOVES</b></span>
+    </div>
+
+    <div class="trans-row">
+      <div class="trans-date"><b>'20</b>SPRING</div>
+      <div class="trans-from">
+        <div class="trans-arrow-row"><span>◄ FROM</span><span>FUKUSHIMA · 福島</span></div>
+        <div class="trans-name">地元 → <em>大学</em></div>
+        <div class="trans-desc">父親の人脈を起点に、福島の大学生。早い段階から「自分で何かを動かす」志向があった。</div>
+      </div>
+      <div class="trans-to">
+        <div class="trans-arrow-row to"><span>TO ►</span><span>UNI EVENTER</span></div>
+        <div class="trans-name"><em>IT×人材</em> × 100人組織</div>
+        <div class="trans-desc">IT専門のイベンターとして、地方企業と学生のマッチングイベントを企画。<b>リクルートや大手がやらない領域</b>で、売上も組織も伸ばした。</div>
+      </div>
+      <div class="trans-type debut">DEBUT</div>
+    </div>
+
+    <div class="trans-row">
+      <div class="trans-date"><b>'22</b>SPRING</div>
+      <div class="trans-from">
+        <div class="trans-arrow-row"><span>◄ FROM</span><span>UNI EVENTER · 100人</span></div>
+        <div class="trans-name">組織 → <em>機能停止</em></div>
+        <div class="trans-desc">「地方の企業さんが『学生、怖いから』って採用を控え始めて。一気にきつくなりました」。コロナで事業が立ち行かなくなる。</div>
+      </div>
+      <div class="trans-to">
+        <div class="trans-arrow-row to"><span>TO ►</span><span>再出発の選択</span></div>
+        <div class="trans-name">環境依存を <em>捨てる</em></div>
+        <div class="trans-desc">100人の組織が活動停止。「環境に依存しない、<b>個人の武器</b>が要る」——その痛感が、次のキャリア選択を規定した。</div>
+      </div>
+      <div class="trans-type setback">SETBACK</div>
+    </div>
+
+    <div class="trans-row">
+      <div class="trans-date"><b>'22</b>FALL</div>
+      <div class="trans-from">
+        <div class="trans-arrow-row"><span>◄ FROM</span><span>FREE AGENT</span></div>
+        <div class="trans-name">フリー → <em>光通信系</em></div>
+        <div class="trans-desc">縁あって、光通信の前身・コーバルへ。「コピー機を<b>700万</b>とかで売る、結構大変な会社です」。</div>
+      </div>
+      <div class="trans-to">
+        <div class="trans-arrow-row to"><span>TO ►</span><span>KOVAL INC.</span></div>
+        <div class="trans-name">営業1年目 · <em>社内TOP</em></div>
+        <div class="trans-desc">組織運営で培ったコミュ力が、ハードワークの営業現場で効いた。「<b>結局、数字の話ができるかどうかなんですよ</b>」。1年目で営業成績社内№1。</div>
+      </div>
+      <div class="trans-type trade">TRADE</div>
+    </div>
+
+    <div class="trans-row">
+      <div class="trans-date"><b>'23</b>SUMMER</div>
+      <div class="trans-from">
+        <div class="trans-arrow-row"><span>◄ FROM</span><span>KOVAL · RANK №1</span></div>
+        <div class="trans-name">№1を <em>捨てる</em></div>
+        <div class="trans-desc">コーバル営業1年目でトップを取った。でも、コピー機を5年売り続けた先の絵が見えなかった。</div>
+      </div>
+      <div class="trans-to">
+        <div class="trans-arrow-row to"><span>TO ►</span><span>FUBAR (元クライアント)</span></div>
+        <div class="trans-name">営業先 → <em>中の人</em></div>
+        <div class="trans-desc">コーバル時代のクライアントだったFUBARへ移籍。「FUBARの方が<b>面白そうだって思っちゃったんですよね</b>」。今、月予算¥144MのPMとして最前線。</div>
+      </div>
+      <div class="trans-type signed">SIGNED</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 02 — PLAY-BY-PLAY -->
+<div class="pbp">
+  <div class="pbp-inner">
+    <div class="pbp-head">
+      <span class="q">Q2 · 2022</span>
+      <span>PLAY-BY-PLAY · COVID IMPACT</span>
+      <span class="c">FILE 03 · COMMENTARY</span>
+    </div>
+
+    <div class="pbp-row">
+      <div class="pbp-time">T-0:00</div>
+      <div class="pbp-body">
+        <div class="pbp-event">◆ COMMENTARY · STATUS ENTER</div>
+        <div class="pbp-text">田中、2022年春。<b>100人のイベンター組織</b>を率いて順調そのもの。地方企業と学生のマッチング市場で独自ポジションを確立しつつあった。</div>
+      </div>
+    </div>
+
+    <div class="pbp-row">
+      <div class="pbp-time">T+0:12</div>
+      <div class="pbp-body">
+        <div class="pbp-event">◆ PLAY · COVID OUTBREAK</div>
+        <div class="pbp-text">コロナが直撃。地方企業が<b>「学生、怖いから」</b>と対面採用を次々に停止。イベントの開催自体が不可能になる。</div>
+        <div class="pbp-quote">コロナで地方の企業さんが『学生、怖いから』って採用を控え始めて。一気にきつくなりました。</div>
+      </div>
+    </div>
+
+    <div class="pbp-row">
+      <div class="pbp-time">T+0:18</div>
+      <div class="pbp-body">
+        <div class="pbp-event">◆ LOSS · 100 TO ZERO</div>
+        <div class="pbp-text">売上が落ちる。<b>100人の組織が動けなくなる</b>。田中、この瞬間に「<b>環境に依存しない個人の武器</b>」の必要性を身体で学ぶ。ここが田中のキャリアで最大のドローダウン。</div>
+      </div>
+    </div>
+
+    <div class="pbp-row">
+      <div class="pbp-time">T+1:24</div>
+      <div class="pbp-body">
+        <div class="pbp-event">◆ PLAY · DECISION → KOVAL</div>
+        <div class="pbp-text">コーバル入社。<b>700万のコピー機</b>を売る、ハードワークの代名詞のような光通信系営業。「それなら、ガチで武器が身につく」と踏んだ。</div>
+      </div>
+    </div>
+
+    <div class="pbp-row">
+      <div class="pbp-time">T+2:48</div>
+      <div class="pbp-body">
+        <div class="pbp-event">◆ RESULT · RANK №1 IN Y1</div>
+        <div class="pbp-text">1年目で、社内営業成績トップ。大学で100人を束ねた経験と、売上を作る必然性が、結果として現れた。</div>
+        <div class="pbp-quote">結局、数字の話ができるかどうかなんですよ。</div>
+      </div>
+    </div>
+
+    <div class="pbp-row">
+      <div class="pbp-time">T+3:36</div>
+      <div class="pbp-body">
+        <div class="pbp-event">◆ ENCOUNTER · FUBAR</div>
+        <div class="pbp-text">コーバル時代のクライアントがFUBAR。営業で通いながら、齋藤たちの仕事を間近で見続けた。<b>LINEマーケ200社のリアル</b>に触れて、田中の中で何かが動いた。</div>
+        <div class="pbp-quote">営業1年目でトップを取った会社を辞めるのは勇気がいった。でも、FUBARの方が面白そうだって思っちゃったんですよね。</div>
+      </div>
+    </div>
+
+    <div class="pbp-row">
+      <div class="pbp-time">T+4:02</div>
+      <div class="pbp-body">
+        <div class="pbp-event">◆ SIGNED · FUBAR PM</div>
+        <div class="pbp-text">2023年夏、移籍成立。売ってた相手の<b>チームに入った</b>。現在はPMとして月予算¥144M規模のクライアント群を担当。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 03 — PLAY DIAGRAM -->
+<section class="play">
+  <div class="play-inner">
+    <div class="play-head">
+      <div class="play-kick">◆ TACTICS BOARD · TANAKA'S PLAY ◆</div>
+      <h2 class="play-title">田中が設計している<em>シグネチャー・プレー</em></h2>
+      <div class="play-sub">LINE配信のAI自動化パイプライン。「これが完成したら<b>マジでやることない</b>」と田中が言い切る、組織の戦闘力を10倍にする攻めの一手。</div>
+    </div>
+
+    <div class="diagram">
+      <div class="lane">
+        <div class="lane-marker"><span>X</span></div>
+        <div class="lane-num">01</div>
+        <div class="lane-name">AI · WRITER</div>
+        <div class="lane-desc">配信文をAIが量産。過去の高CV文面と齋藤トーンを学習済み。</div>
+        <div class="arrow">▶</div>
+      </div>
+      <div class="lane">
+        <div class="lane-marker"><span>X</span></div>
+        <div class="lane-num">02</div>
+        <div class="lane-name">GEN · IMAGE</div>
+        <div class="lane-desc">バナーを画像生成AIが作成。CTRベンチの過去データに照らして自動選抜。</div>
+        <div class="arrow">▶</div>
+      </div>
+      <div class="lane">
+        <div class="lane-marker"><span>X</span></div>
+        <div class="lane-num">03</div>
+        <div class="lane-name">TEMPLATE</div>
+        <div class="lane-desc">テンプレに差し込み、クライアント別のルールで整形。</div>
+        <div class="arrow">▶</div>
+      </div>
+      <div class="lane">
+        <div class="lane-marker"><span>O</span></div>
+        <div class="lane-num">04</div>
+        <div class="lane-name">LSTEP</div>
+        <div class="lane-desc">Lステップへ直接投入。人間は承認するだけ。PMは戦略だけに集中。</div>
+      </div>
+    </div>
+
+    <p class="play-note"><b>END STATE</b> ＝ 人間は戦略だけを考え、作業はAIが回す。これが完成した時、田中は「次の戦場」へ移る。</p>
+  </div>
+</section>
+
+<!-- SECTION 04 — SCOUTING REPORT -->
+<section class="scout">
+  <div class="scout-inner">
+    <div class="scout-head">
+      <div class="scout-kick">SCOUTING REPORT · CONFIDENTIAL</div>
+      <h2 class="scout-title">選手評価 <em>シート</em></h2>
+      <div class="scout-sub">スキル評価（20-80 Scale / スカウティング慣例）と特性コメント。田中の現在地を内部スカウトが記録したもの。</div>
+    </div>
+
+    <div class="scout-grid">
+      <!-- LEFT: SKILLS -->
+      <div class="scout-left">
+        <div class="scout-skills">
+          <h4>◆ SKILL GRADES · 20-80 SCALE</h4>
+
+          <div class="skill">
+            <div class="skill-top"><span class="skill-name">SALES · 営業力</span><span class="skill-val">75<small>/80</small></span></div>
+            <div class="skill-bar" style="--w:94%"></div>
+            <div class="skill-scale"><span>20</span><span>40</span><span>50</span><span>60</span><span>80</span></div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top"><span class="skill-name">COMMS · コミュ力</span><span class="skill-val">70<small>/80</small></span></div>
+            <div class="skill-bar" style="--w:88%"></div>
+            <div class="skill-scale"><span>20</span><span>40</span><span>50</span><span>60</span><span>80</span></div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top"><span class="skill-name">AI FLUENCY · AI活用</span><span class="skill-val">70<small>/80</small></span></div>
+            <div class="skill-bar" style="--w:88%"></div>
+            <div class="skill-scale"><span>20</span><span>40</span><span>50</span><span>60</span><span>80</span></div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top"><span class="skill-name">ENGLISH · 英語商談</span><span class="skill-val">60<small>/80</small></span></div>
+            <div class="skill-bar" style="--w:75%"></div>
+            <div class="skill-scale"><span>20</span><span>40</span><span>50</span><span>60</span><span>80</span></div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top"><span class="skill-name">TACTICS · 戦略思考</span><span class="skill-val">65<small>/80</small></span></div>
+            <div class="skill-bar" style="--w:81%"></div>
+            <div class="skill-scale"><span>20</span><span>40</span><span>50</span><span>60</span><span>80</span></div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top"><span class="skill-name">TIME MGMT · 時間管理</span><span class="skill-val">55<small>/80</small></span></div>
+            <div class="skill-bar" style="--w:68%"></div>
+            <div class="skill-scale"><span>20</span><span>40</span><span>50</span><span>60</span><span>80</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: TRAITS -->
+      <div class="scout-right">
+        <div class="scout-traits">
+          <h4>◆ SCOUT NOTES · 特性・性格</h4>
+          <div class="trait">
+            <div class="trait-head"><span class="trait-tag red">STRENGTH</span><span class="trait-title">本質を突く目</span></div>
+            <p class="trait-body">PM会議で表面的な議論に流されない。「ライティングで差分つけた結果、あまり変わんないじゃん、結局。<b>なぜならバナーしか見られてないから</b>」——データに基づいて即座に判断できる。</p>
+          </div>
+          <div class="trait">
+            <div class="trait-head"><span class="trait-tag red">STRENGTH</span><span class="trait-title">組織構築経験</span></div>
+            <p class="trait-body">大学時代に100人規模のイベンター組織を構築・運営。24歳にして、多くのプロフェッショナルが一生経験しない規模のマネジメントを既に経験済み。</p>
+          </div>
+          <div class="trait">
+            <div class="trait-head"><span class="trait-tag red">STRENGTH</span><span class="trait-title">逆境耐性</span></div>
+            <p class="trait-body">コロナで<b>100人組織が活動停止</b>する痛みから立ち直り、翌年コピー機営業で№1。一度ゼロになった経験が、リスクを取れる筋肉を作っている。</p>
+          </div>
+          <div class="trait">
+            <div class="trait-head"><span class="trait-tag">NOTE</span><span class="trait-title">時間管理が課題</span></div>
+            <p class="trait-body">業務量が多く、PM/個人プレーヤー/自動化開発の切り替えで負荷が上がる。本人も自覚。次のシーズンの成長テーマ。</p>
+          </div>
+          <div class="trait">
+            <div class="trait-head"><span class="trait-tag">NOTE</span><span class="trait-title">外注・協業の基準が高い</span></div>
+            <p class="trait-body">外注のアウトプットがAIポン出しレベルだった時、「<b>え、まだ構築者いるの？って思ったんだけど。LCP触れるでしょって</b>」と即座に本質を指摘する。ネガではなく、期待値の高さの裏返し。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 — HIGHLIGHT REEL -->
+<section class="reel">
+  <div class="reel-head">
+    <div class="reel-h-l">
+      <div class="k">— HIGHLIGHT REEL · 4 CLIPS</div>
+      <h2>ハイライト <em>映像</em>。</h2>
+    </div>
+    <div class="reel-h-r">SEASON 2026 · SELECTED QUOTES<br>RUNTIME 03:14</div>
+  </div>
+
+  <div class="clip-grid">
+    <div class="clip c1">
+      <span class="clip-tape">CLIP · 01</span>
+      <span class="clip-timecode">00:00:14</span>
+      <div class="clip-body">
+        <p class="clip-sub">「<em>結局、数字の話ができる</em>かどうか。」</p>
+        <p class="clip-caption">— コーバル時代の営業スタイルについて。700万のコピー機を売る現場で、田中が<b>身体で掴んだ営業の本質</b>。</p>
+      </div>
+      <span class="clip-id">FILE 03 · TKN · T00:14</span>
+    </div>
+
+    <div class="clip c2">
+      <span class="clip-tape">CLIP · 02</span>
+      <span class="clip-timecode">00:00:47</span>
+      <div class="clip-body">
+        <p class="clip-sub">「これが完成したら<br>マジで<em>やることない</em>。」</p>
+        <p class="clip-caption">— LINE配信AI自動化プロジェクトの<b>完成後の世界観</b>について。田中の目が一番輝く話題。</p>
+      </div>
+      <span class="clip-id">FILE 03 · TKN · T00:47</span>
+    </div>
+
+    <div class="clip c3">
+      <span class="clip-tape">CLIP · 03</span>
+      <span class="clip-timecode">00:01:32</span>
+      <div class="clip-body">
+        <p class="clip-sub">「え、<em>まだ構築者いるの</em>？<br>LCP触れるでしょって。」</p>
+        <p class="clip-caption">— 外注先のアウトプットがAIポン出しレベルだった時に即座に発した一言。<b>期待値の高さの裏返し</b>。</p>
+      </div>
+      <span class="clip-id">FILE 03 · TKN · T01:32</span>
+    </div>
+
+    <div class="clip c4">
+      <span class="clip-tape">CLIP · 04</span>
+      <span class="clip-timecode">00:02:56</span>
+      <div class="clip-body">
+        <p class="clip-sub">「FUBARの方が<em>面白そうだって</em><br>思っちゃったんですよね。」</p>
+        <p class="clip-caption">— 営業1年目で社内TOPを取ったコーバルを辞めた理由。<b>安定を捨てた瞬間</b>。</p>
+      </div>
+      <span class="clip-id">FILE 03 · TKN · T02:56</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 06 — PROJECTIONS -->
+<section class="proj">
+  <div class="proj-head">
+    <div class="proj-h-l">
+      <div class="k">— ROSTER PROJECTION · 次の3シーズン</div>
+      <h2>次の<em>勝ち筋</em>。</h2>
+    </div>
+  </div>
+
+  <table class="proj-table">
+    <thead>
+      <tr><th>SEASON</th><th>STAGE</th><th>KPI / 勝ち筋</th><th>STATUS</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="y">'23-'25</td>
+        <td class="t">FUBAR · PM Y1-Y2<small>月予算¥144Mクラスのクライアント群を担当</small></td>
+        <td>LINE-AI自動化の基盤構築</td>
+        <td class="hi">ACTIVE</td>
+      </tr>
+      <tr class="future">
+        <td class="y">'26</td>
+        <td class="t">AUTOMATION COMPLETE<small>LINE配信のAI自動化パイプラインを完成、ローンチ</small></td>
+        <td>PM1人で10社→30社</td>
+        <td class="hi">NOW</td>
+      </tr>
+      <tr class="projected">
+        <td class="y">'27</td>
+        <td class="t">SCALE · 横展開<small>自動化パイプラインを全クライアントへ展開</small></td>
+        <td>全PMの戦闘力を3倍</td>
+        <td class="proj">PROJ.</td>
+      </tr>
+      <tr class="projected">
+        <td class="y">'28</td>
+        <td class="t">NEXT BATTLEFIELD<small>自動化が「やることない」状態で完成、次の領域へ</small></td>
+        <td>新事業 / AI×セールス領域</td>
+        <td class="proj">PROJ.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="proj-legend">
+    <span class="past">HISTORY</span>
+    <span class="now">CURRENT</span>
+    <span class="fut">PROJECTION</span>
+  </div>
+</section>
+
+<!-- POSTGAME · CTA -->
+<section class="post">
+  <div class="post-inner">
+    <div class="post-kick">POSTGAME · MESSAGE TO THE NEXT SIGNING</div>
+    <h1 class="post-title">
+      BUILD IT.<br>
+      THEN <em>DON'T</em>.
+      <span class="jp">完成させて、誰もやらなくていい世界を作る。</span>
+    </h1>
+    <p class="post-sub">
+      FUBARは <b>正直きつい</b>。でもそのきつさは、成長してる証拠。<br>
+      コーバルで700万のコピー機を売ってた時もきつかった。あの経験があったから、今がある。
+    </p>
+    <a href="#" class="post-cta">田中と話す</a>
+    <div class="post-sig">— TANAKA, Y. · №03 · FUBAR ROSTER 2026</div>
+  </div>
+</section>
+
+<!-- ROSTER -->
+<section class="roster">
+  <div class="roster-head">◆ OTHER PLAYERS · FUBAR ROSTER ◆</div>
+  <div class="roster-grid">
+    <a href="saito-v2.html" class="r-card"><span class="r-num">01</span><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yuki.png" alt=""><div class="r-info"><div class="n">齋藤 優輝</div><div class="p">CEO · CAPTAIN</div></div></a>
+    <a href="kawate-v2.html" class="r-card"><span class="r-num">02</span><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_kawate.png" alt=""><div class="r-info"><div class="n">川手 麟太郎</div><div class="p">PM</div></div></a>
+    <a href="takaoka-v2.html" class="r-card"><span class="r-num">04</span><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_takaoka.png" alt=""><div class="r-info"><div class="n">高岡 凌世</div><div class="p">PM</div></div></a>
+    <a href="saito-yoshiki.html" class="r-card"><span class="r-num">05</span><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yoshiki.png" alt=""><div class="r-info"><div class="n">齋藤 義輝</div><div class="p">DIV LEAD</div></div></a>
+    <a href="saishu.html" class="r-card"><span class="r-num">06</span><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saishu.png" alt=""><div class="r-info"><div class="n">最首 翼</div><div class="p">DIRECTOR</div></div></a>
+    <a href="ai-v2.html" class="r-card"><span class="r-num">07</span><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_ai.png" alt=""><div class="r-info"><div class="n">FUBAR AI君</div><div class="p">AI PM</div></div></a>
+  </div>
+</section>
+
+<footer class="footer">© 2026 FUBAR SPORTS · CAREER REPORT · FILE №03 · TANAKA Y.</footer>
+
+<script>
+const prog=document.getElementById('prog');
+window.addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.classList.add('in');
+    // also trigger skill bars animation
+    if(e.target.classList.contains('skill')){
+      const b = e.target.querySelector('.skill-bar');
+      if(b) b.style.setProperty('--w', b.style.getPropertyValue('--w'));
+    }
+    io.unobserve(e.target);
+  }
+}),{threshold:.12});
+document.querySelectorAll('.section-head,.trans-row,.pbp-row,.scout-head,.scout-grid,.reel-head,.clip,.play-head,.lane,.proj-head,.proj-table,.post-inner > *,.skill').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+</body>
+</html>

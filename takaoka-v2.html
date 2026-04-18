@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>高岡 凌世 — まだまだ、だからこそ。| FUBAR Member Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f8f4ee;
+  --paper-2:#efe8dc;
+  --cream:#fbf7f0;
+  --ink:#1d1a15;
+  --ink-2:#3a342a;
+  --ink-3:#6b6258;
+  --mute:#a09687;
+  --rose:#c89c8c;
+  --sage:#7a8a6f;
+  --accent:#b8493d;
+  --serif-d:'Cormorant Garamond',serif;
+  --serif-j:'Shippori Mincho',serif;
+  --sans:'Noto Sans JP',sans-serif;
+  --mono:'Inter',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:2;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:200;width:0%;transition:width .1s}
+
+/* magazine masthead */
+.mast{max-width:1440px;margin:0 auto;padding:28px 48px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px}
+.mast-l,.mast-r{font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:var(--ink-3);text-transform:uppercase}
+.mast-r{text-align:right}
+.mast-c{font-family:var(--serif-d);font-weight:500;font-size:32px;letter-spacing:.25em;color:var(--ink);font-style:italic}
+
+/* hero — editorial spread */
+.hero{max-width:1440px;margin:0 auto;padding:20px 48px 80px;display:grid;grid-template-columns:5fr 7fr;gap:64px;min-height:82vh;align-items:stretch;position:relative}
+
+.hero-left{display:flex;flex-direction:column;justify-content:space-between;padding-top:40px}
+.hero-issue{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;margin-bottom:24px;font-weight:500}
+.hero-title{font-family:var(--serif-d);font-weight:300;font-size:clamp(70px,8vw,130px);line-height:.88;letter-spacing:-.015em;color:var(--ink);font-style:italic;margin-bottom:18px}
+.hero-title em{font-style:normal;font-weight:500;color:var(--accent)}
+.hero-title .jp{display:block;font-family:var(--serif-j);font-style:normal;font-weight:400;font-size:.28em;letter-spacing:.05em;margin-top:24px;line-height:1.5;color:var(--ink-2)}
+
+.hero-deck{font-family:var(--serif-j);font-weight:400;font-size:15px;line-height:2.2;color:var(--ink-2);margin-top:32px;max-width:460px;text-wrap:pretty}
+.hero-deck b{font-weight:600;color:var(--ink);border-bottom:1px solid var(--rose);padding-bottom:1px}
+
+.hero-meta{margin-top:40px;padding-top:20px;border-top:1px solid var(--mute);display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.hm-k{font-family:var(--mono);font-size:9px;letter-spacing:.25em;color:var(--mute);text-transform:uppercase;margin-bottom:4px;font-weight:500}
+.hm-v{font-family:var(--serif-d);font-size:26px;color:var(--ink);font-weight:500;line-height:1;letter-spacing:-.005em}
+.hm-v small{font-family:var(--sans);font-size:11px;color:var(--ink-3);margin-left:4px;font-weight:400}
+
+.hero-right{position:relative}
+.hero-photo{position:relative;height:100%;min-height:620px;overflow:hidden;background:var(--paper-2)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;filter:sepia(.08) contrast(1.02) saturate(.92)}
+.hero-caption{position:absolute;right:-16px;bottom:48px;background:var(--paper);padding:14px 20px;font-family:var(--serif-j);font-size:12px;line-height:1.8;color:var(--ink-2);max-width:220px;writing-mode:vertical-rl;font-weight:500;border-left:2px solid var(--accent)}
+.hero-sig{position:absolute;top:24px;left:24px;font-family:var(--serif-d);font-style:italic;font-size:42px;color:var(--paper);font-weight:300;letter-spacing:-.01em;mix-blend-mode:overlay;opacity:.8}
+
+/* divider flourish */
+.flourish{text-align:center;margin:80px 0 40px;font-family:var(--serif-d);font-size:26px;color:var(--accent);letter-spacing:.5em;font-style:italic;font-weight:300}
+
+/* dateline / intro block */
+.intro{max-width:920px;margin:0 auto;padding:0 48px 40px;text-align:center}
+.intro-kick{font-family:var(--mono);font-size:10px;letter-spacing:.35em;color:var(--accent);text-transform:uppercase;margin-bottom:20px;font-weight:500}
+.intro-lead{font-family:var(--serif-j);font-size:19px;line-height:2.3;color:var(--ink-2);font-weight:400;text-wrap:pretty;max-width:720px;margin:0 auto}
+.intro-lead b{color:var(--ink);font-weight:600}
+.intro-byline{font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:var(--mute);text-transform:uppercase;margin-top:32px}
+
+/* chapter headers */
+.ch-head{max-width:1200px;margin:96px auto 48px;padding:0 48px;display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:end}
+.ch-num{font-family:var(--serif-d);font-weight:300;font-size:160px;line-height:.8;color:var(--accent);font-style:italic;letter-spacing:-.04em}
+.ch-num sup{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--mute);text-transform:uppercase;vertical-align:top;margin-left:-12px;display:block;margin-bottom:12px;font-style:normal;font-weight:500}
+.ch-title-wrap{padding-bottom:20px}
+.ch-over{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--ink-3);text-transform:uppercase;margin-bottom:12px;font-weight:500}
+.ch-title{font-family:var(--serif-j);font-weight:600;font-size:clamp(30px,4vw,48px);line-height:1.4;letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
+.ch-title em{font-style:normal;color:var(--accent);font-weight:700;border-bottom:2px solid var(--rose);padding-bottom:2px}
+
+/* body — magazine column */
+.body{max-width:740px;margin:0 auto;padding:0 48px}
+.body p{font-family:var(--serif-j);font-size:15.5px;line-height:2.3;color:var(--ink-2);margin-bottom:22px;text-wrap:pretty;font-weight:400}
+.body p b, .body p strong{font-weight:700;color:var(--ink)}
+.body h3{font-family:var(--serif-j);font-weight:600;font-size:22px;color:var(--ink);margin:56px 0 20px;letter-spacing:-.005em;line-height:1.5;position:relative;padding-left:0}
+.body h3::before{content:'—';color:var(--accent);margin-right:12px;font-weight:400}
+
+.body .dropcap::first-letter{font-family:var(--serif-d);font-weight:500;font-size:78px;float:left;line-height:.82;padding:10px 14px 0 0;color:var(--accent);font-style:italic}
+
+/* pullquote — magazine style */
+.pull{max-width:1000px;margin:80px auto;padding:0 48px;position:relative}
+.pull::before{content:'"';position:absolute;top:-30px;left:48px;font-family:var(--serif-d);font-size:200px;color:var(--rose);opacity:.4;line-height:1;font-weight:500;font-style:italic}
+.pull-q{font-family:var(--serif-d);font-weight:400;font-size:clamp(28px,4.5vw,56px);line-height:1.35;color:var(--ink);font-style:italic;letter-spacing:-.01em;text-wrap:balance;padding-left:60px;position:relative;z-index:2}
+.pull-q em{font-style:normal;font-weight:500;color:var(--accent)}
+.pull-q .jp{display:block;font-family:var(--serif-j);font-style:normal;font-weight:600;font-size:.5em;line-height:1.7;margin-top:20px;color:var(--ink-2);letter-spacing:0}
+.pull-c{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--mute);text-transform:uppercase;margin-top:24px;padding-left:60px;font-weight:500}
+
+/* callout card — editorial sidebar */
+.side{max-width:780px;margin:48px auto;padding:32px 40px;background:var(--paper-2);border:1px solid var(--mute);position:relative}
+.side::before{content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border:1px solid var(--paper);pointer-events:none}
+.side-k{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;font-weight:500}
+.side-title{font-family:var(--serif-j);font-weight:700;font-size:20px;color:var(--ink);margin-bottom:14px;letter-spacing:-.005em;line-height:1.5}
+.side-body{font-family:var(--serif-j);font-size:14.5px;line-height:2.1;color:var(--ink-2);font-weight:400}
+.side-body b{color:var(--ink);font-weight:700}
+
+/* 5L diagram */
+.fivel{max-width:1100px;margin:80px auto;padding:0 48px}
+.fivel-h{text-align:center;margin-bottom:40px}
+.fivel-k{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;font-weight:500}
+.fivel-t{font-family:var(--serif-j);font-size:clamp(28px,3.6vw,44px);font-weight:600;color:var(--ink);letter-spacing:-.01em;line-height:1.4}
+.fivel-t em{font-style:normal;color:var(--accent)}
+.fivel-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:40px}
+.fl{padding:24px 18px;background:var(--cream);border:1px solid var(--mute);position:relative;text-align:center}
+.fl + .fl{border-left:none}
+.fl-n{font-family:var(--serif-d);font-style:italic;font-size:38px;color:var(--accent);line-height:1;margin-bottom:10px;font-weight:400}
+.fl-n small{font-family:var(--mono);font-style:normal;font-size:9px;color:var(--mute);letter-spacing:.2em;display:block;margin-bottom:6px;font-weight:500}
+.fl-t{font-family:var(--serif-j);font-weight:700;font-size:14px;color:var(--ink);margin-bottom:6px;letter-spacing:-.005em;line-height:1.4}
+.fl-d{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);line-height:1.7}
+
+/* numbers grid */
+.nums{max-width:1200px;margin:80px auto;padding:0 48px}
+.nums-h{text-align:center;margin-bottom:32px}
+.nums-k{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;font-weight:500;margin-bottom:14px}
+.nums-t{font-family:var(--serif-j);font-weight:600;font-size:clamp(28px,3.6vw,44px);color:var(--ink);letter-spacing:-.01em;line-height:1.4}
+.nums-t em{font-style:normal;color:var(--accent)}
+.nums-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:32px}
+.num{padding:28px 22px;background:var(--cream);border-top:2px solid var(--accent);text-align:left}
+.num-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.25em;color:var(--ink-3);text-transform:uppercase;margin-bottom:12px;font-weight:500}
+.num-v{font-family:var(--serif-d);font-weight:400;font-size:52px;color:var(--ink);letter-spacing:-.02em;line-height:1;font-style:italic;margin-bottom:8px}
+.num-v em{font-style:italic;color:var(--accent);font-weight:500}
+.num-v small{font-family:var(--sans);font-size:13px;color:var(--ink-3);margin-left:4px;font-style:normal;font-weight:400;letter-spacing:.02em}
+.num-n{font-family:var(--serif-j);font-size:12px;color:var(--ink-3);line-height:1.8;font-weight:400}
+
+/* editorial spread — 2col */
+.spread{max-width:1200px;margin:80px auto;padding:0 48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.spread-l{}
+.spread-l .k{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;font-weight:500}
+.spread-l h3{font-family:var(--serif-d);font-weight:400;font-size:52px;font-style:italic;color:var(--ink);line-height:1.05;letter-spacing:-.015em;margin-bottom:20px}
+.spread-l h3 em{font-style:normal;color:var(--accent);font-weight:500}
+.spread-l .s{font-family:var(--serif-j);font-size:15px;line-height:2.2;color:var(--ink-2);margin-bottom:18px}
+.spread-r{}
+.spread-r ul{list-style:none;padding:0;font-family:var(--serif-j)}
+.spread-r li{padding:18px 0;border-bottom:1px solid var(--mute);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:baseline}
+.spread-r li:last-child{border-bottom:none}
+.spread-r li .n{font-family:var(--serif-d);font-style:italic;font-size:32px;color:var(--accent);font-weight:400;line-height:1}
+.spread-r li .t{font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+.spread-r li .t b{color:var(--ink);font-weight:700}
+
+/* closing — editor's letter */
+.closing{max-width:1440px;margin:100px auto 0;padding:120px 48px;background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.closing::before{content:'';position:absolute;inset:0;background:
+  radial-gradient(circle at 20% 30%, rgba(200,156,140,.15) 0%, transparent 50%),
+  radial-gradient(circle at 80% 70%, rgba(122,138,111,.08) 0%, transparent 50%);
+  pointer-events:none}
+.closing-inner{position:relative;max-width:900px;margin:0 auto;text-align:center}
+.closing-k{font-family:var(--mono);font-size:10px;letter-spacing:.35em;color:var(--rose);text-transform:uppercase;margin-bottom:28px;font-weight:500}
+.closing-h{font-family:var(--serif-d);font-weight:300;font-style:italic;font-size:clamp(48px,7vw,110px);line-height:1;letter-spacing:-.02em;margin-bottom:20px}
+.closing-h em{font-style:normal;color:var(--rose);font-weight:400}
+.closing-h .jp{display:block;font-family:var(--serif-j);font-style:normal;font-weight:600;font-size:.28em;line-height:1.6;margin-top:28px;color:var(--paper)}
+.closing-sub{font-family:var(--serif-j);font-size:15px;line-height:2.1;color:rgba(248,244,238,.75);max-width:580px;margin:32px auto 48px;font-weight:400;text-wrap:pretty}
+.closing-sub b{color:var(--paper);font-weight:700}
+.closing-cta{display:inline-flex;align-items:center;gap:14px;padding:20px 44px;background:var(--rose);color:var(--ink);font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;transition:all .3s}
+.closing-cta:hover{transform:translate(4px,-4px);box-shadow:-4px 4px 0 rgba(200,156,140,.4)}
+.closing-sig{margin-top:56px;font-family:var(--serif-d);font-style:italic;font-size:18px;color:var(--rose);font-weight:400;letter-spacing:.02em}
+.closing-sig b{font-family:var(--serif-j);font-style:normal;color:var(--paper);font-weight:700;margin-left:8px}
+
+/* others */
+.others{max-width:1200px;margin:60px auto;padding:40px 48px}
+.others-h{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--ink-3);text-transform:uppercase;margin-bottom:24px;font-weight:500;display:flex;gap:14px;align-items:center}
+.others-h::after{content:'';flex:1;height:1px;background:var(--mute)}
+.others-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.o-card{display:flex;align-items:center;gap:14px;padding:16px;background:var(--cream);border:1px solid var(--mute);transition:all .3s}
+.o-card:hover{background:var(--paper-2);transform:translateY(-2px)}
+.o-card img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.o-card-n{font-family:var(--serif-j);font-weight:700;font-size:14px;color:var(--ink)}
+.o-card-r{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--ink-3);margin-top:2px;text-transform:uppercase}
+
+.footer{padding:24px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.2em;text-transform:uppercase}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .9s, transform .9s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .mast{padding:20px;grid-template-columns:1fr}
+  .mast-c{font-size:22px;text-align:center}
+  .mast-l,.mast-r{text-align:center}
+  .hero{padding:20px 20px 48px;grid-template-columns:1fr;gap:32px}
+  .hero-photo{min-height:420px}
+  .hero-caption{display:none}
+  .hero-title .jp{font-size:.3em}
+  .intro{padding:0 20px 32px}
+  .ch-head{padding:0 20px;grid-template-columns:1fr;gap:16px;margin:72px auto 32px}
+  .ch-num{font-size:96px}
+  .body{padding:0 20px}
+  .pull{padding:0 20px}
+  .pull::before{left:16px;font-size:120px;top:-12px}
+  .pull-q{padding-left:0}
+  .pull-c{padding-left:0}
+  .side{padding:24px 22px;margin:32px 20px}
+  .fivel{padding:0 20px}
+  .fivel-grid{grid-template-columns:1fr 1fr}
+  .nums{padding:0 20px}
+  .nums-grid{grid-template-columns:1fr 1fr}
+  .spread{padding:0 20px;grid-template-columns:1fr;gap:32px}
+  .closing{padding:72px 24px}
+  .others{padding:20px}
+  .others-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<header class="mast">
+  <div class="mast-l">№ 04 — Takaoka Issue · Spring 2026</div>
+  <div class="mast-c">FUBAR EDITORIAL</div>
+  <div class="mast-r">A Member Story, Quietly Told</div>
+</header>
+
+<!-- HERO SPREAD -->
+<section class="hero">
+  <div class="hero-left">
+    <div>
+      <div class="hero-issue">Feature № 04 — Portrait of a PM</div>
+      <h1 class="hero-title">
+        <em>Still</em><br>
+        becoming.
+        <span class="jp">"まだまだ"だから、<br>ここが面白い。</span>
+      </h1>
+      <p class="hero-deck">
+        入社<b>半年でPMへ昇格</b>。結婚を機に東京を目指す26歳。<b>11案件</b>を同時に抱えながら、「<b>予熱管理ができてないだけ</b>」と自分を分析する、等身大のポートレート。
+      </p>
+    </div>
+    <div class="hero-meta">
+      <div><div class="hm-k">Age</div><div class="hm-v">26<small>y/o</small></div></div>
+      <div><div class="hm-k">Projects</div><div class="hm-v">11<small>案件</small></div></div>
+      <div><div class="hm-k">Promoted</div><div class="hm-v">6mo<small>でPM</small></div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo">
+      <span class="hero-sig">Ryosei.</span>
+      <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_takaoka.png" alt="高岡 凌世">
+      <div class="hero-caption">高岡 凌世 ／ Ryosei Takaoka ／ Project Manager</div>
+    </div>
+  </div>
+</section>
+
+<div class="flourish">❦ ・ ❦</div>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-kick">— The Editor's Introduction —</div>
+  <p class="intro-lead">
+    地方在住、リモートワーク。2026年3月に結婚したばかりの26歳が、入社わずか半年で、<b>11案件のプロジェクトマネージャー</b>を任された。彼の言葉には、飾り気も、虚勢もない。<b>「まだまだ、だからこそ」</b>——その等身大のリアルを、誌面でたどる。
+  </p>
+  <div class="intro-byline">FUBAR EDITORIAL · READING TIME 13 MIN</div>
+</section>
+
+<!-- CH 01 -->
+<div class="ch-head">
+  <div class="ch-num"><sup>Chapter</sup>01</div>
+  <div class="ch-title-wrap">
+    <div class="ch-over">The Question</div>
+    <h2 class="ch-title">時給<em>1,500円</em>。<br>この問いに、正直に向き合った。</h2>
+  </div>
+</div>
+
+<div class="body">
+  <p class="dropcap">地方で育った高岡にとって、東京で働くというのは漠然とした憧れだった。最初のキャリアはディレクション業務。クライアントとのやり取り、スケジュール管理、制作チームへの指示出し。いわゆる「間に立つ」仕事だ。</p>
+
+  <p>「ディレクターって、自分が手を動かすわけじゃないんですよね。でも、自分がちゃんと整理しないと全体が止まる。最初はそれがプレッシャーだったんですけど、だんだん『自分がいないと回らない』っていう実感が出てきて、やりがいに変わっていきました」</p>
+
+  <p>ただ、経験を積むうちに、ある壁にぶつかる。<b>「もっと上流から関わりたい」</b>という欲求だった。クライアントの課題を聞いて、施策を考えて、チームを動かす——その一連の流れをすべて自分でコントロールできる立場に就きたい。</p>
+
+  <h3>自分の市場価値って、今いくら？</h3>
+  <p>「自分の市場価値って、今どれくらいなんだろう」——その問いに向き合ったとき、答えは明確だった。時給換算で<b>約1,500円</b>。コンビニのアルバイトと大きく変わらない。</p>
+
+  <div class="side">
+    <div class="side-k">The Gap · 時給の現実</div>
+    <div class="side-title">¥1,500 → ¥8,000〜10,000 の距離。</div>
+    <div class="side-body">
+      コンサルタントの時給帯は<b>8,000〜10,000円</b>。この距離を埋めるには、「LINEだけ」では足りない。経営に踏み込み、ファネル全体を俯瞰できる<b>PMレベルのスキル</b>が必要だと、高岡はこの時、はっきり言語化した。
+    </div>
+  </div>
+
+  <p>「時給1,500円って聞くと、正直ちょっとショックじゃないですか。でも、それが現実なんですよね。<b>自分がそこに行くには何が足りないのか</b>、真剣に考え始めました」</p>
+</div>
+
+<!-- PULL 01 -->
+<section class="pull">
+  <blockquote class="pull-q">
+    "<em>Still becoming</em>" is not<br>a weakness.<br>It's the whole point.
+    <span class="jp">"まだまだ"は、弱みじゃなくて、伸びしろだ。</span>
+  </blockquote>
+  <div class="pull-c">— Takaoka, on himself</div>
+</section>
+
+<!-- CH 02 -->
+<div class="ch-head">
+  <div class="ch-num"><sup>Chapter</sup>02</div>
+  <div class="ch-title-wrap">
+    <div class="ch-over">The Encounter</div>
+    <h2 class="ch-title">FUBARとの出会い——<br>「<em>上流から関わる</em>」仕事そのもの。</h2>
+  </div>
+</div>
+
+<div class="body">
+  <p>「最初にFUBARのことを知ったとき、正直『LINEマーケティング専門の会社？ ニッチだな』って思ったんですよ」と高岡は笑う。しかし、代表の齋藤優輝と話をする中で、その印象は大きく変わった。</p>
+
+  <p>齋藤が語る<b>「5L分析」</b>というフレームワーク。集客（L1）からLTV（L5）まで、クライアントのビジネスをファネル全体で捉え、ボトルネックを特定して解決する。それは単なる「LINEの配信代行」ではなく、<b>経営コンサルティングに近いアプローチ</b>だった。</p>
+
+  <p>「齋藤さんの話を聞いていて、『この人は本当にクライアントの売上を上げることにコミットしてるんだな』って感じたんです。<b>自分が求めていた『上流から関わる』という仕事そのもの</b>だなって思いました」</p>
+</div>
+
+<!-- 5L DIAGRAM -->
+<section class="fivel">
+  <div class="fivel-h">
+    <div class="fivel-k">The Framework — 高岡が毎日使う武器</div>
+    <div class="fivel-t"><em>5L分析</em>で、クライアントを見る。</div>
+  </div>
+  <div class="fivel-grid">
+    <div class="fl"><div class="fl-n"><small>L1</small>Ⅰ</div><div class="fl-t">集客</div><div class="fl-d">友だち追加の絶対数を伸ばす。母数が全ての起点。</div></div>
+    <div class="fl"><div class="fl-n"><small>L2</small>Ⅱ</div><div class="fl-t">リスト化</div><div class="fl-d">属性データを取る。誰に何を出すかを決めるための準備。</div></div>
+    <div class="fl"><div class="fl-n"><small>L3</small>Ⅲ</div><div class="fl-t">育成</div><div class="fl-d">温度感を上げる。訴求軸をローテーションで設計。</div></div>
+    <div class="fl"><div class="fl-n"><small>L4</small>Ⅳ</div><div class="fl-t">成約</div><div class="fl-d">CVへの導線。LPやフォームの設計まで踏み込む。</div></div>
+    <div class="fl"><div class="fl-n"><small>L5</small>Ⅴ</div><div class="fl-t">LTV/リピート</div><div class="fl-d">一度きりで終わらせない。継続的な関係性の設計。</div></div>
+  </div>
+</section>
+
+<div class="body">
+  <h3>入社半年で、PMへ</h3>
+  <p>55分間のマンツーマン研修を代表自らが行う。「齋藤さんの研修って、テキストを読むとか座学じゃないんですよ。実際のクライアント案件をベースに、<b>『この場合どうする？』『なぜそう判断した？』</b>って問いかけてくる。考える力をつけさせようとしてくれてるんだなって感じます」。その環境が、高岡の成長を加速させた。入社からわずか半年。<b>2026年1月、高岡はPMに昇格した</b>。</p>
+</div>
+
+<!-- CH 03 -->
+<div class="ch-head">
+  <div class="ch-num"><sup>Chapter</sup>03</div>
+  <div class="ch-title-wrap">
+    <div class="ch-over">The Work</div>
+    <h2 class="ch-title">11案件、<em>11の世界</em>を<br>同時に回す。</h2>
+  </div>
+</div>
+
+<div class="body">
+  <p>現在、高岡はPMとして<b>11案件</b>を同時に担当している。その中でも特に大きいのが<b>「マネトレ大学」</b>だ。投資・マネーリテラシーの教育事業を展開するクライアントで、高岡は月間予算管理から配信企画、バナー制作ディレクション、効果測定まで、すべてを統括している。</p>
+
+  <p>「マネトレ大学さんは、ターゲットが30〜50代の高年収層なんですよね。NISA経験者で、自己流で投資をしてきた方々。そういう人たちに『セミナーに来ませんか？』って言うのって、実はすごく難しいんです。だって、<b>自分である程度やれてるって思ってるから</b>。そこをどう動機づけるかが、配信設計のキモになります」</p>
+
+  <p>もう一つの大型案件が<b>DIOクリニックのサイトリニューアル</b>。医療系は規制やガイドラインが厳しく、表現一つひとつに細心の注意が求められる。「ビフォーアフターの写真を使うときのルールとか、効果を謳うときの表現制限とか。<b>知らなかったことだらけでした</b>けど、こういうクライアントの業界特有の事情を理解することこそが、PMの仕事だなって」</p>
+</div>
+
+<!-- NUMBERS -->
+<section class="nums">
+  <div class="nums-h">
+    <div class="nums-k">— The Month in Numbers</div>
+    <div class="nums-t">高岡の、<em>1ヶ月</em>。</div>
+  </div>
+  <div class="nums-grid">
+    <div class="num"><div class="num-k">LINE配信コピー</div><div class="num-v"><em>670</em><small>件/月</small></div><div class="num-n">11案件分の配信コピーを管理。</div></div>
+    <div class="num"><div class="num-k">バナー制作</div><div class="num-v"><em>30</em><small>件/月</small></div><div class="num-n">ディレクション起点で制作チームへ。</div></div>
+    <div class="num"><div class="num-k">同時進行</div><div class="num-v"><em>11</em><small>案件</small></div><div class="num-n">11の異なる業界、11のルール。</div></div>
+    <div class="num"><div class="num-k">Since入社</div><div class="num-v"><em>6</em><small>ヶ月でPM</small></div><div class="num-n">標準キャリアを半分以下で走破。</div></div>
+  </div>
+</section>
+
+<!-- PULL 02 -->
+<section class="pull">
+  <blockquote class="pull-q">
+    Eleven projects,<br>
+    <em>eleven worlds</em>.
+    <span class="jp">11案件やってると、11の異なる世界を同時に回してるような感覚です。</span>
+  </blockquote>
+  <div class="pull-c">— On being a PM at FUBAR</div>
+</section>
+
+<div class="body">
+  <h3>予熱管理ができてないからですかね</h3>
+  <p>業務量は多い。高岡自身も<b>「時間管理が課題」</b>だと認めている。「PMの仕事とディレクターの仕事の切り替えが、まだうまくできてないんですよね。<b>予熱管理ができてないからですかね</b>。朝の段階で、今日はPMモードでいく時間とディレクターモードでいく時間を明確に分けておけば、もっと効率よくできるはずなんですけど」</p>
+
+  <div class="side">
+    <div class="side-k">Editor's Note · 自己分析の解像度</div>
+    <div class="side-title">"予熱管理"という言葉の、高岡らしさ。</div>
+    <div class="side-body">
+      料理でフライパンを温めておくように、仕事でも「次に何をするか」の準備を事前にしておく。<b>その重要性に自分で気づき、自分で言語化できる</b>。この自己分析力こそ、入社半年でPMに昇格した理由だろう。
+    </div>
+  </div>
+</div>
+
+<!-- CH 04 — SPREAD -->
+<div class="ch-head">
+  <div class="ch-num"><sup>Chapter</sup>04</div>
+  <div class="ch-title-wrap">
+    <div class="ch-over">The Vision</div>
+    <h2 class="ch-title">そして、<em>東京へ</em>。</h2>
+  </div>
+</div>
+
+<section class="spread">
+  <div class="spread-l">
+    <div class="k">— The Next Step</div>
+    <h3>time to move <em>upward</em>.</h3>
+    <p class="s">2026年3月に結婚したばかり。新生活と東京への移転という2つの変化を同時に見据えながら、仕事への情熱は増すばかりだ。</p>
+    <p class="s">「結婚して変わったことは、『<b>自分だけの人生じゃない</b>』っていう意識ですかね。パートナーを幸せにするためにも、もっと稼がなきゃいけないし、もっとスキルを上げなきゃいけない。FUBARで働いていると、<b>頑張った分だけ返ってくる</b>っていう実感があるので」</p>
+  </div>
+  <div class="spread-r">
+    <ul>
+      <li><span class="n">i.</span><span class="t"><b>時給を10,000円へ</b>。コンサルレベルの単価に見合うスキルを、3年以内に。</span></li>
+      <li><span class="n">ii.</span><span class="t"><b>東京へ移住</b>。FUBARの本拠地で、メンバーと毎日顔を合わせて仕事がしたい。</span></li>
+      <li><span class="n">iii.</span><span class="t"><b>担当クライアントの全社を伸ばす</b>。「FUBARに頼んでよかった」と言われたい。</span></li>
+      <li><span class="n">iv.</span><span class="t"><b>組織の中核メンバーへ</b>。いずれ、次の世代のPMを育てる側にまわりたい。</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="closing-inner">
+    <div class="closing-k">— An Editor's Letter to the Next Teammate —</div>
+    <h2 class="closing-h">
+      Still <em>becoming</em>.<br>
+      Still <em>growing</em>.
+      <span class="jp">"まだまだ"な自分を、認めて、動ける場所。</span>
+    </h2>
+    <p class="closing-sub">
+      楽な会社じゃない。でも<b>楽な会社の5年</b>より、<b>FUBARの1年</b>のほうが濃い——そう言い切れる場所。<br><br>
+      「全体感の把握がまだしきれてない」と素直に言える謙虚さ。「予熱管理ができてないからですかね」と自問できる自己分析力。<b>等身大のままで、上に行ける</b>人を、待っている。
+    </p>
+    <a href="#" class="closing-cta">高岡と話す →</a>
+    <div class="closing-sig">— Spring 2026 ·<b>高岡 凌世</b></div>
+  </div>
+</section>
+
+<!-- OTHERS -->
+<section class="others">
+  <div class="others-h">Other Features — Member Issues</div>
+  <div class="others-grid">
+    <a href="saito-v2.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yuki.png" alt=""><div><div class="o-card-n">齋藤 優輝</div><div class="o-card-r">CEO</div></div></a>
+    <a href="kawate-v2.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_kawate.png" alt=""><div><div class="o-card-n">川手 麟太郎</div><div class="o-card-r">PM</div></div></a>
+    <a href="tanaka-v2.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_tanaka.png" alt=""><div><div class="o-card-n">田中 勇冴</div><div class="o-card-r">PM</div></div></a>
+    <a href="saito-yoshiki.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yoshiki.png" alt=""><div><div class="o-card-n">齋藤 義輝</div><div class="o-card-r">Division Lead</div></div></a>
+    <a href="saishu.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saishu.png" alt=""><div><div class="o-card-n">最首 翼</div><div class="o-card-r">Director</div></div></a>
+    <a href="ai-v2.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_ai.png" alt=""><div><div class="o-card-n">FUBAR AI君</div><div class="o-card-r">AI PM</div></div></a>
+  </div>
+</section>
+
+<footer class="footer">© 2026 FUBAR EDITORIAL — № 04 / RYOSEI TAKAOKA</footer>
+
+<script>
+const prog=document.getElementById('prog');
+window.addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.ch-head,.body p,.body h3,.side,.pull,.fl,.num,.spread-l > *,.spread-r li,.closing-inner > *').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+</body>
+</html>

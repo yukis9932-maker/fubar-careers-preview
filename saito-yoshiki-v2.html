@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SAKUEN Blueprint №01 — 咲縁事業 設計図 | 齋藤 義輝</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef1ee;         /* blueprint paper (blue-tinted) */
+  --blue:#0d3b66;          /* blueprint blue */
+  --blue-2:#1a4d7a;
+  --blue-dark:#072844;
+  --blue-soft:#4a7cac;
+  --ink:#0a1a26;
+  --line:#5a7a96;
+  --line-soft:#a5b7c9;
+  --accent:#c85449;        /* redline / stamp */
+  --gold:#b08a2e;
+  --grid:rgba(13,59,102,.10);
+
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --serif:'Shippori Mincho','Noto Serif JP',serif;
+  --sans:'Noto Sans JP',sans-serif;
+  --display:'Archivo',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--blue);line-height:1.9;overflow-x:hidden;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:24px 24px, 24px 24px;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:200;width:0%;transition:width .1s}
+
+/* ===============================================
+   SHEET — every major section is a titled drawing
+   =============================================== */
+.sheet{max-width:1440px;margin:24px auto;background:var(--paper);border:1.5px solid var(--blue);position:relative;padding:0}
+.sheet-frame{border:1px solid var(--blue);margin:8px;padding:40px 48px 100px;position:relative;min-height:calc(100vh - 80px)}
+
+/* title block at bottom-right of every sheet */
+.tblock{position:absolute;right:8px;bottom:8px;display:grid;grid-template-columns:repeat(4,auto);border:1px solid var(--blue);background:var(--paper);font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue)}
+.tb-cell{padding:10px 14px;border-right:1px solid var(--blue);min-width:110px}
+.tb-cell:last-child{border-right:0}
+.tb-cell b{display:block;font-family:var(--display);font-weight:700;font-size:14px;color:var(--blue-dark);margin-top:4px;letter-spacing:.02em;text-transform:none}
+.tb-cell.accent b{color:var(--accent)}
+
+/* sheet header — drawing number + title */
+.sh-hd{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;padding-bottom:16px;margin-bottom:40px;border-bottom:1.5px solid var(--blue)}
+.sh-hd-n{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--blue-soft)}
+.sh-hd-n b{display:block;font-family:var(--display);font-weight:900;font-size:34px;color:var(--blue-dark);letter-spacing:-.02em;margin-top:4px}
+.sh-hd-t{text-align:center;font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.3em;color:var(--blue);text-transform:uppercase}
+.sh-hd-r{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-soft);text-align:right;line-height:1.8}
+
+/* registration marks corners */
+.reg{position:absolute;width:16px;height:16px;border:1px solid var(--accent)}
+.reg::before,.reg::after{content:'';position:absolute;background:var(--accent)}
+.reg::before{left:50%;top:-4px;bottom:-4px;width:1px;transform:translateX(-50%)}
+.reg::after{top:50%;left:-4px;right:-4px;height:1px;transform:translateY(-50%)}
+.reg-tl{top:-1px;left:-1px}
+.reg-tr{top:-1px;right:-1px}
+.reg-bl{bottom:-1px;left:-1px}
+.reg-br{bottom:-1px;right:-1px}
+
+/* ==========================================
+   SHEET A-01 · TITLE SHEET (hero)
+   ========================================== */
+.cover .sheet-frame{min-height:calc(100vh - 48px);padding:48px 64px 120px;display:grid;grid-template-rows:auto 1fr auto}
+
+.cover-top{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:32px;padding-bottom:20px;border-bottom:2px solid var(--blue)}
+.cover-project{font-family:var(--mono);font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.cover-client{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--blue-soft)}
+.cover-client b{display:block;font-family:var(--display);font-weight:700;font-size:22px;color:var(--blue-dark);margin-top:4px;letter-spacing:.15em}
+.cover-rev{text-align:right;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-soft);line-height:1.8}
+
+/* cover body — huge title + portrait */
+.cover-body{display:grid;grid-template-columns:7fr 5fr;gap:56px;padding:64px 0;position:relative}
+.cover-body::before{
+  content:'';position:absolute;top:24px;bottom:24px;left:calc(7/12*100% - 28px);width:1px;
+  background-image:linear-gradient(var(--line) 50%, transparent 50%);background-size:1px 12px;
+}
+
+.cover-l{position:relative}
+.cover-kick{font-family:var(--mono);font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.cover-kick::before{content:'';width:40px;height:1px;background:var(--accent)}
+.cover-title{font-family:var(--display);font-weight:900;font-size:clamp(60px,9vw,160px);line-height:.86;letter-spacing:-.035em;color:var(--blue-dark);text-transform:uppercase}
+.cover-title em{font-style:normal;color:var(--accent);font-weight:900;display:inline-block}
+.cover-title .sub{display:block;font-family:var(--mono);font-weight:500;font-size:.15em;color:var(--blue-soft);letter-spacing:.3em;margin-top:20px;text-transform:uppercase}
+.cover-jp{font-family:var(--serif);font-weight:700;font-size:32px;line-height:1.6;color:var(--blue-dark);margin-top:32px;letter-spacing:.02em;max-width:620px}
+.cover-jp em{font-style:normal;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}
+.cover-abstract{margin-top:32px;padding:20px 24px;border:1px solid var(--blue);background:rgba(255,255,255,.4);font-family:var(--serif);font-size:14px;line-height:2;color:var(--blue-dark);max-width:560px;text-wrap:pretty;position:relative}
+.cover-abstract::before{content:'ABSTRACT — 設計概要書';position:absolute;top:-10px;left:12px;background:var(--paper);padding:0 8px;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--accent);font-weight:600}
+.cover-abstract b{color:var(--accent);font-weight:700}
+
+.cover-r{position:relative}
+.cover-photo-block{border:1.5px solid var(--blue);padding:10px;background:var(--paper);position:relative}
+.cover-photo{aspect-ratio:3/4;overflow:hidden;background:#ccd4dd;position:relative;filter:grayscale(.3) contrast(1.05)}
+.cover-photo img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;opacity:.88}
+.cover-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg, rgba(13,59,102,.12) 0%, transparent 40%, transparent 60%, rgba(13,59,102,.08) 100%);pointer-events:none}
+.cover-photo-label{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:14px 4px 4px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.cover-photo-label b{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:none;color:var(--blue-dark)}
+.cover-stamp{position:absolute;top:-20px;right:-20px;width:120px;height:120px;border:2px solid var(--accent);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);font-weight:700;text-align:center;transform:rotate(-12deg);background:rgba(238,241,238,.95);line-height:1.4}
+.cover-stamp b{font-family:var(--display);font-size:18px;letter-spacing:.05em;color:var(--accent);font-weight:900;margin:4px 0 2px}
+
+/* key plan summary strip */
+.cover-strip{border-top:1.5px solid var(--blue);padding-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.cs-cell{padding:0 20px;border-right:1px solid var(--line)}
+.cs-cell:first-child{padding-left:0}
+.cs-cell:last-child{border-right:none}
+.cs-k{font-family:var(--mono);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--blue-soft);margin-bottom:8px}
+.cs-v{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;color:var(--blue-dark);letter-spacing:-.01em}
+.cs-v em{font-style:normal;color:var(--accent)}
+.cs-v small{font-family:var(--mono);font-weight:500;font-size:11px;color:var(--blue-soft);margin-left:4px;letter-spacing:.05em}
+
+/* ==========================================
+   SHEET A-02 · DRAWING INDEX (目次)
+   ========================================== */
+.index-grid{display:grid;grid-template-columns:2fr 3fr;gap:48px;margin-top:24px}
+.index-intro{padding-right:24px}
+.index-intro h3{font-family:var(--serif);font-weight:700;font-size:44px;line-height:1.2;color:var(--blue-dark);margin-bottom:20px;letter-spacing:-.01em}
+.index-intro h3 em{font-style:normal;color:var(--accent)}
+.index-intro p{font-family:var(--serif);font-size:15px;line-height:2.1;color:var(--blue-2);text-wrap:pretty}
+.index-intro p b{color:var(--accent);font-weight:700}
+.index-intro p + p{margin-top:14px}
+
+.dwg-list{border:1px solid var(--blue);background:rgba(255,255,255,.4)}
+.dwg-h{display:grid;grid-template-columns:80px 1fr 120px 80px;gap:16px;padding:12px 20px;background:var(--blue);color:var(--paper);font-family:var(--mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;font-weight:600}
+.dwg-row{display:grid;grid-template-columns:80px 1fr 120px 80px;gap:16px;padding:16px 20px;border-bottom:1px dashed var(--line-soft);font-family:var(--mono);font-size:11px;align-items:center;transition:background .2s}
+.dwg-row:last-child{border-bottom:none}
+.dwg-row:hover{background:rgba(13,59,102,.06)}
+.dwg-no{font-family:var(--display);font-weight:700;color:var(--accent);letter-spacing:.05em}
+.dwg-t{font-family:var(--serif);font-weight:700;font-size:14px;color:var(--blue-dark);letter-spacing:-.005em;line-height:1.4}
+.dwg-t small{display:block;font-family:var(--mono);font-weight:400;font-size:10px;color:var(--blue-soft);margin-top:3px;letter-spacing:.08em;text-transform:uppercase}
+.dwg-scale{color:var(--blue-2);letter-spacing:.1em;text-transform:uppercase}
+.dwg-sheet{text-align:right;font-family:var(--display);font-weight:700;font-size:15px;color:var(--blue-dark);letter-spacing:.02em}
+
+/* ==========================================
+   SHEET A-03 · SITE PLAN (全体配置図)
+   ========================================== */
+.site-body{margin-top:16px}
+.site-legend{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:32px;padding:16px 20px;border:1px solid var(--line);background:rgba(255,255,255,.5)}
+.sl{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-dark)}
+.sl-dot{width:14px;height:14px;border:1.5px solid var(--blue-dark);flex-shrink:0}
+.sl-dot.f{background:var(--blue)}
+.sl-dot.h{background:repeating-linear-gradient(45deg, var(--blue-dark) 0px, var(--blue-dark) 1px, transparent 1px, transparent 4px)}
+.sl-dot.r{border-color:var(--accent);background:var(--accent)}
+.sl-dot.g{border-color:var(--gold);background:var(--gold)}
+.sl-dot.n{background:var(--paper)}
+
+.site-map{position:relative;padding:60px 40px;border:1.5px solid var(--blue);background:
+  linear-gradient(var(--grid) 1px, transparent 1px),
+  linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:16px 16px, 16px 16px;
+  background-color:rgba(255,255,255,.35);
+  min-height:560px;
+}
+.site-title{position:absolute;top:16px;left:16px;font-family:var(--mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.site-compass{position:absolute;top:16px;right:20px;text-align:center}
+.site-compass svg{display:block}
+
+/* zones */
+.zone{position:absolute;border:1.5px solid var(--blue-dark);background:rgba(13,59,102,.04);padding:16px 18px}
+.zone-k{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
+.zone-t{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--blue-dark);line-height:1.4;margin-bottom:6px;letter-spacing:-.005em}
+.zone-t em{font-style:normal;color:var(--accent)}
+.zone-d{font-family:var(--serif);font-size:12px;color:var(--blue-2);line-height:1.7}
+.zone-d b{font-weight:700;color:var(--blue-dark)}
+.zone-n{position:absolute;top:-10px;left:-10px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--paper);font-family:var(--display);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+
+.z1{top:80px;left:40px;width:330px}
+.z2{top:80px;right:40px;width:330px}
+.z3{bottom:200px;left:40px;width:330px}
+.z4{bottom:200px;right:40px;width:330px}
+.z5{top:50%;left:50%;transform:translate(-50%,-50%);width:260px;border-color:var(--accent);background:rgba(200,84,73,.08);border-style:solid;border-width:2px}
+
+/* connections — radial lines from center */
+.site-map svg.connect{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* ==========================================
+   SHEET A-04 · SECTION A-A' · 60MIN INTERVIEW
+   ========================================== */
+.section-head{margin-bottom:32px}
+.section-scale{display:inline-block;padding:4px 12px;border:1px solid var(--blue-dark);font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-dark);font-weight:600;margin-bottom:12px}
+.section-t{font-family:var(--serif);font-weight:700;font-size:36px;line-height:1.3;color:var(--blue-dark);letter-spacing:-.01em;margin-bottom:8px}
+.section-t em{font-style:normal;color:var(--accent)}
+.section-lead{font-family:var(--serif);font-size:14px;line-height:2;color:var(--blue-2);max-width:780px;text-wrap:pretty}
+.section-lead b{color:var(--blue-dark);font-weight:700}
+
+/* the actual section drawing — horizontal timeline with vertical "depth" */
+.sec-dwg{position:relative;margin-top:40px;padding:32px 24px 40px;border:1px solid var(--blue);background:rgba(255,255,255,.5)}
+.sec-scale{display:flex;justify-content:space-between;margin-bottom:8px;font-family:var(--mono);font-size:10px;color:var(--blue-soft);letter-spacing:.1em}
+.sec-axis{height:2px;background:var(--blue-dark);position:relative;margin:8px 0 20px}
+.sec-axis::before,.sec-axis::after{content:'';position:absolute;top:50%;width:8px;height:8px;background:var(--blue-dark);border-radius:50%;transform:translateY(-50%)}
+.sec-axis::before{left:-4px}
+.sec-axis::after{right:-4px}
+.sec-ticks{display:grid;grid-template-columns:repeat(3,1fr);position:absolute;top:-4px;left:0;right:0;height:10px;pointer-events:none}
+.sec-tick{height:10px;border-left:1px solid var(--blue-dark)}
+.sec-tick:last-child{border-right:1px solid var(--blue-dark)}
+
+.sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.sec-phase{padding:24px 22px;background:rgba(255,255,255,.7);border-top:3px solid var(--blue-dark);position:relative}
+.sec-phase.p2{border-top-color:var(--accent);background:rgba(200,84,73,.04)}
+.sec-phase-time{font-family:var(--mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--blue-soft);margin-bottom:8px;font-weight:600}
+.sec-phase-time b{color:var(--accent)}
+.sec-phase-n{font-family:var(--display);font-weight:900;font-size:72px;line-height:.9;color:var(--blue-dark);letter-spacing:-.03em;margin-bottom:8px}
+.sec-phase.p2 .sec-phase-n{color:var(--accent)}
+.sec-phase-t{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--blue-dark);line-height:1.4;margin-bottom:10px}
+.sec-phase-d{font-family:var(--serif);font-size:12.5px;color:var(--blue-2);line-height:1.8;text-wrap:pretty}
+.sec-phase-d b{font-weight:700;color:var(--blue-dark)}
+
+/* depth callout — the "why x 3" */
+.depth{margin-top:48px;padding:32px 32px;border:2px solid var(--accent);background:rgba(200,84,73,.04);position:relative}
+.depth::before{content:'DETAIL — 深掘りの断面図';position:absolute;top:-10px;left:20px;background:var(--paper);padding:0 10px;font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:var(--accent);font-weight:700}
+.depth-h{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--blue-dark);margin-bottom:18px;line-height:1.4;letter-spacing:-.005em}
+.depth-h em{font-style:normal;color:var(--accent)}
+.depth-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:stretch}
+.dp{padding:14px 12px;border:1px solid var(--line);background:rgba(255,255,255,.6);font-family:var(--serif);font-size:12px;line-height:1.7;color:var(--blue-dark);text-align:center;position:relative}
+.dp.q{border-color:var(--blue-dark);background:rgba(13,59,102,.06);font-weight:700}
+.dp.a{border-color:var(--accent);background:rgba(200,84,73,.06)}
+.dp-k{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-soft);margin-bottom:6px;font-weight:600}
+.dp-k b{color:var(--accent)}
+.dp-t{font-size:13px;line-height:1.6}
+.dp-t em{font-style:normal;color:var(--accent);font-weight:700}
+.dp-arrow{position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--accent);font-family:var(--mono);font-size:18px;font-weight:700;z-index:2}
+.dp-arrow.last{display:none}
+.depth-foot{margin-top:24px;padding-top:18px;border-top:1px dashed var(--line);font-family:var(--serif);font-size:14px;line-height:2;color:var(--blue-dark);text-wrap:pretty;max-width:920px}
+.depth-foot b{color:var(--accent);font-weight:700}
+
+/* ==========================================
+   SHEET A-05 · SPECIFICATION SHEET (仕様書)
+   ========================================== */
+.spec-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-top:16px}
+.spec-h-l h3{font-family:var(--serif);font-weight:700;font-size:36px;line-height:1.3;color:var(--blue-dark);letter-spacing:-.01em;margin-bottom:8px}
+.spec-h-l h3 em{font-style:normal;color:var(--accent)}
+.spec-h-l p{font-family:var(--serif);font-size:14px;line-height:2;color:var(--blue-2);text-wrap:pretty;max-width:520px}
+.spec-h-r{padding:20px 24px;border:1px solid var(--blue);background:rgba(255,255,255,.45);font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--blue-dark);line-height:2}
+.spec-h-r b{color:var(--accent);font-weight:700}
+
+/* spec table like a schedule */
+.spec-table{margin-top:32px;border:1px solid var(--blue);background:var(--paper)}
+.spec-tr{display:grid;grid-template-columns:60px 2fr 1.5fr 1.5fr 1fr;gap:0}
+.spec-tr.head{background:var(--blue);color:var(--paper);font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.spec-tr.head .spec-td{border-color:var(--blue-2);padding:12px 16px}
+.spec-tr:not(.head){border-top:1px solid var(--line-soft);transition:background .2s}
+.spec-tr:not(.head):hover{background:rgba(13,59,102,.04)}
+.spec-td{padding:16px;border-right:1px solid var(--line-soft);font-family:var(--serif);font-size:13px;line-height:1.6;color:var(--blue-dark)}
+.spec-td:last-child{border-right:none}
+.spec-td.n{font-family:var(--display);font-weight:700;color:var(--accent);letter-spacing:.02em;text-align:center}
+.spec-td.t{font-weight:700}
+.spec-td.t small{display:block;font-family:var(--mono);font-weight:400;font-size:10px;color:var(--blue-soft);letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+.spec-td.now{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--blue-2)}
+.spec-td.tgt{font-family:var(--display);font-size:20px;font-weight:800;color:var(--accent);letter-spacing:-.01em;line-height:1.2}
+.spec-td.tgt small{font-family:var(--mono);font-size:10px;color:var(--blue-soft);font-weight:500;letter-spacing:.08em;margin-left:4px}
+.spec-td.gap{font-family:var(--mono);font-size:11px;color:var(--blue-dark);letter-spacing:.05em;font-weight:600;text-align:right}
+
+/* headline number box */
+.headline{margin-top:40px;display:grid;grid-template-columns:3fr 2fr;gap:1px;background:var(--blue);border:1px solid var(--blue)}
+.hl-main{background:var(--paper);padding:40px 40px}
+.hl-kick{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:14px}
+.hl-v{font-family:var(--display);font-weight:900;font-size:clamp(84px,14vw,180px);line-height:.85;color:var(--blue-dark);letter-spacing:-.04em;margin-bottom:8px}
+.hl-v em{font-style:normal;color:var(--accent);font-weight:900}
+.hl-u{font-family:var(--serif);font-weight:600;font-size:18px;color:var(--blue-2)}
+.hl-desc{background:var(--paper);padding:40px;display:flex;flex-direction:column;justify-content:center;font-family:var(--serif);font-size:15px;line-height:2;color:var(--blue-dark);text-wrap:pretty}
+.hl-desc b{color:var(--accent);font-weight:700}
+
+/* ==========================================
+   SHEET A-06 · ELEVATION (立面図 / タイムライン)
+   ========================================== */
+.elev-head{margin-bottom:32px}
+.elev{position:relative;margin-top:24px;padding:60px 0 40px;border-top:1.5px solid var(--blue-dark);border-bottom:1.5px solid var(--blue-dark)}
+.elev-axis{position:relative;height:180px;display:grid;grid-template-columns:repeat(5,1fr);background:
+  linear-gradient(to right, var(--line-soft) 1px, transparent 1px) 0 bottom / 20% 100% no-repeat,
+  linear-gradient(to right, var(--line-soft) 1px, transparent 1px) 20% bottom / 20% 100% no-repeat,
+  linear-gradient(to right, var(--line-soft) 1px, transparent 1px) 40% bottom / 20% 100% no-repeat,
+  linear-gradient(to right, var(--line-soft) 1px, transparent 1px) 60% bottom / 20% 100% no-repeat,
+  linear-gradient(to right, var(--line-soft) 1px, transparent 1px) 80% bottom / 20% 100% no-repeat
+}
+.elev-bar{position:relative;border-left:1px dashed var(--line-soft);padding:0 16px}
+.elev-bar:last-child{border-right:1px dashed var(--line-soft)}
+.elev-bar::before{content:'';position:absolute;left:16px;right:16px;bottom:0;background:var(--blue-dark);border-top:2px solid var(--accent);height:var(--h,20%)}
+.elev-bar.r::before{background:var(--accent);border-top-color:var(--blue-dark)}
+.elev-year{position:absolute;bottom:-28px;left:0;right:0;text-align:center;font-family:var(--display);font-weight:800;font-size:20px;color:var(--blue-dark);letter-spacing:-.01em}
+.elev-year small{display:block;font-family:var(--mono);font-size:9px;font-weight:500;color:var(--blue-soft);letter-spacing:.15em;text-transform:uppercase;margin-top:2px}
+.elev-lbl{position:absolute;top:-30px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--blue-dark);font-weight:600}
+.elev-lbl b{display:block;font-family:var(--display);font-weight:800;font-size:16px;color:var(--accent);letter-spacing:-.01em}
+
+.elev-captions{margin-top:48px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.ec{padding:14px;border-top:2px solid var(--blue-dark);font-family:var(--serif);font-size:12px;line-height:1.7;color:var(--blue-2)}
+.ec.r{border-top-color:var(--accent)}
+.ec-t{font-family:var(--display);font-weight:800;font-size:14px;color:var(--blue-dark);margin-bottom:6px;letter-spacing:.02em}
+.ec.r .ec-t{color:var(--accent)}
+.ec b{font-weight:700;color:var(--blue-dark)}
+
+/* ==========================================
+   SHEET A-07 · PULL QUOTE (redline annotation)
+   ========================================== */
+.pull-sheet .sheet-frame{padding:100px 64px 140px;text-align:center}
+.pull-k{font-family:var(--mono);font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:28px}
+.pull-q{font-family:var(--serif);font-weight:700;font-size:clamp(36px,6vw,78px);line-height:1.25;color:var(--blue-dark);letter-spacing:-.015em;margin-bottom:28px;text-wrap:balance;max-width:1100px;margin-left:auto;margin-right:auto;position:relative}
+.pull-q em{font-style:normal;color:var(--accent)}
+.pull-q::before{content:'';position:absolute;top:-28px;left:50%;transform:translateX(-50%);width:68px;height:2px;background:var(--accent)}
+.pull-cite{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--blue-soft);font-weight:600}
+.pull-cite b{color:var(--accent)}
+
+/* ==========================================
+   SHEET A-08 · BILL OF QUANTITIES (数量表)
+   ========================================== */
+.boq-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
+.boq-col{border:1px solid var(--blue);background:rgba(255,255,255,.45);padding:28px}
+.boq-col-k{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:14px}
+.boq-col-t{font-family:var(--serif);font-weight:700;font-size:24px;color:var(--blue-dark);line-height:1.4;margin-bottom:20px;letter-spacing:-.005em}
+.boq-col-t em{font-style:normal;color:var(--accent)}
+.boq-list{display:grid;gap:2px}
+.boq{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding:12px 0}
+.boq + .boq{border-top:1px dashed var(--line-soft)}
+.boq-n{font-family:var(--display);font-weight:700;font-size:18px;color:var(--accent);line-height:1;min-width:32px}
+.boq-t{font-family:var(--serif);font-weight:600;font-size:14px;color:var(--blue-dark);line-height:1.6;letter-spacing:-.005em}
+.boq-t small{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;color:var(--blue-2);margin-top:3px;letter-spacing:.02em;line-height:1.7;font-style:normal}
+.boq-v{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-dark);font-weight:600;padding:3px 8px;border:1px solid var(--blue-dark);white-space:nowrap}
+
+/* ==========================================
+   SHEET A-09 · SIGN-OFF / CLOSING
+   ========================================== */
+.signoff .sheet-frame{background:var(--blue-dark);color:var(--paper);border-color:var(--blue-dark);padding:80px 64px 140px}
+.signoff.sheet{border-color:var(--blue-dark);background:var(--blue-dark)}
+.signoff .reg{border-color:var(--accent)}
+.signoff .sh-hd{border-bottom-color:var(--accent)}
+.signoff .sh-hd-n{color:var(--blue-soft)}
+.signoff .sh-hd-n b{color:var(--paper)}
+.signoff .sh-hd-t{color:var(--paper)}
+.signoff .sh-hd-r{color:var(--blue-soft)}
+.signoff .tblock{border-color:var(--accent);background:var(--blue-dark);color:var(--paper)}
+.signoff .tb-cell{border-right-color:var(--accent)}
+.signoff .tb-cell b{color:var(--paper)}
+.signoff .tb-cell.accent b{color:var(--accent)}
+
+.so-inner{max-width:1000px;margin:0 auto;text-align:center;padding:40px 0 0}
+.so-k{font-family:var(--mono);font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:28px}
+.so-h{font-family:var(--serif);font-weight:700;font-size:clamp(42px,6vw,84px);line-height:1.12;color:var(--paper);letter-spacing:-.02em;margin-bottom:20px;text-wrap:balance}
+.so-h em{font-style:normal;color:var(--accent)}
+.so-jp{font-family:var(--serif);font-weight:500;font-size:17px;line-height:2.1;color:rgba(238,241,238,.78);text-wrap:pretty;max-width:720px;margin:0 auto 48px}
+.so-jp b{color:var(--paper);font-weight:700}
+.so-cta{display:inline-flex;align-items:center;gap:16px;padding:22px 56px;background:var(--accent);color:var(--paper);font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.25em;text-transform:uppercase;transition:all .3s;border:0}
+.so-cta:hover{transform:translate(4px,-4px);box-shadow:-4px 4px 0 rgba(200,84,73,.4)}
+.so-sign{margin-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:760px;margin-left:auto;margin-right:auto;text-align:left}
+.so-sign-box{border-top:1px solid var(--accent);padding-top:14px}
+.so-sign-k{font-family:var(--mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--blue-soft);font-weight:600;margin-bottom:8px}
+.so-sign-v{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--paper);letter-spacing:-.005em}
+.so-sign-v small{display:block;font-family:var(--mono);font-weight:500;font-size:10px;color:var(--blue-soft);margin-top:4px;letter-spacing:.15em;text-transform:uppercase}
+
+/* ==========================================
+   SHEET A-10 · OTHER ISSUES
+   ========================================== */
+.next-sheet .sheet-frame{padding:48px 48px 120px}
+.next-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.nc{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:center;padding:14px;border:1px solid var(--blue);background:rgba(255,255,255,.45);transition:all .25s;min-width:0}
+.nc:hover{background:rgba(13,59,102,.08);transform:translate(3px,-3px);box-shadow:-3px 3px 0 rgba(13,59,102,.2)}
+.nc img{width:52px;height:52px;border-radius:50%;object-fit:cover;filter:grayscale(.3) contrast(1.05)}
+.nc-n{font-family:var(--serif);font-weight:700;font-size:14px;color:var(--blue-dark)}
+.nc-r{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-soft);margin-top:2px;font-weight:600}
+.nc-a{font-family:var(--display);font-weight:700;font-size:18px;color:var(--accent)}
+
+.footer{text-align:center;padding:24px 0 40px;font-family:var(--mono);font-size:9.5px;color:var(--blue-soft);letter-spacing:.3em;text-transform:uppercase}
+
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .8s, transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .sheet-frame{padding:24px 20px 80px}
+  .cover-body{grid-template-columns:1fr;gap:32px}
+  .cover-body::before{display:none}
+  .cover-title{font-size:56px}
+  .cover-jp{font-size:20px}
+  .cover-strip{grid-template-columns:1fr 1fr;gap:16px 24px}
+  .cs-cell{border-right:none;padding:0}
+  .index-grid{grid-template-columns:1fr;gap:24px}
+  .index-intro h3{font-size:28px}
+  .dwg-h,.dwg-row{grid-template-columns:50px 1fr 60px}
+  .dwg-h .dwg-scale,.dwg-row .dwg-scale{display:none}
+  .site-map{min-height:auto;padding:48px 16px}
+  .zone{position:static;width:auto;margin:16px 0}
+  .sec-grid{grid-template-columns:1fr;gap:16px}
+  .depth-grid{grid-template-columns:1fr}
+  .dp-arrow{display:none}
+  .spec-head{grid-template-columns:1fr;gap:16px}
+  .spec-tr{grid-template-columns:40px 1.5fr 1fr}
+  .spec-tr .spec-td:nth-child(4),.spec-tr .spec-td:nth-child(5){display:none}
+  .headline{grid-template-columns:1fr}
+  .hl-v{font-size:78px}
+  .elev-axis{height:140px}
+  .elev-captions{grid-template-columns:1fr 1fr}
+  .boq-grid{grid-template-columns:1fr}
+  .pull-q{font-size:32px}
+  .so-sign{grid-template-columns:1fr}
+  .next-g{grid-template-columns:1fr}
+  .sh-hd{grid-template-columns:1fr;gap:12px}
+  .sh-hd-t{text-align:left;font-size:16px}
+  .sh-hd-r{text-align:left}
+  .tblock{position:relative;right:auto;bottom:auto;margin-top:32px;grid-template-columns:repeat(2,1fr)}
+  .tb-cell{border-bottom:1px solid var(--blue)}
+}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<!-- =========================================== -->
+<!-- SHEET A-01 · TITLE SHEET                     -->
+<!-- =========================================== -->
+<section class="sheet cover">
+  <span class="reg reg-tl"></span><span class="reg reg-tr"></span><span class="reg reg-bl"></span><span class="reg reg-br"></span>
+  <div class="sheet-frame">
+    <header class="cover-top">
+      <div class="cover-project">PROJECT No. FBR-SKN-2025 · 咲縁 / SAKUEN</div>
+      <div class="cover-client">CLIENT<b>FUBAR Inc. / 齋藤 優輝</b></div>
+      <div class="cover-rev">REV. 01 · 2026.04.01<br>SHEET A-01 OF 10</div>
+    </header>
+
+    <div class="cover-body">
+      <div class="cover-l">
+        <div class="cover-kick">— SHEET A-01 · TITLE DRAWING</div>
+        <h1 class="cover-title">
+          SAKUEN<br>
+          <em>BLUE<br>PRINT.</em>
+          <span class="sub">— An Architectural Reading of an Unbuilt Business —</span>
+        </h1>
+        <p class="cover-jp">
+          <em>縁</em>を、咲かせる。<br>
+          その設計図の、1枚目。
+        </p>
+        <div class="cover-abstract">
+          <b>設計主旨 ——</b> 齋藤義輝、32歳。5年間かけて築いた関係性の上に、2025年10月、株式会社咲縁を設計・着工。免許取得前、ノウハウゼロ。本書は、まだ建っていないビジネスを、<b>10枚の図面</b>で逆算するための設計図書である。
+        </div>
+      </div>
+      <div class="cover-r">
+        <div class="cover-photo-block">
+          <div class="cover-photo">
+            <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yoshiki.png" alt="齋藤 義輝">
+          </div>
+          <div class="cover-photo-label">
+            <div>
+              <b>齋藤 義輝 / Yoshiki Saito</b><br>
+              ARCHITECT — 咲縁事業部責任者
+            </div>
+            <div>32 Y/O</div>
+          </div>
+        </div>
+        <div class="cover-stamp">APPROVED<br><b>SKN</b>BLUEPRINT №01</div>
+      </div>
+    </div>
+
+    <footer class="cover-strip">
+      <div class="cs-cell"><div class="cs-k">Scale</div><div class="cs-v"><em>1:1</em></div></div>
+      <div class="cs-cell"><div class="cs-k">Target FY5</div><div class="cs-v"><em>¥1.5</em><small>億</small></div></div>
+      <div class="cs-cell"><div class="cs-k">Interview /mo</div><div class="cs-v"><em>160</em><small>件 (tgt)</small></div></div>
+      <div class="cs-cell"><div class="cs-k">Share max</div><div class="cs-v"><em>40</em><small>%</small></div></div>
+    </footer>
+
+    <div class="tblock">
+      <div class="tb-cell">Drawing No.<b>A-01</b></div>
+      <div class="tb-cell">Scale<b>N.T.S.</b></div>
+      <div class="tb-cell">Date<b>2026.04</b></div>
+      <div class="tb-cell accent">Sheet<b>01 / 10</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================== -->
+<!-- SHEET A-02 · DRAWING INDEX                   -->
+<!-- =========================================== -->
+<section class="sheet">
+  <span class="reg reg-tl"></span><span class="reg reg-tr"></span><span class="reg reg-bl"></span><span class="reg reg-br"></span>
+  <div class="sheet-frame">
+    <header class="sh-hd">
+      <div class="sh-hd-n">Drawing<b>A-02</b></div>
+      <div class="sh-hd-t">DRAWING INDEX — 図面目録</div>
+      <div class="sh-hd-r">SKN / 10-Sheet Set<br>Prepared by Editors</div>
+    </header>
+
+    <div class="index-grid">
+      <div class="index-intro">
+        <h3>10枚の<em>図面</em>で、<br>事業を一枚ずつ読む。</h3>
+        <p>咲縁という事業を、「会社紹介」ではなく<b>建築図面</b>として読み下す試み。配置図、断面、仕様書、立面、数量表、サインオフ。</p>
+        <p>ビジネスも建築も、<b>順番と構造</b>で立ち上がる、という仮説の上に、この10枚は並んでいる。</p>
+      </div>
+      <div class="dwg-list">
+        <div class="dwg-h"><span>DWG No.</span><span>Title</span><span>Scale</span><span class="dwg-sheet">SH.</span></div>
+        <a href="#a03" class="dwg-row"><span class="dwg-no">A-03</span><div class="dwg-t">Site Plan — 配置図<small>事業全体のゾーニング / 5 Zones</small></div><span class="dwg-scale">1:500</span><span class="dwg-sheet">03</span></a>
+        <a href="#a04" class="dwg-row"><span class="dwg-no">A-04</span><div class="dwg-t">Section A-A' — 60分面談の断面<small>3-Phase Interview + Depth Detail</small></div><span class="dwg-scale">1:20</span><span class="dwg-sheet">04</span></a>
+        <a href="#a05" class="dwg-row"><span class="dwg-no">A-05</span><div class="dwg-t">Spec Sheet — 数値仕様書<small>現状値と目標値の Gap 表</small></div><span class="dwg-scale">N.T.S.</span><span class="dwg-sheet">05</span></a>
+        <a href="#a06" class="dwg-row"><span class="dwg-no">A-06</span><div class="dwg-t">Elevation — 立面図 (成長曲線)<small>2024 → 2030 / 5年タイムライン</small></div><span class="dwg-scale">1:100</span><span class="dwg-sheet">06</span></a>
+        <a href="#a07" class="dwg-row"><span class="dwg-no">A-07</span><div class="dwg-t">Redline — 設計者註記<small>"縁を咲かせる"というコア命題</small></div><span class="dwg-scale">—</span><span class="dwg-sheet">07</span></a>
+        <a href="#a08" class="dwg-row"><span class="dwg-no">A-08</span><div class="dwg-t">B.O.Q. — 数量内訳書<small>求める共同施工者 / 材料表</small></div><span class="dwg-scale">N.T.S.</span><span class="dwg-sheet">08</span></a>
+        <a href="#a09" class="dwg-row"><span class="dwg-no">A-09</span><div class="dwg-t">Sign-off — 署名欄<small>この建物を、一緒に建てませんか。</small></div><span class="dwg-scale">—</span><span class="dwg-sheet">09</span></a>
+        <a href="#a10" class="dwg-row"><span class="dwg-no">A-10</span><div class="dwg-t">Other Issues — 関連図面集<small>他メンバーの別号</small></div><span class="dwg-scale">—</span><span class="dwg-sheet">10</span></a>
+      </div>
+    </div>
+
+    <div class="tblock">
+      <div class="tb-cell">Drawing No.<b>A-02</b></div>
+      <div class="tb-cell">Scale<b>N.T.S.</b></div>
+      <div class="tb-cell">Date<b>2026.04</b></div>
+      <div class="tb-cell accent">Sheet<b>02 / 10</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================== -->
+<!-- SHEET A-03 · SITE PLAN                        -->
+<!-- =========================================== -->
+<section class="sheet" id="a03">
+  <span class="reg reg-tl"></span><span class="reg reg-tr"></span><span class="reg reg-bl"></span><span class="reg reg-br"></span>
+  <div class="sheet-frame">
+    <header class="sh-hd">
+      <div class="sh-hd-n">Drawing<b>A-03</b></div>
+      <div class="sh-hd-t">SITE PLAN — 事業全体配置図</div>
+      <div class="sh-hd-r">SCALE 1:500<br>5 Functional Zones</div>
+    </header>
+
+    <div class="site-body">
+      <div class="site-legend">
+        <div class="sl"><span class="sl-dot f"></span>Zone · 機能ブロック</div>
+        <div class="sl"><span class="sl-dot h"></span>Shared Asset · 共有資産</div>
+        <div class="sl"><span class="sl-dot r"></span>Core Value · 中心命題</div>
+        <div class="sl"><span class="sl-dot g"></span>Target FY5 · 5期到達点</div>
+        <div class="sl"><span class="sl-dot n"></span>Unbuilt · 未着工領域</div>
+      </div>
+
+      <div class="site-map">
+        <div class="site-title">◉ SITE PLAN / 咲縁事業 全体配置</div>
+        <div class="site-compass">
+          <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <circle cx="26" cy="26" r="22" stroke="#0d3b66" stroke-width="1"/>
+            <path d="M26 6 L30 26 L26 22 L22 26 Z" fill="#c85449"/>
+            <path d="M26 46 L22 26 L26 30 L30 26 Z" fill="#0d3b66" opacity=".4"/>
+            <text x="26" y="4" fill="#c85449" font-family="Archivo" font-size="8" font-weight="700" text-anchor="middle">N</text>
+          </svg>
+        </div>
+
+        <svg class="connect" viewBox="0 0 1000 560" preserveAspectRatio="none">
+          <line x1="200" y1="140" x2="500" y2="280" stroke="#5a7a96" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="800" y1="140" x2="500" y2="280" stroke="#5a7a96" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="200" y1="430" x2="500" y2="280" stroke="#5a7a96" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="800" y1="430" x2="500" y2="280" stroke="#5a7a96" stroke-width="1" stroke-dasharray="4 4"/>
+        </svg>
+
+        <div class="zone z1">
+          <span class="zone-n">1</span>
+          <div class="zone-k">Zone · INPUT</div>
+          <div class="zone-t">求職者<em>面談</em>機能</div>
+          <div class="zone-d">月 <b>10〜20件</b>（現状） → 目標 <b>160件/月</b>。<br>新卒80% / 中途20%。1件 <b>60分</b> · 3フェーズ制。</div>
+        </div>
+        <div class="zone z2">
+          <span class="zone-n">2</span>
+          <div class="zone-k">Zone · NETWORK</div>
+          <div class="zone-t">FUBAR <em>既存</em>クライアント網</div>
+          <div class="zone-d">コンサル事業で築いた<b>500社超</b>の企業ネットワーク。咲縁はここに<b>無料で接続</b>できる。<br>これは設計上、最大のアセット。</div>
+        </div>
+        <div class="zone z3">
+          <span class="zone-n">3</span>
+          <div class="zone-k">Zone · CONSTRUCTION</div>
+          <div class="zone-t">CA<em>組織</em>の構築</div>
+          <div class="zone-d">現状 <b>1名(義輝)</b> → 10名体制へ。<br>一人16件 × 10名 = 月160件。<b>免許取得(2026.04予定)</b>後に本着工。</div>
+        </div>
+        <div class="zone z4">
+          <span class="zone-n">4</span>
+          <div class="zone-k">Zone · OUTPUT</div>
+          <div class="zone-t"><em>年商</em>1.5億円</div>
+          <div class="zone-d">成約単価 <b>80万円</b> · 契約率 <b>10%</b>。<br>160面談 × 10% × ¥80万 = <b>月1,250万円</b>。FY5(2026)到達目標。</div>
+        </div>
+        <div class="zone z5">
+          <span class="zone-n">0</span>
+          <div class="zone-k">Zone · CORE</div>
+          <div class="zone-t">縁を、<em>咲かせる</em>。</div>
+          <div class="zone-d">全ての設計は、この一点に還る。<br><b>"商品にしない"</b>という、譲れない建築原則。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tblock">
+      <div class="tb-cell">Drawing No.<b>A-03</b></div>
+      <div class="tb-cell">Scale<b>1:500</b></div>
+      <div class="tb-cell">Date<b>2026.04</b></div>
+      <div class="tb-cell accent">Sheet<b>03 / 10</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================== -->
+<!-- SHEET A-04 · SECTION A-A'                     -->
+<!-- =========================================== -->
+<section class="sheet" id="a04">
+  <span class="reg reg-tl"></span><span class="reg reg-tr"></span><span class="reg reg-bl"></span><span class="reg reg-br"></span>
+  <div class="sheet-frame">
+    <header class="sh-hd">
+      <div class="sh-hd-n">Drawing<b>A-04</b></div>
+      <div class="sh-hd-t">SECTION A-A' — 60分面談の断面</div>
+      <div class="sh-hd-r">SCALE 1:20<br>Interview Construction Detail</div>
+    </header>
+
+    <div class="section-head">
+      <span class="section-scale">◉ Process · Cross-section through 60 minutes</span>
+      <h2 class="section-t">面談は、<em>60分の建築</em>である。</h2>
+      <p class="section-lead">20分の基礎 / 20分の構造体 / 20分の内装——<b>60分を3つの構造階層で設計する</b>。この図面は、齋藤が毎月10〜20件、一人で組み立てている面談の、断面図である。</p>
+    </div>
+
+    <div class="sec-dwg">
+      <div class="sec-scale">
+        <span>0 min</span><span>20 min</span><span>40 min</span><span>60 min</span>
+      </div>
+      <div class="sec-axis">
+        <div class="sec-ticks"><div class="sec-tick"></div><div class="sec-tick"></div><div class="sec-tick"></div></div>
+      </div>
+
+      <div class="sec-grid">
+        <div class="sec-phase">
+          <div class="sec-phase-time">Phase <b>I</b> · 00 — 20 min</div>
+          <div class="sec-phase-n">01</div>
+          <div class="sec-phase-t">基礎 / <em>Ice Break &amp; 現状把握</em></div>
+          <div class="sec-phase-d">相手に自由に話してもらう時間。ここでは<b>聞くこと以外しない</b>。地盤を固める、基礎工事の20分。</div>
+        </div>
+        <div class="sec-phase p2">
+          <div class="sec-phase-time">Phase <b>II</b> · 20 — 40 min <b>· CRITICAL</b></div>
+          <div class="sec-phase-n">02</div>
+          <div class="sec-phase-t">構造体 / <em>深掘り</em></div>
+          <div class="sec-phase-d">表面的な希望の<b>奥にある本音</b>を引き出す。面談の成否は、ここで決まる。一番荷重のかかる構造階層。</div>
+        </div>
+        <div class="sec-phase">
+          <div class="sec-phase-time">Phase <b>III</b> · 40 — 60 min</div>
+          <div class="sec-phase-n">03</div>
+          <div class="sec-phase-t">内装 / <em>提案</em></div>
+          <div class="sec-phase-d">ヒアリング結果をもとに、<b>具体的なキャリアの選択肢</b>を提示する。出口の設計。</div>
+        </div>
+      </div>
+
+      <!-- depth detail -->
+      <div class="depth">
+        <div class="depth-h">Phase II の「<em>なぜ</em>」を、<em>3回</em>掘る。</div>
+        <div class="depth-grid">
+          <div class="dp q">
+            <div class="dp-k">Layer 01 · 表層</div>
+            <div class="dp-t">『転職したい<em>理由</em>は？』</div>
+            <span class="dp-arrow">→</span>
+          </div>
+          <div class="dp">
+            <div class="dp-k">A.</div>
+            <div class="dp-t">"給料を上げたいから"</div>
+            <span class="dp-arrow">→</span>
+          </div>
+          <div class="dp q">
+            <div class="dp-k">Layer 02 · なぜ ①</div>
+            <div class="dp-t">『<em>なぜ</em>給料を上げたい？』</div>
+            <span class="dp-arrow">→</span>
+          </div>
+          <div class="dp">
+            <div class="dp-k">A.</div>
+            <div class="dp-t">"もっと評価されたい"</div>
+            <span class="dp-arrow">→</span>
+          </div>
+          <div class="dp a">
+            <div class="dp-k"><b>Layer 03 · なぜ ②③ → 本音</b></div>
+            <div class="dp-t">= <em>マネジメント環境</em>の問題。<br>紹介すべきは給料ではなく、評価制度が機能してる会社。</div>
+            <span class="dp-arrow last">→</span>
+          </div>
+        </div>
+        <p class="depth-foot">
+          — 『なぜ』を3回繰り返すと、<b>本当の問題は"給料"ではなく"マネジメント環境"</b>だったと判明する。この構造を把握せず紹介した転職は、ほぼ全て<b>早期離職する</b>、というのが齋藤の半年間の学びである。
+        </p>
+      </div>
+    </div>
+
+    <div class="tblock">
+      <div class="tb-cell">Drawing No.<b>A-04</b></div>
+      <div class="tb-cell">Scale<b>1:20</b></div>
+      <div class="tb-cell">Date<b>2026.04</b></div>
+      <div class="tb-cell accent">Sheet<b>04 / 10</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================== -->
+<!-- SHEET A-05 · SPECIFICATION SHEET               -->
+<!-- =========================================== -->
+<section class="sheet" id="a05">
+  <span class="reg reg-tl"></span><span class="reg reg-tr"></span><span class="reg reg-bl"></span><span class="reg reg-br"></span>
+  <div class="sheet-frame">
+    <header class="sh-hd">
+      <div class="sh-hd-n">Drawing<b>A-05</b></div>
+      <div class="sh-hd-t">SPECIFICATION — 数値仕様書</div>
+      <div class="sh-hd-r">FY5 Target vs. Current<br>Gap Analysis</div>
+    </header>
+
+    <div class="spec-head">
+      <div class="spec-h-l">
+        <h3>現状 → <em>目標</em>、<br>その距離を、表で。</h3>
+        <p>咲縁を「設計図」として読み下すと、<b>ほぼ全ての数字が約10倍の差</b>を抱えていることが見える。これを、ピボットなしで、FY5のうちに埋める——というのが、この仕様書の宣言である。</p>
+      </div>
+      <div class="spec-h-r">
+        DOC ID · FBR-SKN-SPEC-FY5<br>
+        ISSUED · 2026.04.01<br>
+        CONTRACT · Permanent Placement<br>
+        FEE STRUCTURE · <b>¥800k / hire</b><br>
+        COMPENSATION MAX · <b>40%</b>
+      </div>
+    </div>
+
+    <div class="spec-table">
+      <div class="spec-tr head">
+        <div class="spec-td">Item</div>
+        <div class="spec-td">Specification</div>
+        <div class="spec-td">Current</div>
+        <div class="spec-td">Target FY5</div>
+        <div class="spec-td">Gap</div>
+      </div>
+      <div class="spec-tr">
+        <div class="spec-td n">01</div>
+        <div class="spec-td t">面談本数 / 月<small>Interview Volume per month</small></div>
+        <div class="spec-td now">10〜20 件</div>
+        <div class="spec-td tgt">160 <small>件/月</small></div>
+        <div class="spec-td gap">×8〜16</div>
+      </div>
+      <div class="spec-tr">
+        <div class="spec-td n">02</div>
+        <div class="spec-td t">成約率<small>Placement Conversion Rate</small></div>
+        <div class="spec-td now">TBD</div>
+        <div class="spec-td tgt">10 <small>%</small></div>
+        <div class="spec-td gap">target</div>
+      </div>
+      <div class="spec-tr">
+        <div class="spec-td n">03</div>
+        <div class="spec-td t">成約単価<small>Average Placement Fee</small></div>
+        <div class="spec-td now">—</div>
+        <div class="spec-td tgt">¥80万+ <small>/件</small></div>
+        <div class="spec-td gap">baseline</div>
+      </div>
+      <div class="spec-tr">
+        <div class="spec-td n">04</div>
+        <div class="spec-td t">月商<small>Monthly Revenue</small></div>
+        <div class="spec-td now">build-up</div>
+        <div class="spec-td tgt">¥1,250 <small>万円</small></div>
+        <div class="spec-td gap">target</div>
+      </div>
+      <div class="spec-tr">
+        <div class="spec-td n">05</div>
+        <div class="spec-td t">年商<small>Annual Revenue</small></div>
+        <div class="spec-td now">—</div>
+        <div class="spec-td tgt">¥1.5 <small>億円</small></div>
+        <div class="spec-td gap">FY5</div>
+      </div>
+      <div class="spec-tr">
+        <div class="spec-td n">06</div>
+        <div class="spec-td t">新卒 / 中途 比率<small>New-grad / Mid-career Ratio</small></div>
+        <div class="spec-td now">80 / 20</div>
+        <div class="spec-td tgt">50 / 50 <small>見込</small></div>
+        <div class="spec-td gap">免許待ち</div>
+      </div>
+      <div class="spec-tr">
+        <div class="spec-td n">07</div>
+        <div class="spec-td t">人材紹介業免許<small>HR Placement License</small></div>
+        <div class="spec-td now">申請中</div>
+        <div class="spec-td tgt">2026.04 <small>取得</small></div>
+        <div class="spec-td gap">milestone</div>
+      </div>
+      <div class="spec-tr">
+        <div class="spec-td n">08</div>
+        <div class="spec-td t">労働分配率 (MAX)<small>Max Compensation Share for CA</small></div>
+        <div class="spec-td now">—</div>
+        <div class="spec-td tgt">40 <small>%</small></div>
+        <div class="spec-td gap">業界top帯</div>
+      </div>
+      <div class="spec-tr">
+        <div class="spec-td n">09</div>
+        <div class="spec-td t">CA 人数<small>Career Advisors on team</small></div>
+        <div class="spec-td now">1 名 (義輝)</div>
+        <div class="spec-td tgt">10 <small>名体制</small></div>
+        <div class="spec-td gap">×10</div>
+      </div>
+    </div>
+
+    <!-- headline figure -->
+    <div class="headline">
+      <div class="hl-main">
+        <div class="hl-kick">◉ Headline Figure · FY5 Target</div>
+        <div class="hl-v"><em>160</em></div>
+        <div class="hl-u">件 / 月 · Interviews per month · FY5</div>
+      </div>
+      <div class="hl-desc">
+        一人で160件は、物理的に無理。<br>
+        だから、<b>10人のCAチームを建てる</b>。一人が月16件を持てば到達する数字。この仕様書は、「できる/できない」ではなく<b>「順番」の宣言</b>である。
+      </div>
+    </div>
+
+    <div class="tblock">
+      <div class="tb-cell">Drawing No.<b>A-05</b></div>
+      <div class="tb-cell">Scale<b>N.T.S.</b></div>
+      <div class="tb-cell">Date<b>2026.04</b></div>
+      <div class="tb-cell accent">Sheet<b>05 / 10</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================== -->
+<!-- SHEET A-06 · ELEVATION                        -->
+<!-- =========================================== -->
+<section class="sheet" id="a06">
+  <span class="reg reg-tl"></span><span class="reg reg-tr"></span><span class="reg reg-bl"></span><span class="reg reg-br"></span>
+  <div class="sheet-frame">
+    <header class="sh-hd">
+      <div class="sh-hd-n">Drawing<b>A-06</b></div>
+      <div class="sh-hd-t">ELEVATION — 成長立面図</div>
+      <div class="sh-hd-r">5-Year Timeline<br>2024 → 2030</div>
+    </header>
+
+    <div class="elev-head">
+      <span class="section-scale">◉ Time · 5-Year Growth Elevation</span>
+      <h2 class="section-t">5年で、<em>建ちあがる</em>建物。</h2>
+      <p class="section-lead">信頼のビジネスは、<b>急いだら負け</b>る。咲縁は、急がず、しかし止まらず、5年で所定の高さまで登る——FUBARのテーマ『太く・強く・長く』の、咲縁版立面。</p>
+    </div>
+
+    <div class="elev">
+      <div class="elev-axis">
+        <div class="elev-bar" style="--h:8%">
+          <div class="elev-lbl">foundation<b>¥0</b></div>
+          <div class="elev-year">2024<small>準備 · 関係構築</small></div>
+        </div>
+        <div class="elev-bar" style="--h:15%">
+          <div class="elev-lbl">kick-off<b>月 10-20</b></div>
+          <div class="elev-year">2025<small>10月 · 設立 / 着工</small></div>
+        </div>
+        <div class="elev-bar r" style="--h:45%">
+          <div class="elev-lbl">FY5 target<b>¥1.5億</b></div>
+          <div class="elev-year">2026<small>免許 · 10名体制</small></div>
+        </div>
+        <div class="elev-bar" style="--h:70%">
+          <div class="elev-lbl">mid-term<b>年 ¥3-5億</b></div>
+          <div class="elev-year">2028<small>中途事業が主柱化</small></div>
+        </div>
+        <div class="elev-bar" style="--h:100%">
+          <div class="elev-lbl">FY10 vision<b>¥10億+</b></div>
+          <div class="elev-year">2030<small>咲縁OB/OG循環</small></div>
+        </div>
+      </div>
+
+      <div class="elev-captions">
+        <div class="ec"><div class="ec-t">2024</div>CEO齋藤との<b>5年の信頼関係</b>が、咲縁の"地盤"。何気ない一本の連絡から、事業構想が始まる。</div>
+        <div class="ec"><div class="ec-t">2025</div><b>10月に設立</b>。業務フロー、面談プロセス、契約書、報酬設計——全てゼロから手作業で。</div>
+        <div class="ec r"><div class="ec-t">2026</div><b>免許取得(4月予定)</b>で本格稼働。中途比率を引き上げ、CA採用を開始。<b>年商1.5億の現実化</b>。</div>
+        <div class="ec"><div class="ec-t">2028</div>中途市場が主柱に。<b>"寄り添い型"の面談品質</b>が業界内で差別化要因として認知される。</div>
+        <div class="ec"><div class="ec-t">2030</div>咲縁OB/OGが次の求職者を連れてくる、<b>"縁の循環"</b>が完成。これが本当に建てたかった建物。</div>
+      </div>
+    </div>
+
+    <div class="tblock">
+      <div class="tb-cell">Drawing No.<b>A-06</b></div>
+      <div class="tb-cell">Scale<b>1:100</b></div>
+      <div class="tb-cell">Date<b>2026.04</b></div>
+      <div class="tb-cell accent">Sheet<b>06 / 10</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================== -->
+<!-- SHEET A-07 · REDLINE / PULL                   -->
+<!-- =========================================== -->
+<section class="sheet pull-sheet" id="a07">
+  <span class="reg reg-tl"></span><span class="reg reg-tr"></span><span class="reg reg-bl"></span><span class="reg reg-br"></span>
+  <div class="sheet-frame">
+    <header class="sh-hd">
+      <div class="sh-hd-n">Drawing<b>A-07</b></div>
+      <div class="sh-hd-t">REDLINE — 設計者註記</div>
+      <div class="sh-hd-r">Core Principle<br>Non-negotiable</div>
+    </header>
+
+    <div class="pull-k">— Core Principle · 譲れない設計原則</div>
+    <blockquote class="pull-q">
+      求職者を、<em>商品</em>にしない。<br>
+      縁を、<em>咲かせる</em>。
+    </blockquote>
+    <div class="pull-cite">— ARCHITECT · <b>齋藤 義輝</b> / SAKUEN, 2026</div>
+
+    <div class="tblock">
+      <div class="tb-cell">Drawing No.<b>A-07</b></div>
+      <div class="tb-cell">Scale<b>—</b></div>
+      <div class="tb-cell">Date<b>2026.04</b></div>
+      <div class="tb-cell accent">Sheet<b>07 / 10</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================== -->
+<!-- SHEET A-08 · BILL OF QUANTITIES                -->
+<!-- =========================================== -->
+<section class="sheet" id="a08">
+  <span class="reg reg-tl"></span><span class="reg reg-tr"></span><span class="reg reg-bl"></span><span class="reg reg-br"></span>
+  <div class="sheet-frame">
+    <header class="sh-hd">
+      <div class="sh-hd-n">Drawing<b>A-08</b></div>
+      <div class="sh-hd-t">B.O.Q. — 数量内訳書 / 共同施工者</div>
+      <div class="sh-hd-r">Required Co-builders<br>Material Schedule</div>
+    </header>
+
+    <div class="section-head">
+      <span class="section-scale">◉ Required Materials · 共同施工者に求めるもの</span>
+      <h2 class="section-t">この建物を、<em>共に建てる人</em>の、材料表。</h2>
+      <p class="section-lead">スキルは後から入れられる（内装工事）。しかし、<b>構造体にあたる資質</b>だけは、設計段階で揃っていないと建物が歪む——というのが、義輝の半年の結論。</p>
+    </div>
+
+    <div class="boq-grid">
+      <div class="boq-col">
+        <div class="boq-col-k">Column A · 構造体 / Must-have</div>
+        <div class="boq-col-t">教えられない、<em>資質</em>。</div>
+        <div class="boq-list">
+          <div class="boq"><span class="boq-n">01</span><span class="boq-t">人の話を、本気で聞ける<small>スキルは教えられるが、共感力は教えられない。相手の立場に立って考える、という根本資質。</small></span><span class="boq-v">Critical</span></div>
+          <div class="boq"><span class="boq-n">02</span><span class="boq-t">人の痛みが、わかる<small>転職は人生の大きな決断。不安と期待の両方を、受け止められる器の大きさ。</small></span><span class="boq-v">Critical</span></div>
+          <div class="boq"><span class="boq-n">03</span><span class="boq-t">長期で、考えられる<small>目の前の売上より、長期的な信頼を選べる。信頼のビジネスは、ここで折れない人にしか建てられない。</small></span><span class="boq-v">Critical</span></div>
+          <div class="boq"><span class="boq-n">04</span><span class="boq-t">ゼロから、作れる<small>「完成された環境で働きたい」人には、ここは向かない。ノウハウを、自分で作り上げる喜び。</small></span><span class="boq-v">Must</span></div>
+        </div>
+      </div>
+
+      <div class="boq-col">
+        <div class="boq-col-k">Column B · 内装工事 / Trainable</div>
+        <div class="boq-col-t">後から、<em>入れられる</em>もの。</div>
+        <div class="boq-list">
+          <div class="boq"><span class="boq-n">05</span><span class="boq-t">人材紹介業の経験<small>不要。僕自身がゼロから始めた、と義輝は明言。入社後、現場で身につくスキル。</small></span><span class="boq-v">Not Req.</span></div>
+          <div class="boq"><span class="boq-n">06</span><span class="boq-t">面談テクニック<small>3フェーズ設計、"なぜ"を3回、等のメソッドは、研修で全て伝える。</small></span><span class="boq-v">Trainable</span></div>
+          <div class="boq"><span class="boq-n">07</span><span class="boq-t">企業情報の知識<small>FUBAR 500社超のアセットを、入社後にフル共有。ゼロから調べる必要なし。</small></span><span class="boq-v">Trainable</span></div>
+          <div class="boq"><span class="boq-n">08</span><span class="boq-t">ビジネスモデル理解<small>FUBAR塾に代表される研修文化を、咲縁にも導入予定。数字・契約・運用を、体系立てて。</small></span><span class="boq-v">Trainable</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tblock">
+      <div class="tb-cell">Drawing No.<b>A-08</b></div>
+      <div class="tb-cell">Scale<b>N.T.S.</b></div>
+      <div class="tb-cell">Date<b>2026.04</b></div>
+      <div class="tb-cell accent">Sheet<b>08 / 10</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================== -->
+<!-- SHEET A-09 · SIGN-OFF                          -->
+<!-- =========================================== -->
+<section class="sheet signoff" id="a09">
+  <span class="reg reg-tl"></span><span class="reg reg-tr"></span><span class="reg reg-bl"></span><span class="reg reg-br"></span>
+  <div class="sheet-frame">
+    <header class="sh-hd">
+      <div class="sh-hd-n">Drawing<b>A-09</b></div>
+      <div class="sh-hd-t">SIGN-OFF — 署名欄</div>
+      <div class="sh-hd-r">Contract for Co-construction<br>Waiting for Signature</div>
+    </header>
+
+    <div class="so-inner">
+      <div class="so-k">— Sign here, to build with us —</div>
+      <h2 class="so-h">
+        この建物は、<br>
+        まだ、<em>下書き</em>です。
+      </h2>
+      <p class="so-jp">
+        ノウハウもナレッジも、<b>これから一緒に作る</b>段階。<br>
+        だからこそ、『一緒に作り上げたい』と思える人に来てほしい。<br>
+        完成された環境を求める人には、向かない。<b>ゼロから何かを生み出す喜び</b>を知りたい人にとっては、これ以上ない施工現場です。
+      </p>
+      <a href="#" class="so-cta">共同施工者として、話す →</a>
+
+      <div class="so-sign">
+        <div class="so-sign-box">
+          <div class="so-sign-k">ARCHITECT — 発注者</div>
+          <div class="so-sign-v">齋藤 義輝<small>SAKUEN / Division Lead · 2026.04</small></div>
+        </div>
+        <div class="so-sign-box">
+          <div class="so-sign-k">CO-BUILDER — 共同施工者</div>
+          <div class="so-sign-v">＿＿＿＿＿＿＿＿＿＿<small>Your signature, in the near future.</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tblock">
+      <div class="tb-cell">Drawing No.<b>A-09</b></div>
+      <div class="tb-cell">Scale<b>—</b></div>
+      <div class="tb-cell">Date<b>2026.04</b></div>
+      <div class="tb-cell accent">Sheet<b>09 / 10</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================== -->
+<!-- SHEET A-10 · OTHER ISSUES                      -->
+<!-- =========================================== -->
+<section class="sheet next-sheet" id="a10">
+  <span class="reg reg-tl"></span><span class="reg reg-tr"></span><span class="reg reg-bl"></span><span class="reg reg-br"></span>
+  <div class="sheet-frame">
+    <header class="sh-hd">
+      <div class="sh-hd-n">Drawing<b>A-10</b></div>
+      <div class="sh-hd-t">OTHER ISSUES — 関連図面集</div>
+      <div class="sh-hd-r">FUBAR Member Blueprints</div>
+    </header>
+
+    <div class="next-g">
+      <a href="saito-v2.html" class="nc"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yuki.png" alt=""><div><div class="nc-n">齋藤 優輝</div><div class="nc-r">Issue №01 · CEO</div></div><div class="nc-a">→</div></a>
+      <a href="kawate-v2.html" class="nc"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_kawate.png" alt=""><div><div class="nc-n">川手 麟太郎</div><div class="nc-r">Issue №02 · PM</div></div><div class="nc-a">→</div></a>
+      <a href="tanaka-v3.html" class="nc"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_tanaka.png" alt=""><div><div class="nc-n">田中 勇冴</div><div class="nc-r">Issue №03 · PM</div></div><div class="nc-a">→</div></a>
+      <a href="takaoka-v3.html" class="nc"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_takaoka.png" alt=""><div><div class="nc-n">高岡 凌世</div><div class="nc-r">Issue №04 · PM</div></div><div class="nc-a">→</div></a>
+      <a href="saishu.html" class="nc"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saishu.png" alt=""><div><div class="nc-n">最首 翼</div><div class="nc-r">Issue №06 · Director</div></div><div class="nc-a">→</div></a>
+      <a href="ai-v2.html" class="nc"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_ai.png" alt=""><div><div class="nc-n">FUBAR AI君</div><div class="nc-r">Issue №07 · AI PM</div></div><div class="nc-a">→</div></a>
+    </div>
+
+    <div class="tblock">
+      <div class="tb-cell">Drawing No.<b>A-10</b></div>
+      <div class="tb-cell">Scale<b>—</b></div>
+      <div class="tb-cell">Date<b>2026.04</b></div>
+      <div class="tb-cell accent">Sheet<b>10 / 10</b></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">© 2026 FUBAR EDITORIAL · SAKUEN BLUEPRINT №05 / YOSHIKI SAITO · 10-SHEET SET</footer>
+
+<script>
+const prog=document.getElementById('prog');
+window.addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.cover-l > *,.cover-r,.cover-strip > *,.sh-hd,.index-intro > *,.dwg-row,.site-body > *,.zone,.sec-phase,.depth,.spec-tr,.headline,.elev-bar,.ec,.pull-q,.pull-cite,.boq-col,.so-inner > *,.nc').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>メンバーインタビュー | 株式会社FUBAR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', 'Noto Sans JP', sans-serif; color: #333; background: #fff; line-height: 1.9; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: #67A671; text-decoration: none; transition: opacity 0.3s; }
+    a:hover { opacity: 0.7; }
+
+    /* ===== HEADER ===== */
+    .iv-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: #fff; border-bottom: 1px solid #eee; }
+    .iv-header-logo { font-size: 20px; font-weight: 900; color: #222; letter-spacing: -0.5px; }
+    .iv-header-back { font-size: 13px; font-weight: 600; color: #67A671; display: flex; align-items: center; gap: 6px; }
+
+    /* ===== HERO ===== */
+    .iv-hero { margin-top: 64px; position: relative; height: 480px; overflow: hidden; background: #111; }
+    .iv-hero-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+    .iv-hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.7) 100%); }
+    .iv-hero-content { position: absolute; bottom: 48px; left: 48px; right: 48px; color: #fff; }
+    .iv-hero-label { font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #67A671; margin-bottom: 12px; }
+    .iv-hero-name { font-size: 40px; font-weight: 900; margin-bottom: 8px; letter-spacing: -1px; }
+    .iv-hero-role { font-size: 16px; font-weight: 500; opacity: 0.8; }
+
+    /* ===== ARTICLE BODY ===== */
+    .iv-body { max-width: 760px; margin: 0 auto; padding: 64px 24px 120px; }
+
+    /* プロフィールカード */
+    .iv-profile { display: flex; gap: 24px; align-items: center; padding: 32px; background: #f8f9fa; border-radius: 12px; margin-bottom: 56px; }
+    .iv-profile-photo { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .iv-profile-info { }
+    .iv-profile-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .iv-profile-role { font-size: 13px; color: #67A671; font-weight: 600; margin-bottom: 4px; }
+    .iv-profile-desc { font-size: 13px; color: #888; line-height: 1.7; }
+
+    /* 質問と回答 */
+    .iv-question { font-size: 22px; font-weight: 900; color: #222; margin: 48px 0 20px; padding-left: 16px; border-left: 4px solid #67A671; line-height: 1.5; }
+    .iv-question:first-of-type { margin-top: 0; }
+    .iv-answer { font-size: 15px; color: #444; line-height: 2; margin-bottom: 32px; }
+    .iv-answer strong { color: #222; font-weight: 700; }
+
+    /* 引用ブロック */
+    .iv-quote { background: linear-gradient(135deg, #f0f7f1, #e8f5e9); padding: 32px; border-radius: 12px; margin: 40px 0; position: relative; }
+    .iv-quote::before { content: '\201C'; font-size: 64px; color: #67A671; opacity: 0.3; position: absolute; top: 8px; left: 16px; line-height: 1; font-family: Georgia, serif; }
+    .iv-quote p { font-size: 18px; font-weight: 700; color: #222; line-height: 1.8; padding-left: 8px; }
+
+    /* 写真挿入 */
+    .iv-photo { margin: 40px 0; border-radius: 12px; overflow: hidden; }
+    .iv-photo img { width: 100%; }
+    .iv-photo-caption { font-size: 12px; color: #999; text-align: center; margin-top: 8px; }
+
+    /* メッセージ */
+    .iv-message { margin-top: 56px; padding: 40px; background: #111; border-radius: 12px; color: #fff; text-align: center; }
+    .iv-message-label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #67A671; margin-bottom: 12px; }
+    .iv-message-text { font-size: 24px; font-weight: 900; line-height: 1.6; margin-bottom: 16px; }
+    .iv-message-sub { font-size: 14px; color: #999; }
+
+    /* CTA */
+    .iv-cta { margin-top: 48px; text-align: center; }
+    .iv-cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 40px; background: #67A671; color: #fff; font-size: 15px; font-weight: 700; border-radius: 8px; transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
+    .iv-cta-btn:hover { opacity: 1; transform: translate(4px, -4px); box-shadow: -4px 4px 0 rgba(103,166,113,0.3); }
+
+    /* ナビゲーション（前後の記事） */
+    .iv-nav { display: flex; gap: 16px; margin-top: 64px; padding-top: 32px; border-top: 1px solid #eee; }
+    .iv-nav-item { flex: 1; padding: 20px; border: 1px solid #eee; border-radius: 12px; transition: all 0.3s; }
+    .iv-nav-item:hover { border-color: #67A671; }
+    .iv-nav-label { font-size: 11px; color: #999; font-weight: 600; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .iv-nav-name { font-size: 15px; font-weight: 700; color: #222; }
+    .iv-nav-role { font-size: 12px; color: #888; margin-top: 4px; }
+
+    /* 一覧ページ */
+    .iv-list-hero { margin-top: 64px; padding: 80px 40px; background: #111; text-align: center; }
+    .iv-list-hero-label { font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #67A671; margin-bottom: 16px; }
+    .iv-list-hero-title { font-size: 40px; font-weight: 900; color: #fff; margin-bottom: 16px; }
+    .iv-list-hero-desc { font-size: 15px; color: #999; }
+
+    .iv-list-body { max-width: 1200px; margin: 0 auto; padding: 64px 24px 120px; }
+    .iv-list-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .iv-list-card { border: 1px solid #eee; border-radius: 12px; overflow: hidden; transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
+    .iv-list-card:hover { transform: translate(4px, -4px); box-shadow: -4px 4px 0 rgba(103,166,113,0.2); border-color: #67A671; }
+    .iv-list-card-img { aspect-ratio: 3/2; overflow: hidden; background: #e8e8e8; }
+    .iv-list-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .iv-list-card:hover .iv-list-card-img img { transform: scale(1.05); }
+    .iv-list-card-body { padding: 24px; }
+    .iv-list-card-role { font-size: 11px; font-weight: 600; color: #67A671; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .iv-list-card-name { font-size: 20px; font-weight: 900; color: #222; margin-bottom: 8px; }
+    .iv-list-card-excerpt { font-size: 13px; color: #888; line-height: 1.7; }
+    .iv-list-card-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 16px; font-size: 13px; font-weight: 600; color: #67A671; }
+
+    /* フッター */
+    .iv-footer { padding: 40px; text-align: center; background: #1a1a1a; }
+    .iv-footer p { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+    /* レスポンシブ */
+    @media (max-width: 768px) {
+      .iv-header { padding: 0 20px; }
+      .iv-hero { height: 360px; }
+      .iv-hero-content { bottom: 32px; left: 24px; right: 24px; }
+      .iv-hero-name { font-size: 28px; }
+      .iv-hero-role { font-size: 14px; }
+      .iv-profile { flex-direction: column; text-align: center; }
+      .iv-question { font-size: 18px; }
+      .iv-quote p { font-size: 16px; }
+      .iv-message-text { font-size: 20px; }
+      .iv-nav { flex-direction: column; }
+      .iv-list-hero { padding: 60px 24px; }
+      .iv-list-hero-title { font-size: 28px; }
+      .iv-list-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ここから一覧ページ ===== -->
+  <header class="iv-header">
+    <a href="/careers/" class="iv-header-logo">FUBAR.</a>
+    <a href="/careers/" class="iv-header-back">← 採用ページに戻る</a>
+  </header>
+
+  <section class="iv-list-hero">
+    <div class="iv-list-hero-label">MEMBER INTERVIEW</div>
+    <h1 class="iv-list-hero-title">仲間を紹介します</h1>
+    <p class="iv-list-hero-desc">FUBARで働くメンバーのリアルな声をお届けします</p>
+  </section>
+
+  <div class="iv-list-body">
+    <div class="iv-list-grid">
+
+      <a href="#saito-yuki" class="iv-list-card">
+        <div class="iv-list-card-img"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yuki.png" alt="齋藤 優輝"></div>
+        <div class="iv-list-card-body">
+          <div class="iv-list-card-role">代表取締役 / CEO</div>
+          <div class="iv-list-card-name">齋藤 優輝</div>
+          <div class="iv-list-card-excerpt">「人を幸せにする」——その想いで会社を作った。FUBARが目指す未来と、仲間への想い。</div>
+          <span class="iv-list-card-link">記事を読む →</span>
+        </div>
+      </a>
+
+      <a href="#kawate" class="iv-list-card">
+        <div class="iv-list-card-img"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_kawate.png" alt="川手 麟太郎"></div>
+        <div class="iv-list-card-body">
+          <div class="iv-list-card-role">事業責任者 / PM</div>
+          <div class="iv-list-card-name">川手 麟太郎</div>
+          <div class="iv-list-card-excerpt"><!-- 文字起こし後に挿入 --></div>
+          <span class="iv-list-card-link">記事を読む →</span>
+        </div>
+      </a>
+
+      <a href="#tanaka" class="iv-list-card">
+        <div class="iv-list-card-img"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_tanaka.png" alt="田中 勇冴"></div>
+        <div class="iv-list-card-body">
+          <div class="iv-list-card-role">事業責任者 / PM</div>
+          <div class="iv-list-card-name">田中 勇冴</div>
+          <div class="iv-list-card-excerpt"><!-- 文字起こし後に挿入 --></div>
+          <span class="iv-list-card-link">記事を読む →</span>
+        </div>
+      </a>
+
+      <a href="#takaoka" class="iv-list-card">
+        <div class="iv-list-card-img"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_takaoka.png" alt="高岡 凌世"></div>
+        <div class="iv-list-card-body">
+          <div class="iv-list-card-role">PM</div>
+          <div class="iv-list-card-name">高岡 凌世</div>
+          <div class="iv-list-card-excerpt"><!-- 文字起こし後に挿入 --></div>
+          <span class="iv-list-card-link">記事を読む →</span>
+        </div>
+      </a>
+
+      <a href="#saito-yoshiki" class="iv-list-card">
+        <div class="iv-list-card-img"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yoshiki.png" alt="齋藤 義輝"></div>
+        <div class="iv-list-card-body">
+          <div class="iv-list-card-role">咲縁事業部責任者</div>
+          <div class="iv-list-card-name">齋藤 義輝</div>
+          <div class="iv-list-card-excerpt"><!-- 文字起こし後に挿入 --></div>
+          <span class="iv-list-card-link">記事を読む →</span>
+        </div>
+      </a>
+
+      <a href="#saishu" class="iv-list-card">
+        <div class="iv-list-card-img"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saishu.png" alt="最首 翼"></div>
+        <div class="iv-list-card-body">
+          <div class="iv-list-card-role">ディレクター</div>
+          <div class="iv-list-card-name">最首 翼</div>
+          <div class="iv-list-card-excerpt"><!-- 文字起こし後に挿入 --></div>
+          <span class="iv-list-card-link">記事を読む →</span>
+        </div>
+      </a>
+
+      <a href="#ai-kun" class="iv-list-card">
+        <div class="iv-list-card-img"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_ai.png" alt="FUBAR AI君"></div>
+        <div class="iv-list-card-body">
+          <div class="iv-list-card-role">AI PM</div>
+          <div class="iv-list-card-name">FUBAR AI君</div>
+          <div class="iv-list-card-excerpt">74業務を自動化するAI PM。FUBARの「もう一人のメンバー」が語る、AI×人間の未来。</div>
+          <span class="iv-list-card-link">記事を読む →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <footer class="iv-footer">
+    <p>&copy; 2026 株式会社FUBAR</p>
+  </footer>
+
+</body>
+</html>

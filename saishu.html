@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>最首 翼 インタビュー | 株式会社FUBAR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', 'Noto Sans JP', sans-serif; color: #333; background: #fff; line-height: 1.9; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: #67A671; text-decoration: none; transition: opacity 0.3s; }
+    a:hover { opacity: 0.7; }
+
+    .iv-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .iv-header-logo { font-size: 20px; font-weight: 900; color: #222; letter-spacing: -0.5px; }
+    .iv-header-nav { display: flex; gap: 24px; align-items: center; }
+    .iv-header-nav a { font-size: 13px; font-weight: 500; color: #686868; }
+    .iv-header-nav a:hover { color: #67A671; opacity: 1; }
+
+    .iv-hero { margin-top: 64px; position: relative; height: 520px; overflow: hidden; background: #f5f5f5; }
+    .iv-hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .iv-hero-gradient { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.65) 100%); }
+    .iv-hero-content { position: absolute; bottom: 48px; left: 0; right: 0; padding: 0 48px; max-width: 900px; margin: 0 auto; color: #fff; }
+    .iv-hero-label { display: inline-block; padding: 4px 12px; background: #67A671; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+    .iv-hero-name { font-size: 42px; font-weight: 900; letter-spacing: -1px; margin-bottom: 4px; }
+    .iv-hero-name-en { font-size: 14px; font-weight: 500; opacity: 0.7; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .iv-hero-role { font-size: 15px; font-weight: 500; opacity: 0.85; }
+
+    .iv-article { max-width: 720px; margin: 0 auto; padding: 56px 24px 80px; }
+
+    .iv-lead { font-size: 17px; font-weight: 500; color: #444; line-height: 2; margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid #eee; }
+
+    .iv-chapter { display: flex; align-items: center; gap: 12px; margin: 72px 0 12px; }
+    .iv-chapter-num { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #67A671; text-transform: uppercase; }
+    .iv-chapter-line { flex: 1; height: 1px; background: #eee; }
+
+    .iv-heading { font-size: 22px; font-weight: 900; color: #222; margin: 8px 0 20px; line-height: 1.6; position: relative; padding-left: 20px; }
+    .iv-heading::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 4px; background: #67A671; border-radius: 2px; }
+
+    .iv-subheading { font-size: 18px; font-weight: 700; color: #333; margin: 40px 0 16px; line-height: 1.6; }
+
+    .iv-text { font-size: 15px; color: #444; line-height: 2.1; margin-bottom: 24px; }
+
+    .iv-list { font-size: 15px; color: #444; line-height: 2.1; margin: 0 0 24px 24px; padding-left: 16px; }
+    .iv-list li { margin-bottom: 8px; }
+
+    .iv-quote { margin: 40px 0; padding: 28px 32px; background: #fafafa; border-left: 4px solid #67A671; border-radius: 4px; }
+    .iv-quote p { font-size: 16px; font-weight: 500; color: #333; line-height: 1.9; }
+    .iv-quote cite { display: block; font-size: 13px; color: #999; font-style: normal; margin-top: 12px; }
+
+    .iv-pullquote { margin: 48px 0; padding: 40px; background: #fafafa; border-radius: 16px; position: relative; text-align: center; }
+    .iv-pullquote::before { content: '\2014'; display: block; font-size: 32px; color: #67A671; margin-bottom: 16px; }
+    .iv-pullquote p { font-size: 22px; font-weight: 900; color: #222; line-height: 1.7; }
+    .iv-pullquote cite { display: block; font-size: 13px; color: #999; font-style: normal; margin-top: 16px; }
+
+    .iv-photo { margin: 40px -40px; }
+    .iv-photo img { width: 100%; border-radius: 0; }
+    .iv-photo-caption { font-size: 12px; color: #999; text-align: center; margin-top: 8px; padding: 0 40px; }
+
+    .iv-closing { margin-top: 64px; padding: 48px; background: linear-gradient(135deg, #111 0%, #1a2e1d 100%); border-radius: 16px; color: #fff; }
+    .iv-closing-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #67A671; margin-bottom: 16px; text-transform: uppercase; }
+    .iv-closing-text { font-size: 20px; font-weight: 900; line-height: 1.8; margin-bottom: 24px; }
+    .iv-closing-sub { font-size: 14px; color: #999; line-height: 1.8; }
+
+    .iv-cta { text-align: center; margin-top: 48px; }
+    .iv-cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 48px; background: #67A671; color: #fff; font-size: 15px; font-weight: 700; border-radius: 8px; transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
+    .iv-cta-btn:hover { opacity: 1; transform: translate(4px, -4px); box-shadow: -4px 4px 0 rgba(103,166,113,0.3); }
+
+    .iv-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 64px; padding-top: 48px; border-top: 1px solid #eee; }
+    .iv-nav a { display: block; padding: 20px; border: 1px solid #eee; border-radius: 10px; transition: all 0.3s; }
+    .iv-nav a:hover { border-color: #67A671; opacity: 1; }
+    .iv-nav-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #999; margin-bottom: 8px; text-transform: uppercase; }
+    .iv-nav-name { font-size: 16px; font-weight: 700; color: #222; }
+    .iv-nav-role { font-size: 12px; color: #999; margin-top: 4px; }
+    .iv-nav-next { text-align: right; }
+
+    .iv-others { margin-top: 64px; padding-top: 48px; border-top: 1px solid #eee; }
+    .iv-others-title { font-size: 14px; font-weight: 700; color: #999; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 24px; }
+    .iv-others-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .iv-others-card { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid #eee; border-radius: 10px; transition: all 0.3s; text-decoration: none; color: inherit; }
+    .iv-others-card:hover { border-color: #67A671; opacity: 1; }
+    .iv-others-card img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .iv-others-card-name { font-size: 14px; font-weight: 700; color: #222; }
+    .iv-others-card-role { font-size: 11px; color: #999; }
+
+    .iv-footer { margin-top: 80px; padding: 40px; text-align: center; background: #1a1a1a; }
+    .iv-footer p { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+    @media (max-width: 768px) {
+      .iv-header { padding: 0 20px; }
+      .iv-header-nav { display: none; }
+      .iv-hero { height: 400px; }
+      .iv-hero-content { bottom: 32px; padding: 0 24px; }
+      .iv-hero-name { font-size: 30px; }
+      .iv-heading { font-size: 19px; }
+      .iv-subheading { font-size: 16px; }
+      .iv-pullquote { padding: 28px 20px; }
+      .iv-pullquote p { font-size: 18px; }
+      .iv-photo { margin: 32px -24px; }
+      .iv-closing { padding: 32px 24px; }
+      .iv-closing-text { font-size: 18px; }
+      .iv-nav { grid-template-columns: 1fr; }
+      .iv-others-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="iv-header">
+    <a href="#" class="iv-header-logo">FUBAR.</a>
+    <nav class="iv-header-nav">
+      <a href="#">MEMBER</a>
+      <a href="#">CAREERS</a>
+      <a href="/booking/">カジュアル面談</a>
+    </nav>
+  </header>
+
+  <section class="iv-hero">
+    <!-- TODO PHOTO: 最首翼さんのポートレート写真（フレッシュな印象、自然体で） -->
+    <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saishu.png" alt="最首 翼" class="iv-hero-img">
+    <div class="iv-hero-gradient"></div>
+    <div class="iv-hero-content">
+      <div class="iv-hero-label">Member Interview</div>
+      <div class="iv-hero-name">最首 翼</div>
+      <div class="iv-hero-name-en">Tsubasa Saishu</div>
+      <div class="iv-hero-role">ディレクター</div>
+    </div>
+  </section>
+
+  <article class="iv-article">
+
+    <p class="iv-lead">
+      2026年2月、FUBARに入社した最首翼。ディレクターとして配信制作の最前線に立ちながら、PMへの昇格を目指して日々研鑽を重ねる。CEO齋藤から直接55分のマンツーマン研修を受け、「素材依頼→確認依頼→承認依頼を先に出す」という仕事の基本を叩き込まれる毎日。FUBARの「第3世代」として、組織の未来を担う若きメンバーのリアルを聞いた。
+    </p>
+
+    <!-- 第1章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 01</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">過去——「作る側」に回りたかった</h2>
+
+    <p class="iv-text">最首翼がWebの世界に興味を持ったのは、自分が「使う側」から「作る側」に回りたいと思ったことがきっかけだった。</p>
+
+    <p class="iv-text">「毎日スマホを見てて、アプリとかWebサイトとか、すごいなって思ってたんですよね。誰かがこれを設計して、デザインして、コーディングして、世に出してる。その"誰か"に、自分もなりたいって思ったんです」</p>
+
+    <p class="iv-text">制作やプログラミングの世界に足を踏み入れた最首は、技術を学ぶ楽しさに夢中になった。HTMLやCSS、JavaScriptといったWeb制作の基礎から、デザインツールの使い方まで。独学と実践を繰り返しながら、少しずつスキルを磨いていった。</p>
+
+    <p class="iv-text">「でも、技術を学べば学ぶほど、『技術だけじゃダメだ』って気づいたんです。いくらきれいなコードが書けても、いくら美しいデザインが作れても、それがクライアントのビジネスに貢献しなければ意味がない。技術と"ビジネスの視点"を両方持てる人になりたいって、そう思い始めました」</p>
+
+    <div class="iv-quote">
+      <p>「周りを見ると、技術に特化した人はたくさんいるんですよね。プログラマーとかデザイナーとか。でも、『なぜこれを作るのか』『これを作ることでクライアントにどんな価値が生まれるのか』まで考えられる人は少ない。自分はそっち側にいきたいなって」</p>
+      <cite>最首 翼</cite>
+    </div>
+
+    <p class="iv-text">この気づきが、最首のキャリアの方向性を大きく変えた。純粋な技術者としての道ではなく、ビジネスと技術の橋渡しをする「ディレクター」、そして将来的には「PM」という立ち位置を目指すようになる。</p>
+
+    <p class="iv-text">しかし、当時の最首にはまだ具体的なイメージが掴めなかった。ディレクターやPMという肩書きは知っていても、実際にどんな仕事をするのか。どんなスキルが必要なのか。教科書には載っていない、現場のリアルを知る機会がなかった。</p>
+
+    <p class="iv-text">「Web制作の技術は独学でも学べるけど、ディレクションやプロジェクトマネジメントって、現場に入らないとわからないことばかりなんですよね。進行管理の仕方、クライアントとのコミュニケーション、トラブルが起きたときの対処法。そういうのは本を読んでもピンとこない」</p>
+
+    <p class="iv-text">最首は「実践で学べる環境」を求めていた。座学や研修だけではなく、実際のプロジェクトの中で揉まれながら成長できる場所。それも、小さな会社で、一人ひとりの成長に目を配ってくれる環境。</p>
+
+    <p class="iv-text">「大企業に入ったら、最初の3年は雑用みたいなことしかやらせてもらえないっていう話を聞いたことがあって。それって、スキルアップしたい自分にとっては時間のロスだなって思ったんです。もちろん大企業にはメリットもあるけど、自分の成長スピードを最大化したいなら、少人数の環境のほうがいいんじゃないかって」</p>
+
+    <div class="iv-quote">
+      <p>「要は、"最短距離で実力をつけたい"ってことなんですよね。遠回りが嫌なわけじゃないけど、効率よく成長できる環境があるなら、そこに飛び込みたい。その答えが、FUBARでした」</p>
+      <cite>最首 翼</cite>
+    </div>
+
+    <!-- TODO PHOTO: 最首さんがPCで作業している様子、もしくはデザインツールの画面 -->
+
+    <!-- 第2章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 02</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">FUBARとの出会い——代表が直接教えてくれる会社</h2>
+
+    <p class="iv-text">FUBARとの出会いは、最首にとって衝撃的だった。</p>
+
+    <p class="iv-text">「最初に驚いたのは、代表の齋藤さんが直接研修をしてくれるっていうことです。普通の会社だと、社長が新入社員にマンツーマンで教えるなんてありえないですよね。でもFUBARでは、それが当たり前。55分間、齋藤さんがみっちり教えてくれるんです」</p>
+
+    <p class="iv-text">FUBAR塾と呼ばれるこの研修制度は、FUBARの文化を象徴する仕組みだ。新入メンバーは実際のクライアント案件をケーススタディとして学び、座学ではなく実践的なスキルを身につけていく。</p>
+
+    <p class="iv-text">「齋藤さんの研修は、テキストを読み上げるとかじゃないんです。実際の案件を見ながら、『このクライアントのボトルネックは何だと思う？』『この配信で成果が出なかった理由は？』って聞いてくる。自分で考えて答えを出さないといけないから、すごく頭を使います。でも、それがめちゃくちゃ力になるんですよね」</p>
+
+    <p class="iv-text">研修は55分間。その短い時間の中に、驚くほどの密度が詰まっている。最首はその一つひとつをメモに残し、業務の中で実践している。</p>
+
+    <p class="iv-text">「研修のあと、必ず自分なりにまとめ直すようにしてるんです。齋藤さんが言ったことをそのまま書くんじゃなくて、自分の言葉で言い換える。そうすると、理解が浅い部分が浮き彫りになるんですよね。『あれ、ここちゃんとわかってなかったな』って。その部分を後から質問するようにしてます」</p>
+
+    <div class="iv-quote">
+      <p>「研修でパーソナルジム案件のケーススタディに取り組んだんですけど、それが自分にとってターニングポイントでした。5L分析っていうフレームワークを使って、クライアントの課題を分析する。L1の集客からL5のリピートまで、どこがボトルネックなのかを特定して、施策を考える。こんな体系的なアプローチがあるんだって、衝撃でした」</p>
+      <cite>最首 翼</cite>
+    </div>
+
+    <p class="iv-text">パーソナルジム案件のケーススタディでは、予約率35%→44%という改善事例を詳しく分析した。なぜ予約率が低かったのか。LINE配信の何を変えたら改善したのか。その因果関係を紐解く作業は、最首にとって「マーケティングの面白さ」を初めて実感する経験だった。</p>
+
+    <p class="iv-text">「それまで、マーケティングって"感覚"の世界だと思ってたんです。センスがある人がいい広告を作って、それがたまたま当たる。でも5L分析を学んでわかったのは、マーケティングって"科学"なんだってこと。データに基づいて仮説を立てて、検証して、改善する。それを繰り返すことで、再現性のある成果が出せる。これは自分の性格にもすごく合ってるなって思いました」</p>
+
+    <p class="iv-text">FUBARを選んだもう一つの理由は、「同世代の仲間」がいることだった。同期入社の宮田空翔は18歳。大学受験と並行しながらFUBARで働いている。年齢は近いが境遇は異なる二人が、切磋琢磨しながら成長していく環境。それは最首にとって大きなモチベーションになっている。</p>
+
+    <p class="iv-text">「宮田くんは18歳で大学受験もやりながらFUBARの仕事もしてて。正直、すごいなって思います。自分も負けてられないなって。お互いにいい刺激を受け合える関係で、それがFUBARにいる楽しさの一つですね」</p>
+
+    <p class="iv-text">「第3世代」と呼ばれる新しいメンバーたち。組織の次のリーダー候補として期待されている自覚も、少しずつ芽生え始めている。</p>
+
+    <div class="iv-quote">
+      <p>「"第3世代"って呼ばれるのは、正直ちょっとプレッシャーもあるんですけど（笑）。でも、そういう期待をしてもらえること自体がありがたいなと思います。期待に応えられるように、毎日全力でやるしかないなって」</p>
+      <cite>最首 翼</cite>
+    </div>
+
+    <!-- TODO PHOTO: FUBAR塾の研修シーン（齋藤代表が最首さんに教えている様子） -->
+
+    <!-- 第3章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 03</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">今やっていること——ディレクターの日常と、PM昇格への道</h2>
+
+    <p class="iv-text">入社から約2ヶ月。最首は現在、ディレクターとしてLINE配信の実務を担当している。高岡PMの下で、LINEシナリオの作成、バナー制作、デザイン承認など、配信に関わるあらゆる業務をこなしている。</p>
+
+    <p class="iv-text">「一日の流れは、まずSlackのメッセージを確認するところから始まります。クライアントからの修正依頼や、高岡さんからの指示を確認して、優先順位をつけて対応していく。午前中はなるべく制作作業に集中して、午後はレビューやMTGに時間を使うようにしてます」</p>
+
+    <p class="iv-text">具体的な業務内容を聞いてみた。</p>
+
+    <ul class="iv-list">
+      <li>LINEシナリオの作成（ステップ配信の設計・テキスト作成）</li>
+      <li>バナー制作（Canvaやデザインツールを使用）</li>
+      <li>デザイン承認（クライアントへの確認依頼・フィードバック対応）</li>
+      <li>素材の整理・管理</li>
+      <li>配信スケジュールの管理サポート</li>
+    </ul>
+
+    <p class="iv-text">「最初の頃は、一つのタスクに時間がかかりすぎてて。バナー1枚作るのに3時間とか。でも、繰り返しやっていくうちに、だんだんスピードが上がってきました。今は1時間くらいで仕上げられるようになってきて。量をこなすことで質も上がっていく感覚があります」</p>
+
+    <div class="iv-quote">
+      <p>「高岡さんから学んだことで一番大きいのは、『素材依頼→確認依頼→承認依頼を先に出す』っていう原則です。自分の作業を進める前に、まずクライアントや他のメンバーに依頼を出しておく。そうすると、自分が作業してる間に相手も動いてくれるから、全体のスピードが上がる。これ、当たり前のことに聞こえるかもしれないけど、最初は全然できてなかったんですよね」</p>
+      <cite>最首 翼</cite>
+    </div>
+
+    <p class="iv-text">この「先出し」の原則は、PMへの昇格に向けて最も重要なスキルの一つだ。ディレクターとPMの違いは、「自分のタスクを管理する」か「チーム全体のタスクを管理する」かにある。チーム全体のタスクを管理するためには、自分の作業に没頭する前に、まず全体の流れを設計し、必要な依頼を先に出しておく必要がある。</p>
+
+    <p class="iv-text">「PMになるためには、もっと"全体を見る目"を養わないといけないなって思ってます。今は目の前のタスクに集中するのが精一杯で、他の案件がどうなってるかまでは把握しきれてない。でも、高岡さんを見てると、11案件を同時に見ながら、それぞれの進捗を把握してるんですよね。あれができるようになりたいです」</p>
+
+    <h3 class="iv-subheading">PL（損益計算書）の考え方を学ぶ</h3>
+
+    <p class="iv-text">FUBAR塾で最首が特に衝撃を受けたのが、PL（損益計算書）の考え方だ。</p>
+
+    <p class="iv-text">「正直、PLって聞いたことはあったけど、自分の仕事とどう繋がるのかわかってなかったんです。でも、齋藤さんの研修で、『君のクライアントの月額費用が30万円で、君がそのクライアントに使ってる時間が月40時間だとしたら、時給換算でいくらになる？』って聞かれて。計算したら7,500円。でもそこから外注費とか間接費を引くと……って考えていくと、全然利益が出てないことがわかったんです」</p>
+
+    <p class="iv-text">この経験は、最首の仕事に対する意識を大きく変えた。「いい仕事をする」ことと「利益を出す」ことは、矛盾するものではなく、両立させるべきもの。そのためには、作業の効率化やクオリティの標準化が不可欠になる。</p>
+
+    <div class="iv-quote">
+      <p>「PLを意識するようになってから、自分の仕事の仕方が変わりました。ダラダラと時間をかけて完璧を目指すんじゃなくて、限られた時間の中で最大の成果を出す。それがプロの仕事だって、今は思います。まだまだですけど、方向性は見えてきました」</p>
+      <cite>最首 翼</cite>
+    </div>
+
+    <p class="iv-text">制作スキルとビジネス感覚。この2つを同時に磨いていく最首の姿は、FUBARが求める「次世代のリーダー」の姿そのものだ。</p>
+
+    <h3 class="iv-subheading">失敗から学んだこと</h3>
+
+    <p class="iv-text">入社2ヶ月の間に、最首はいくつかの失敗も経験している。その一つが、素材の確認漏れだ。</p>
+
+    <p class="iv-text">「ある案件で、クライアントに送るバナーの素材を確認せずにデザインを進めてしまったことがあったんです。結果、使ってはいけない写真を使ってしまって、やり直しに。あのとき高岡さんに『素材の確認は作業の"前"にやるんだよ。"後"じゃなくて"前"』って言われて、ハッとしました。それ以来、必ずチェックリストを作って、作業に入る前に確認するようにしてます」</p>
+
+    <p class="iv-text">もう一つの失敗は、スケジュール管理だ。複数のタスクを抱えたときに、締め切りの優先順位を間違えてしまった。</p>
+
+    <p class="iv-text">「3つのタスクがあって、全部今日中だったんです。でも、実は1つだけクライアントのMTGが翌朝に控えてて、そっちを先にやるべきだった。自分は簡単なほうから片付けちゃって、結局一番大事なタスクが中途半端なまま提出することになって。あれは本当に反省しました。『緊急度と重要度のマトリクスで判断しろ』って、研修で教わったはずなのに、実践できてなかった」</p>
+
+    <div class="iv-quote">
+      <p>「失敗したときに、齋藤さんは怒らないんですよね。でも、"なぜそうなったか"は必ず聞いてくる。それが一番キツいんですけど（笑）、一番学びになる。怒られて終わりだと、次から怒られないようにするだけで、本質的な改善にならない。『なぜ？』を深掘りするから、同じ失敗を二度としなくなるんです」</p>
+      <cite>最首 翼</cite>
+    </div>
+
+    <p class="iv-text">失敗を恐れない。でも、同じ失敗は繰り返さない。その姿勢が、最首の着実な成長を支えている。</p>
+
+    <p class="iv-text">エルメ（L Message）やLステップといったLINE配信ツールの操作にも日々取り組んでいる。FUBARには、これらのツールの完全UIマップが整備されており、最首はそれを参照しながら実務をこなしている。</p>
+
+    <p class="iv-text">「エルメの操作って、最初は複雑に感じたんですけど、マップを見ながら何回もやってると、だんだん身体が覚えてくるんですよね。一斉配信、ステップ配信、タグ管理……。ツールの操作を覚えるだけじゃなくて、『このツールの機能をどう使えばクライアントの成果に繋がるか』を考えるようにしてます」</p>
+
+    <p class="iv-text">配信文のクオリティについても、日々学びの連続だ。FUBARには「齋藤トーン」という独自の文体ルールがある。押し付けず、相手の状況に寄り添い、具体的な数値と事例で納得させるスタイル。最首は、この文体を自分のものにするために、過去の成功配信を何度も読み返している。</p>
+
+    <p class="iv-text">「『ちなみに〜』とか『認識合ってますかね？』とか、齋藤さん独特のフレーズがあるんですけど、ただマネするだけじゃダメなんですよね。その言葉の裏にある"相手への配慮"の姿勢まで理解しないと、表面的なコピーになっちゃう。そこが難しいけど、面白いところでもあります」</p>
+
+    <!-- TODO PHOTO: 最首さんがバナーを制作している画面、またはチームとの作業風景 -->
+
+    <!-- 第4章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 04</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">FUBARの文化——「第3世代」として感じること</h2>
+
+    <p class="iv-text">FUBARに入社して約2ヶ月。最首が感じるFUBARの文化とは何か。</p>
+
+    <p class="iv-text">「一言で言うと、"成長に真剣な会社"です。成長っていっても、売上の成長だけじゃなくて、メンバー一人ひとりの人間としての成長も含めて。齋藤さんが研修で教えてくれることって、仕事のスキルだけじゃないんですよね。考え方とか、物事の捉え方とか。それが、仕事だけじゃなくて人生全体に活きてくるなって感じます」</p>
+
+    <p class="iv-text">FUBARの「少人数だからこそ全員が主役」という環境は、最首の性格にも合っている。大企業では埋もれてしまうかもしれない個人の意見や提案が、FUBARではダイレクトに組織の改善に繋がる。それは、若いメンバーにとって大きなモチベーションになる。</p>
+
+    <p class="iv-text">「正直、入社前は『少人数の会社って大丈夫かな？ 安定してるのかな？』って不安もあったんです。でも、入ってみたら逆でした。少人数だからこそ、一人ひとりの裁量が大きい。自分のアイデアがすぐに形になる。大企業で3年かかることを、FUBARでは3ヶ月でできる。その圧倒的なスピード感が、今は一番の魅力だと感じてます」</p>
+
+    <p class="iv-text">最首が特に印象的だったのは、FUBARの「Empathy Pipeline」という考え方だ。気づき→伝え→伴走する。この3ステップは、クライアントに対してだけでなく、メンバー同士の関係性にも適用される。</p>
+
+    <div class="iv-quote">
+      <p>「先輩たちを見てると、自分が成長したことを後輩に還元しようとする姿勢がすごく強いんです。高岡さんなんか、自分も忙しいのに、僕の質問にいつも丁寧に答えてくれる。『これがFUBARの文化なんだな』って、入って2ヶ月で実感してます」</p>
+      <cite>最首 翼</cite>
+    </div>
+
+    <p class="iv-text">「第3世代」という立場は、プレッシャーでもあり、チャンスでもある。組織が成長フェーズにある今、新しいメンバーには「ただ教わる側」ではなく、「新しい視点を持ち込む側」としての役割も期待されている。</p>
+
+    <p class="iv-text">「僕たち第3世代は、FUBARの文化を引き継ぎつつ、新しい風も吹き込める存在になりたいです。先輩たちが築いてきたものをリスペクトしながら、『こうしたらもっと良くなるんじゃないか』っていう提案もしていく。そのバランスが大事だと思ってます」</p>
+
+    <p class="iv-text">FUBARのAI活用文化も、最首にとっては新鮮な経験だ。社内AI「FUBAR AI君」が日常的に業務をサポートしてくれる環境は、入社前には想像もしていなかった。</p>
+
+    <p class="iv-text">「AI君がいるおかげで、例えば配信文の下書きをAIに生成してもらって、それを自分がクライアントに合わせて調整するっていうフローが当たり前になってます。最初は『AIが書いた文章で大丈夫なの？』って思ったんですけど、AI君は齋藤さんのトーンを学習してるから、下書きのクオリティが結構高いんですよね。もちろんそのまま使うわけじゃないですけど、ゼロから書くよりも圧倒的に効率がいい」</p>
+
+    <p class="iv-text">テクノロジーと人間の協業。それがFUBARのスタンダードだ。</p>
+
+    <p class="iv-text">最首は、FUBARのフラットなコミュニケーション文化にも好感を持っている。</p>
+
+    <p class="iv-text">「年齢とか経歴とかに関係なく、いいアイデアはいいアイデアとして認めてもらえる雰囲気があるんです。僕が入社2ヶ月目に出した提案を、齋藤さんが『それいいね、やってみよう』って言ってくれたときは嬉しかったですね。もちろん全部が通るわけじゃないですけど、意見を言いやすい環境なのは間違いないです」</p>
+
+    <div class="iv-quote">
+      <p>「FUBARって、失敗を責める文化がないんですよね。『なぜ失敗したか』を分析して、次に活かす。それだけ。だから、新しいことにチャレンジしやすい。チャレンジして失敗して学んで——そのサイクルが速い会社だと思います」</p>
+      <cite>最首 翼</cite>
+    </div>
+
+    <p class="iv-text">同期の宮田空翔との関係も、最首のFUBAR生活に彩りを添えている。18歳の宮田は、大学受験と並行しながらFUBARで働くという離れ業をやってのけている。年齢は近いが、置かれた状況は異なる二人。それでも「一緒に成長していきたい」という想いは共通している。</p>
+
+    <p class="iv-text">「宮田くんとは、お互いの作業を見せ合ったり、フィードバックし合ったりしてます。同期がいるっていうのは、思った以上に心強いですね。一人だったら不安になりそうな場面でも、『宮田くんも頑張ってるから、自分も頑張ろう』って思える。いいライバルであり、いい仲間です」</p>
+
+    <p class="iv-text">最首はFUBARの「クライアントファースト」の姿勢についても語ってくれた。</p>
+
+    <p class="iv-text">「配信文一つ作るにしても、『この配信でクライアントにどんな価値を届けられるか』を常に考えるんですよね。きれいなデザインを作ること自体が目的じゃなくて、そのデザインを見た人がどう感じて、どう行動するか。そこまで考えるのが、FUBARのスタンダードです。最初はそこまで考えが至らなかったんですけど、高岡さんの仕事を見てるうちに、自然とその視点が身についてきました」</p>
+
+    <!-- TODO PHOTO: 最首さんと同期メンバーが一緒にいるショット -->
+
+    <!-- 第5章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 05</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">これから——ディレクターからPMへ、そしてその先へ</h2>
+
+    <p class="iv-text">最首の最も直近の目標は明確だ。PMへの昇格。</p>
+
+    <p class="iv-text">「高岡さんが半年でPMになったのを見てるので、自分も半年以内にPMになりたいっていう気持ちはあります。でも、『半年で昇格すること』が目標なんじゃなくて、『PMとして成果を出せるレベルになること』が目標なんですよね。時間軸よりもスキルの到達度で考えたい」</p>
+
+    <p class="iv-text">PMに昇格するために、今の最首に足りないものは何か。自己分析を聞いてみた。</p>
+
+    <ul class="iv-list">
+      <li>クライアントの事業全体を俯瞰する力</li>
+      <li>複数案件を同時に管理するマルチタスク力</li>
+      <li>数値に基づいた提案力</li>
+      <li>チームメンバーへの適切な指示出しとフィードバック</li>
+      <li>PLを意識した業務設計</li>
+    </ul>
+
+    <p class="iv-text">「リストにすると足りないことだらけで、ちょっと凹みますけど（笑）。でも、逆に言えば伸びしろしかないってことですよね。一つずつ潰していけば、確実にPMに近づける。焦らず、でも甘えず、やっていきたいです」</p>
+
+    <div class="iv-quote">
+      <p>「正直、入社2ヶ月でここまで学べるとは思ってなかったです。研修で5L分析を学んで、PLの考え方を学んで、実際のクライアント案件でディレクションを経験して。普通の会社の1年分くらいの密度を、2ヶ月で経験してる感覚があります。このペースで成長し続けられたら、1年後にはかなりレベルアップしてるはずです」</p>
+      <cite>最首 翼</cite>
+    </div>
+
+    <p class="iv-text">PMになった後の目標も、すでに見えている。</p>
+
+    <p class="iv-text">「PMとして案件を任されるようになったら、その次は"仕組みを作る側"に回りたいです。今は先輩たちが作ってくれた仕組みの中で仕事をしてるけど、将来的には自分がその仕組みを設計できるようになりたい。FUBARの業務フローをもっと効率化するとか、新しいクライアントのオンボーディングプロセスを改善するとか。そういうことにも挑戦していきたいです」</p>
+
+    <p class="iv-text">長期的なビジョンについて聞くと、最首は少し照れたように笑った。</p>
+
+    <p class="iv-text">「まだ入社2ヶ月の人間が大きなことを言うのもアレですけど（笑）、将来的にはFUBARの主力メンバーとして、会社の成長を引っ張る存在になりたいです。齋藤さんが掲げてる『2030年に年商10億円』っていう目標。それに自分も貢献したい。いや、貢献するだけじゃなくて、不可欠な存在になりたいです」</p>
+
+    <p class="iv-text">技術のバックグラウンドを持ちながら、ビジネスの視点も磨いていく。ディレクターからPMへ、そしてその先へ。最首翼のキャリアは、まさに始まったばかりだ。</p>
+
+    <p class="iv-text">「"作る側"に回りたいって思ってWeb業界に入ったけど、FUBARに来て気づいたのは、本当に作るべきものは"成果"なんだってこと。きれいなデザインを作ることが目的じゃなくて、クライアントの売上を上げること、ユーザーの行動を変えること。そのために手を動かす。その意識の変化が、自分の中で一番大きな成長かもしれません」</p>
+
+    <!-- TODO PHOTO: 最首さんが前を向いているショット（将来への決意が感じられるカット） -->
+
+    <!-- メッセージ -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Message</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">未来の仲間へ</h2>
+
+    <p class="iv-text">最後に、これからFUBARに入るかもしれない人へのメッセージ。</p>
+
+    <p class="iv-text">最首は、入社2ヶ月の自分だからこそ伝えられることがあると、真剣な表情で語った。</p>
+
+    <div class="iv-quote">
+      <p>「FUBARは、"やる気がある人"にとっては最高の環境です。でも、"やる気がない人"にとっては厳しい環境でもある。自分から学びにいかないと、置いていかれます。でも逆に言えば、自分から動ける人には、どんどんチャンスが回ってくる。入社2ヶ月の僕でも、実案件を任せてもらえてるんですから」</p>
+      <cite>最首 翼</cite>
+    </div>
+
+    <p class="iv-text">「スキルがなくても大丈夫です。僕も入社時にLINEマーケティングの知識なんてゼロでしたから。大事なのは、学ぶ姿勢と素直さ。わからないことをわからないと言える勇気。それさえあれば、FUBARは必ず成長させてくれる環境です」</p>
+
+    <p class="iv-text">「あと、もし迷ってるなら、まずはカジュアル面談に来てみてほしいです。FUBARの雰囲気って、文章だけじゃ伝わらない部分がたくさんあるので。実際に話してみて、合うかどうか感じてみてください。僕はここに来て、毎日が勉強で、毎日が成長で、正直しんどいこともあるけど、楽しいです。その気持ちは嘘じゃないです」</p>
+
+    <p class="iv-text">フレッシュで素直。でも、芯がある。最首翼は、FUBARの「第3世代」として、着実に歩みを進めている。</p>
+
+    <p class="iv-text">最首が最後に付け加えた言葉が印象的だった。</p>
+
+    <p class="iv-text">「入社前の自分に言いたいことがあるとしたら、『もっと早く飛び込めばよかった』ですかね。悩んでる時間がもったいなかった。FUBARに入ってからの2ヶ月で、それまでの半年分以上のことを学んだ実感があります。環境って本当に大事で、成長できる環境に身を置くだけで、自分のポテンシャルの引き出され方が全然違う。今迷ってる人がいたら、その迷ってる時間を成長に使ったほうがいいですよ、って伝えたいです」</p>
+
+    <p class="iv-text">Web制作のスキルを持ちながら、ビジネスの視点も貪欲に吸収していく。同期とライバル関係を築きながら、先輩PMの背中を追いかける。最首翼の成長物語は、FUBARという環境が人をどう変えるかを、最も新鮮な形で示している。</p>
+
+    <div class="iv-closing">
+      <div class="iv-closing-label">Message</div>
+      <div class="iv-closing-text">
+        悩んでる時間がもったいない。<br>
+        迷ってるなら、まずは話してみてほしい。<br>
+        成長できる環境に身を置くだけで、<br>
+        引き出されるポテンシャルが全然違う。
+      </div>
+      <div class="iv-closing-sub">最首 翼 — ディレクター</div>
+    </div>
+
+    <!-- TODO PHOTO: 最首さんの笑顔のポートレート（記事の締めくくり用） -->
+
+    <div class="iv-cta">
+      <a href="/booking/" class="iv-cta-btn">カジュアル面談に申し込む →</a>
+    </div>
+
+    <!-- 前後ナビ -->
+    <div class="iv-nav">
+      <a href="saito-yoshiki.html">
+        <div class="iv-nav-label">← Prev</div>
+        <div class="iv-nav-name">齋藤 義輝</div>
+        <div class="iv-nav-role">咲縁事業部責任者</div>
+      </a>
+      <a href="ai.html" class="iv-nav-next">
+        <div class="iv-nav-label">Next →</div>
+        <div class="iv-nav-name">FUBAR AI君</div>
+        <div class="iv-nav-role">AI PM</div>
+      </a>
+    </div>
+
+    <!-- 他のメンバー -->
+    <div class="iv-others">
+      <div class="iv-others-title">Other Members</div>
+      <div class="iv-others-grid">
+        <a href="saito.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yuki.png" alt="">
+          <div>
+            <div class="iv-others-card-name">齋藤 優輝</div>
+            <div class="iv-others-card-role">代表取締役 / CEO</div>
+          </div>
+        </a>
+        <a href="kawate.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_kawate.png" alt="">
+          <div>
+            <div class="iv-others-card-name">川手 麟太郎</div>
+            <div class="iv-others-card-role">事業責任者 / PM</div>
+          </div>
+        </a>
+        <a href="tanaka.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_tanaka.png" alt="">
+          <div>
+            <div class="iv-others-card-name">田中 勇冴</div>
+            <div class="iv-others-card-role">事業責任者 / PM</div>
+          </div>
+        </a>
+        <a href="takaoka.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_takaoka.png" alt="">
+          <div>
+            <div class="iv-others-card-name">高岡 凌世</div>
+            <div class="iv-others-card-role">PM</div>
+          </div>
+        </a>
+        <a href="saito-yoshiki.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yoshiki.png" alt="">
+          <div>
+            <div class="iv-others-card-name">齋藤 義輝</div>
+            <div class="iv-others-card-role">咲縁事業部責任者</div>
+          </div>
+        </a>
+        <a href="ai.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_ai.png" alt="">
+          <div>
+            <div class="iv-others-card-name">FUBAR AI君</div>
+            <div class="iv-others-card-role">AI PM</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </article>
+
+  <footer class="iv-footer">
+    <p>&copy; 2026 株式会社FUBAR</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>川手 麟太郎 — 半分ノリで、全部を賭けた | FUBAR Member Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================================================================
+   KAWATE — CINEMATIC INTERVIEW
+   Design lang: 暗転×シネマティック × 緑アクセント × 縦呼吸
+   ================================================================ */
+
+:root{
+  --ink:#0a0a0a;
+  --ink-2:#151515;
+  --paper:#fafaf7;
+  --paper-2:#f3f2ee;
+  --fg:#1a1a1a;
+  --fg-dim:#5a5a5a;
+  --fg-mute:#9a9a9a;
+  --brand:#67A671;
+  --brand-deep:#3d6e46;
+  --brand-tint:rgba(103,166,113,0.08);
+  --line:rgba(0,0,0,0.08);
+  --line-dark:rgba(255,255,255,0.12);
+  --serif:'Shippori Mincho', 'Noto Serif JP', serif;
+  --sans:'Inter','Noto Sans JP',sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--sans);color:var(--fg);background:var(--paper);line-height:1.95;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none;transition:opacity .3s}
+
+/* =========================
+   PROGRESS BAR
+   ========================= */
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--brand);z-index:200;transition:width .1s linear;width:0%}
+
+/* =========================
+   HEADER
+   ========================= */
+.iv-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(10,10,10,0.75);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,0.06);transition:background .4s}
+.iv-nav.is-light{background:rgba(250,250,247,0.85);border-bottom-color:var(--line)}
+.iv-nav-brand{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:900;font-size:17px;letter-spacing:-.01em;color:#fff;transition:color .4s}
+.iv-nav.is-light .iv-nav-brand{color:var(--ink)}
+.iv-nav-brand::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 12px var(--brand)}
+.iv-nav-back{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.7);transition:all .3s;letter-spacing:.04em}
+.iv-nav.is-light .iv-nav-back{color:var(--fg-dim)}
+.iv-nav-back:hover{color:var(--brand)}
+.iv-nav-back svg{width:14px;height:14px}
+
+/* =========================
+   HERO — 映画オープニング型
+   ========================= */
+.iv-hero{position:relative;min-height:100vh;background:var(--ink);overflow:hidden;display:flex;align-items:flex-end}
+.iv-hero-bg{position:absolute;inset:0;z-index:1}
+.iv-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.5;filter:grayscale(.25) contrast(1.08)}
+.iv-hero-bg::after{content:'';position:absolute;inset:0;background:
+  radial-gradient(ellipse at 70% 40%, transparent 0%, rgba(0,0,0,.55) 70%),
+  linear-gradient(180deg, rgba(10,10,10,.4) 0%, rgba(10,10,10,.2) 40%, rgba(10,10,10,.95) 100%)}
+
+/* grid overlay — filmic */
+.iv-hero-grid{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.14;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.4) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px;
+  mask-image:radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* top-left credits */
+.iv-hero-credits{position:absolute;top:calc(60px + 32px);left:40px;z-index:3;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.55);line-height:2}
+.iv-hero-credits div{display:flex;gap:12px}
+.iv-hero-credits span:first-child{color:var(--brand);width:48px}
+
+/* hero content */
+.iv-hero-content{position:relative;z-index:3;width:100%;padding:0 40px 80px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.iv-hero-meta{color:rgba(255,255,255,.65);font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:28px;display:flex;align-items:center;gap:16px}
+.iv-hero-meta::before{content:'';width:32px;height:1px;background:var(--brand)}
+
+.iv-hero-title-jp{font-family:var(--serif);font-weight:800;font-size:clamp(44px,7vw,104px);line-height:1.02;color:#fff;letter-spacing:-.015em;margin-bottom:28px}
+.iv-hero-title-jp em{font-style:normal;color:var(--brand);display:inline-block}
+.iv-hero-title-en{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(18px,1.8vw,22px);color:rgba(255,255,255,.65);letter-spacing:.02em;margin-bottom:40px}
+
+/* right column — person card */
+.iv-hero-person{align-self:end;padding-bottom:4px}
+.iv-hero-label{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--brand);margin-bottom:20px;text-transform:uppercase}
+.iv-hero-label::before{content:'';width:6px;height:6px;background:var(--brand);border-radius:50%;box-shadow:0 0 10px var(--brand)}
+.iv-hero-name{font-family:var(--serif);font-weight:700;color:#fff;font-size:38px;letter-spacing:-.01em;line-height:1.1;margin-bottom:6px}
+.iv-hero-name-en{font-family:var(--serif);font-style:italic;color:rgba(255,255,255,.5);font-size:14px;letter-spacing:.04em;margin-bottom:14px}
+.iv-hero-role{color:rgba(255,255,255,.8);font-size:13px;font-weight:500;letter-spacing:.06em;padding-top:14px;border-top:1px solid rgba(255,255,255,.15)}
+
+/* scroll hint */
+.iv-scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.5);text-align:center;line-height:2}
+.iv-scroll-hint::after{content:'';display:block;width:1px;height:32px;background:linear-gradient(to bottom, rgba(255,255,255,.6), transparent);margin:8px auto 0;animation:scrollHint 2s ease-in-out infinite}
+@keyframes scrollHint{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+/* =========================
+   LEAD — 暗いまま続ける
+   ========================= */
+.iv-lead{background:var(--ink);color:rgba(255,255,255,.85);padding:140px 40px 180px;position:relative}
+.iv-lead-inner{max-width:780px;margin:0 auto}
+.iv-lead-mark{font-family:var(--serif);font-size:180px;line-height:0;color:var(--brand);opacity:.35;display:block;margin-bottom:40px;font-style:italic;height:80px}
+.iv-lead-text{font-family:var(--serif);font-size:clamp(20px,2vw,26px);line-height:1.95;color:rgba(255,255,255,.92);letter-spacing:.015em}
+.iv-lead-text strong{color:#fff;font-weight:700}
+
+/* stats strip — lead の下に */
+.iv-stats{background:var(--ink);padding:0 40px 120px}
+.iv-stats-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.12)}
+.iv-stat{padding:32px 24px;border-right:1px solid rgba(255,255,255,.12)}
+.iv-stat:last-child{border-right:0}
+.iv-stat-num{font-family:var(--serif);font-weight:700;font-size:52px;color:#fff;line-height:1;letter-spacing:-.02em;margin-bottom:8px}
+.iv-stat-num em{color:var(--brand);font-style:normal;font-size:26px;margin-left:4px}
+.iv-stat-label{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:rgba(255,255,255,.5);text-transform:uppercase}
+
+/* =========================
+   CHAPTER — 暗転セクション
+   ========================= */
+.iv-act{background:var(--ink);color:#fff;padding:140px 40px 100px;position:relative;overflow:hidden}
+.iv-act-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:180px 1fr;gap:64px;align-items:start}
+.iv-act-num{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--brand);font-size:14px;letter-spacing:.28em;text-transform:uppercase;padding-top:14px;position:relative}
+.iv-act-num::before{content:'';position:absolute;left:0;top:0;width:60px;height:1px;background:var(--brand)}
+.iv-act-num small{display:block;color:rgba(255,255,255,.4);font-family:var(--mono);font-size:10px;letter-spacing:.3em;margin-top:8px;font-style:normal}
+
+.iv-act-title{font-family:var(--serif);font-weight:700;color:#fff;font-size:clamp(38px,5vw,68px);line-height:1.15;letter-spacing:-.01em;max-width:880px}
+.iv-act-title em{color:var(--brand);font-style:normal}
+
+/* =========================
+   BODY — 白背景で読む
+   ========================= */
+.iv-body{background:var(--paper);padding:100px 24px 120px;position:relative}
+.iv-body-inner{max-width:720px;margin:0 auto}
+
+.iv-body h3{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.5;letter-spacing:-.005em;color:var(--ink);margin:72px 0 28px;position:relative;padding-left:28px}
+.iv-body h3::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:4px;background:var(--brand);border-radius:2px}
+.iv-body h3:first-child{margin-top:0}
+
+.iv-body p{font-family:var(--sans);font-size:16px;line-height:2.15;color:var(--fg);margin-bottom:28px;letter-spacing:.008em;text-wrap:pretty}
+
+.iv-body p.is-dropcap::first-letter{font-family:var(--serif);font-weight:700;font-size:68px;line-height:.9;float:left;padding:8px 14px 0 0;color:var(--brand)}
+
+/* chat-style quote (口語を強調) */
+.iv-quote{background:transparent;border-left:3px solid var(--brand);padding:8px 0 8px 24px;margin:36px 0;font-family:var(--serif);font-size:18px;line-height:1.9;color:var(--fg);font-style:normal;letter-spacing:.01em}
+.iv-quote cite{display:block;font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.2em;color:var(--fg-mute);margin-top:14px;text-transform:uppercase}
+
+/* =========================
+   HERO QUOTE — 章跨ぎの大引用
+   ========================= */
+.iv-punch{background:var(--ink);padding:140px 40px;color:#fff;position:relative;overflow:hidden}
+.iv-punch::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:72px;background:linear-gradient(to bottom, var(--brand), transparent)}
+.iv-punch-inner{max-width:960px;margin:0 auto;text-align:center;position:relative}
+.iv-punch-mark{font-family:var(--serif);font-style:italic;color:var(--brand);font-size:120px;line-height:1;opacity:.5;margin-bottom:16px}
+.iv-punch p{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.4vw,46px);line-height:1.6;color:#fff;letter-spacing:-.005em;margin-bottom:40px}
+.iv-punch p em{color:var(--brand);font-style:normal}
+.iv-punch cite{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:rgba(255,255,255,.5);text-transform:uppercase;font-style:normal}
+.iv-punch cite::before{content:'— '}
+
+/* =========================
+   PHOTO FULLBLEED
+   ========================= */
+.iv-shot{background:var(--ink);padding:0}
+.iv-shot-wrap{position:relative;aspect-ratio:16/7;overflow:hidden;background:#1a1a1a}
+.iv-shot-wrap img{width:100%;height:100%;object-fit:cover;filter:grayscale(.1) contrast(1.05)}
+.iv-shot-caption{max-width:1100px;margin:0 auto;padding:20px 40px 0;display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:rgba(255,255,255,.5);text-transform:uppercase}
+.iv-shot-caption::before{content:'';width:24px;height:1px;background:var(--brand)}
+
+/* placeholder shots (いまimgがない) */
+.iv-shot-ph{aspect-ratio:16/7;background:
+  linear-gradient(135deg, #141414 0%, #1f2a20 50%, #0c1a10 100%);
+  position:relative;overflow:hidden}
+.iv-shot-ph::before{content:'';position:absolute;inset:0;background:
+  radial-gradient(circle at 30% 40%, rgba(103,166,113,.18), transparent 50%),
+  radial-gradient(circle at 70% 70%, rgba(103,166,113,.08), transparent 50%)}
+.iv-shot-ph::after{content:attr(data-caption);position:absolute;bottom:32px;left:48px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.35);text-transform:uppercase}
+
+/* =========================
+   INLINE MOMENTS — 数字/年号を強調
+   ========================= */
+.iv-moment{display:flex;gap:20px;align-items:baseline;margin:48px 0;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.iv-moment-year{font-family:var(--serif);font-weight:700;font-size:56px;line-height:.9;color:var(--ink);letter-spacing:-.02em;min-width:140px}
+.iv-moment-year em{color:var(--brand);font-style:normal;font-size:20px;margin-left:4px}
+.iv-moment-desc{flex:1;font-family:var(--serif);font-size:17px;line-height:1.7;color:var(--fg);padding-top:14px}
+
+/* =========================
+   CLOSING
+   ========================= */
+.iv-closing{background:
+  radial-gradient(ellipse at 20% 30%, rgba(103,166,113,.15), transparent 60%),
+  radial-gradient(ellipse at 80% 70%, rgba(103,166,113,.08), transparent 50%),
+  linear-gradient(180deg, var(--ink) 0%, #0d1810 100%);
+  padding:140px 40px;color:#fff;position:relative;overflow:hidden}
+.iv-closing::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg, transparent, var(--brand), transparent)}
+.iv-closing-inner{max-width:900px;margin:0 auto}
+.iv-closing-label{font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--brand);margin-bottom:40px;text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.iv-closing-label::before{content:'';width:40px;height:1px;background:var(--brand)}
+.iv-closing-text{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3vw,42px);line-height:1.7;color:#fff;letter-spacing:-.005em;margin-bottom:40px;text-wrap:balance}
+.iv-closing-text em{color:var(--brand);font-style:normal}
+.iv-closing-sub{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:rgba(255,255,255,.5);text-transform:uppercase;padding-top:28px;border-top:1px solid rgba(255,255,255,.15)}
+
+/* =========================
+   CTA
+   ========================= */
+.iv-cta{background:var(--ink);padding:80px 40px 120px;text-align:center}
+.iv-cta-btn{display:inline-flex;align-items:center;gap:14px;padding:22px 56px;background:var(--brand);color:#fff;font-size:15px;font-weight:700;letter-spacing:.04em;border-radius:0;position:relative;transition:all .4s cubic-bezier(.19,1,.22,1);font-family:var(--sans)}
+.iv-cta-btn::after{content:'';position:absolute;top:6px;left:6px;right:-6px;bottom:-6px;border:1px solid var(--brand);z-index:-1;transition:all .4s cubic-bezier(.19,1,.22,1)}
+.iv-cta-btn:hover{transform:translate(6px,-6px)}
+.iv-cta-btn:hover::after{top:0;left:0;right:0;bottom:0}
+.iv-cta-btn svg{width:18px;height:18px}
+.iv-cta-hint{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:rgba(255,255,255,.45);text-transform:uppercase;margin-top:24px}
+
+/* =========================
+   OTHERS
+   ========================= */
+.iv-others{background:var(--paper);padding:120px 40px 80px}
+.iv-others-inner{max-width:1100px;margin:0 auto}
+.iv-others-label{font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--fg-mute);text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:14px}
+.iv-others-label::before{content:'';width:40px;height:1px;background:var(--brand)}
+.iv-others-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.iv-others-card{background:var(--paper);padding:24px;display:flex;align-items:center;gap:16px;transition:all .3s}
+.iv-others-card:hover{background:#fff}
+.iv-others-card:hover .iv-others-name{color:var(--brand)}
+.iv-others-card img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#e5e5e0;flex-shrink:0;filter:grayscale(.3);transition:filter .3s}
+.iv-others-card:hover img{filter:grayscale(0)}
+.iv-others-name{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--ink);transition:color .3s}
+.iv-others-role{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--fg-mute);text-transform:uppercase;margin-top:4px}
+
+/* =========================
+   FOOTER
+   ========================= */
+.iv-footer{background:var(--ink);padding:48px 40px;text-align:center;border-top:1px solid rgba(255,255,255,.08)}
+.iv-footer p{font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:rgba(255,255,255,.4);text-transform:uppercase}
+
+/* =========================
+   CHAPTER INDEX (SIDE NAV)
+   ========================= */
+.iv-toc{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:50;display:none}
+@media(min-width:1280px){.iv-toc{display:flex;flex-direction:column;gap:14px}}
+.iv-toc-item{width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.iv-toc-item::before{content:'';width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.2);transition:all .3s}
+.iv-toc-item.is-active::before{background:var(--brand);box-shadow:0 0 12px var(--brand);transform:scale(1.5)}
+.iv-toc-item.is-dark::before{background:rgba(255,255,255,.3)}
+.iv-toc-item.is-dark.is-active::before{background:var(--brand)}
+.iv-toc-item span{position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--fg-dim);opacity:0;transition:opacity .3s;white-space:nowrap;text-transform:uppercase}
+.iv-toc-item:hover span,.iv-toc-item.is-active span{opacity:1}
+.iv-toc-item.is-dark span{color:rgba(255,255,255,.8)}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media(max-width:860px){
+  .iv-nav{padding:0 20px;height:56px}
+  .iv-hero-content{grid-template-columns:1fr;padding:0 24px 64px;gap:32px}
+  .iv-hero-credits{left:24px;top:calc(56px + 24px)}
+  .iv-hero-person{order:-1}
+  .iv-hero-title-jp{font-size:clamp(36px,10vw,56px)}
+  .iv-hero-name{font-size:28px}
+  .iv-lead{padding:100px 24px 120px}
+  .iv-stats{padding:0 24px 100px}
+  .iv-stats-inner{grid-template-columns:repeat(2,1fr)}
+  .iv-stat{border-bottom:1px solid rgba(255,255,255,.12)}
+  .iv-stat:nth-child(even){border-right:0}
+  .iv-act{padding:100px 24px 80px}
+  .iv-act-inner{grid-template-columns:1fr;gap:24px}
+  .iv-body{padding:80px 24px 100px}
+  .iv-body h3{font-size:22px;margin:56px 0 20px}
+  .iv-punch{padding:100px 24px}
+  .iv-shot-caption{padding:16px 24px 0}
+  .iv-moment{flex-direction:column;gap:8px}
+  .iv-moment-year{font-size:42px}
+  .iv-closing{padding:100px 24px}
+  .iv-cta{padding:64px 24px 80px}
+  .iv-cta-btn{padding:18px 36px;font-size:14px}
+  .iv-others{padding:80px 24px 64px}
+  .iv-others-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- NAV -->
+  <header class="iv-nav" id="nav">
+    <a href="../index.html#member" class="iv-nav-brand">FUBAR.</a>
+    <a href="../index.html#member" class="iv-nav-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      MEMBERS
+    </a>
+  </header>
+
+  <!-- TOC -->
+  <nav class="iv-toc" id="toc">
+    <a class="iv-toc-item is-dark" data-target="hero"><span>COVER</span></a>
+    <a class="iv-toc-item is-dark" data-target="act1"><span>ACT 01</span></a>
+    <a class="iv-toc-item" data-target="body1"><span>起業ごっこ</span></a>
+    <a class="iv-toc-item is-dark" data-target="act2"><span>ACT 02</span></a>
+    <a class="iv-toc-item" data-target="body2"><span>FUBARへ</span></a>
+    <a class="iv-toc-item is-dark" data-target="act3"><span>ACT 03</span></a>
+    <a class="iv-toc-item" data-target="body3"><span>会社員になろうか</span></a>
+    <a class="iv-toc-item is-dark" data-target="act4"><span>ACT 04</span></a>
+    <a class="iv-toc-item" data-target="body4"><span>バランサー</span></a>
+    <a class="iv-toc-item is-dark" data-target="act5"><span>ACT 05</span></a>
+    <a class="iv-toc-item" data-target="body5"><span>海外</span></a>
+    <a class="iv-toc-item is-dark" data-target="closing"><span>MESSAGE</span></a>
+  </nav>
+
+  <!-- ====================================
+       HERO — 映画オープニング
+       ==================================== -->
+  <section class="iv-hero" id="hero">
+    <div class="iv-hero-bg">
+      <img src="../../shared/images/members/member_kawate.png" alt="川手麟太郎">
+    </div>
+    <div class="iv-hero-grid"></div>
+
+    <div class="iv-hero-credits">
+      <div><span>FILE</span><span>FBR-M-002</span></div>
+      <div><span>ROLE</span><span>BIZ LEAD / PM</span></div>
+      <div><span>YEAR</span><span>2026</span></div>
+    </div>
+
+    <div class="iv-hero-content">
+      <div class="iv-hero-headline">
+        <div class="iv-hero-meta">Member Story — №02</div>
+        <h1 class="iv-hero-title-jp">
+          半分<em>ノリ</em>で、<br>
+          全部を賭けた。
+        </h1>
+        <p class="iv-hero-title-en">Half on a whim, all on the line.</p>
+      </div>
+      <div class="iv-hero-person">
+        <div class="iv-hero-label">The Balancer</div>
+        <h2 class="iv-hero-name">川手 麟太郎</h2>
+        <p class="iv-hero-name-en">Rintaro Kawate</p>
+        <p class="iv-hero-role">事業責任者 / PM</p>
+      </div>
+    </div>
+
+    <div class="iv-scroll-hint">SCROLL</div>
+  </section>
+
+  <!-- ====================================
+       LEAD
+       ==================================== -->
+  <section class="iv-lead" id="lead">
+    <div class="iv-lead-inner">
+      <span class="iv-lead-mark">"</span>
+      <p class="iv-lead-text">
+        26歳。地元の仲間と起業に失敗して、YouTuberに感化されて、TikTokフォロワー7万人の男に誘われて、<strong>「半分ノリ」</strong>でFUBARに飛び込んだ。今はPMと事業運営と財務管理をかけ持ちしながら、AIで「ディレクターがいらない世界」を本気で作ろうとしてる。辞めようと思った時期もあった。それでもここにいる理由を、川手麟太郎が語る。
+      </p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="iv-stats">
+    <div class="iv-stats-inner" style="grid-template-columns:repeat(3,1fr);">
+      <div class="iv-stat">
+        <div class="iv-stat-num">26<em>歳</em></div>
+        <div class="iv-stat-label">Age</div>
+      </div>
+      <div class="iv-stat">
+        <div class="iv-stat-num">4<em>年</em></div>
+        <div class="iv-stat-label">At FUBAR</div>
+      </div>
+      <div class="iv-stat" style="border-right:0;">
+        <div class="iv-stat-num">PM<em></em></div>
+        <div class="iv-stat-label">Role</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================
+       ACT 01 — 過去
+       ==================================== -->
+  <section class="iv-act" id="act1">
+    <div class="iv-act-inner">
+      <div class="iv-act-num">Act 01<small>2020 — 22yo</small></div>
+      <h2 class="iv-act-title">
+        地元の仲間と、<br>
+        <em>「起業ごっこ」</em>を<br>
+        した22歳。
+      </h2>
+    </div>
+  </section>
+
+  <section class="iv-shot">
+    <!-- PHOTO NEEDED: 大学時代の川手 or 地元の写真。「起業ごっこ」時代の空気感。横長・2000px以上推奨 -->
+    <div class="iv-shot-ph" data-caption="2020 — 大学卒業のタイミング"></div>
+  </section>
+
+  <section class="iv-body" id="body1">
+    <div class="iv-body-inner">
+      <p class="is-dropcap">ぶっちゃけ、俺の原点って「起業ごっこ」なんすよね。大学時代に、地元の友達2人と一緒に事業を立ち上げようとしてた時期があって。今思うと全然うまくいかなかったんすけど。</p>
+
+      <div class="iv-quote">
+        「地元の友達と一緒に会社を立ち上げようみたいなフェーズが一瞬あったんすよね。SNSから流入させて、ダイエット系の事業をやろうと。めちゃくちゃ筋トレしてる2人にCSやらせて、俺が集客口になろうって。それが全くうまくいかなくて。」
+        <cite>— Kawate</cite>
+      </div>
+
+      <p>SNSでダイエット系のコンテンツ流して、そこからお客さん集めて、筋トレガチ勢の2人がカスタマーサポートやる。俺はマーケと集客。役割分担は完璧だったんすよ。頭の中では。</p>
+
+      <p>でも、現実はそう甘くなくて。SNSのフォロワーは全然伸びないし、集客のノウハウもないし、何をどうすれば人が来るのかが全く見えない。それでも俺は続けたかったんすけど、仲間の方が先に限界きちゃって。</p>
+
+      <div class="iv-moment">
+        <div class="iv-moment-year">2020<em>.春</em></div>
+        <div class="iv-moment-desc">大学卒業のタイミングで、仲間が離脱。ダイエット事業は事実上の解散に。</div>
+      </div>
+
+      <p>大学卒業ってタイミングがキツくて。目の前に就職っていう「安全な道」があるじゃないですか。友達からしたら、成果出てない事業にこれ以上時間使うのってリスクでしかないし、気持ちはわかるんすよ。俺もわかってた。でも、自分だけは違ったんすよね。</p>
+
+      <p>仲間が離れた後も、「自分で何か作りたい」って気持ちは消えなくて。当時コムドットとかYouTuberの動画を毎日のように見てたんすよ。同世代の人間が自分の力でビジネス作って、自由に生きてる。あの世界に自分もいたいなって、ずっと思ってた。</p>
+
+      <div class="iv-quote">
+        「コムドットとかYouTuberとか見て感化されてたんすよね。あの人たちって自分と同じくらいの年齢で、自分の力で生きてるじゃないですか。会社員として生きる未来が、どうしても想像できなかった。」
+        <cite>— Kawate</cite>
+      </div>
+
+      <p>20歳のときにプログラミングスクールに入ったのも、その延長なんすよ。コード書けるようになれば自分でサービス作れるし、誰にも雇われずに生きていける。そのときに、一つだけ覚悟決めたんすよね。</p>
+
+      <p>22歳の時点で、事業は失敗してて、仲間もいなくなってて、でも「自分で何かやる」って気持ちだけは残ってて。ダイエット事業の失敗は、俺にとって「ビジネスの現実」を知る最初の教材だったと思ってます。人をまとめる難しさ、集客の壁、情熱だけじゃ事業は回らないってこと。全部、後のFUBARで効いてくる。</p>
+    </div>
+  </section>
+
+  <!-- PUNCH QUOTE -->
+  <section class="iv-punch">
+    <div class="iv-punch-inner">
+      <div class="iv-punch-mark">"</div>
+      <p>
+        プログラミングスクールに入った20歳から<br>
+        <em>『絶対に会社員にはならない』</em>と思ってた。<br>
+        自分で稼ぐ力をつけて、自分の裁量で生きていく。<br>
+        それだけは決めてたんすよね。
+      </p>
+      <cite>Kawate, 22</cite>
+    </div>
+  </section>
+
+  <!-- ====================================
+       ACT 02 — FUBARとの出会い
+       ==================================== -->
+  <section class="iv-act" id="act2">
+    <div class="iv-act-inner">
+      <div class="iv-act-num">Act 02<small>2021 — 23yo</small></div>
+      <h2 class="iv-act-title">
+        TikTokフォロワー<em>7万</em>の<br>
+        男からの、一本の誘い。
+      </h2>
+    </div>
+  </section>
+
+  <section class="iv-shot">
+    <!-- PHOTO NEEDED: FUBAR入社直後の川手 or 齋藤との2ショット。2021年ごろの雰囲気。横長推奨 -->
+    <div class="iv-shot-ph" data-caption="2021 — FUBAR 入社直後"></div>
+  </section>
+
+  <section class="iv-body" id="body2">
+    <div class="iv-body-inner">
+      <p class="is-dropcap">転機はほんと一本の連絡だったんすよ。今村ってやつから「TikTokの事業部を一緒に手伝ってくれない？」って声かかって。今村ってTikTokのフォロワー7万人いたんすよね。当時の俺からしたら、SNSで実際に数字作れてる人間ってマジで眩しく見えて。俺がダイエット事業で全然できなかった「集客」を、こいつは普通にやってるんだって。</p>
+
+      <div class="iv-quote">
+        「22歳のときっすね。今村ってやつ、TikTokフォロワー7万のやつに『TikTokの事業部一緒に手伝ってくれない？』って誘われたのが最初です。」
+        <cite>— Kawate</cite>
+      </div>
+
+      <p>今村を通じて出会ったのがFUBARの代表・齋藤優輝。齋藤って俺と同い年なんすけど、デザイナー出身で、もうLINEマーケの会社を一人で立ち上げてたんすよ。同い年の人間がもう自分の会社持ってて、一人でクライアント取って、構築して、運用してる。</p>
+
+      <p>その瞬間に何か動いたんすよね、俺の中で。嫉妬とかじゃなくて、純粋に「面白そう」って。同い年で同じ方向向いてて、しかもすでに動いてる人間がいる。ダイエット事業で「仲間がついてこない」って失敗してるからこそ、もう走り出してる人と一緒にやることの価値がわかったっていうか。</p>
+
+      <h3>「半分ノリ」って言葉は、軽く聞こえるけど</h3>
+
+      <p>自分でも「半分ノリで入った」って言うんすけど、これ別に軽い意味じゃないんすよね。ダイエット事業で失敗して、仲間と離れて、それでも「自分でやる」って決めてた人間が選んだ場所なんで。22歳の俺は、失敗を怖がってる暇がなかったっていうのが正直なとこです。</p>
+
+      <div class="iv-quote">
+        「ワンチャン頑張っていけそうだなってふわっとあって。まあ失敗したら別にまた切り替えればいいかなって。そのくらいの感覚だったんすよね。でも、齋藤と話してて『この人はちゃんとやる人だな』っていうのは感じてた。」
+        <cite>— Kawate</cite>
+      </div>
+
+      <p>入社したては、TikTokの事業部の立ち上げ補助みたいなとこからスタートで。でもすぐに役割が広がっていって。齋藤が営業とクライアント対応に集中してる裏で、事業全体を回す人間が必要だったんすよね。請求書の管理、スケジュール調整、クライアントへの定例報告。地味だけど誰かがやんないと回らない系の仕事。</p>
+
+      <p>それを、別に嫌がらずにやってた。というか、自然とそのポジションに収まっていった感じっすね。プログラミングスクールで身につけた技術的な理解と、ダイエット事業で学んだ「事業を回す全体像」が、ここで効いた。22歳の失敗は、無駄じゃなかったなって。</p>
+
+      <p>齋藤って自分でも「突っ走るタイプ」って言うんすけど、アイデア湧いたら即実行、熱量で周りを巻き込むタイプで。それが事業を伸ばす武器なんすけど、一方で現場が追いつかないこともあって。俺はその勢いを受け止めながら「で、実際どうやる？」を考える側に回るようになった感じっす。</p>
+
+      <p>俺の口癖「<strong>まあまあまあ</strong>」もそこから。齋藤が強い方針出したとき、まず「まあまあまあ」って受け止める。否定じゃなくて、一回受け入れたうえで現実的な代替案を出す。FUBARの初期メンバーの中で、このバランスを取るのが俺だったんすよね。</p>
+    </div>
+  </section>
+
+  <section class="iv-punch">
+    <div class="iv-punch-inner">
+      <div class="iv-punch-mark">"</div>
+      <p>
+        同い年で一緒の会社やってて<em>面白そうだな</em>って。<br>
+        失敗したら別にまた切り替えればいいかな。<br>
+        <em>半分ノリで入った</em>。
+      </p>
+      <cite>Kawate, on joining FUBAR</cite>
+    </div>
+  </section>
+
+  <!-- ====================================
+       ACT 03 — 辞めようと思った時期
+       ==================================== -->
+  <section class="iv-act" id="act3">
+    <div class="iv-act-inner">
+      <div class="iv-act-num">Act 03<small>The Crisis</small></div>
+      <h2 class="iv-act-title">
+        本気で、<br>
+        <em>会社員になろうか</em>と<br>
+        思った。
+      </h2>
+    </div>
+  </section>
+
+  <section class="iv-shot">
+    <!-- PHOTO NEEDED: 深夜のPC作業、疲れた表情、暗めのトーンの写真。ラップトップ・モニター越しの横顔など -->
+    <div class="iv-shot-ph" data-caption="Late nights — 膨大な業務量と向き合った日々"></div>
+  </section>
+
+  <section class="iv-body" id="body3">
+    <div class="iv-body-inner">
+      <p class="is-dropcap">ここまで読むと、なんか俺が「最初から覚悟決めてたストイックな男」みたいに見えるかもしんないすけど、全然そんなことなくて。普通にヤバかった時期ありますからね。</p>
+
+      <div class="iv-quote">
+        「辞めようと思った時期もあった。本気で会社員になろうかと思った。」
+        <cite>— Kawate</cite>
+      </div>
+
+      <p>スタートアップって現実マジで甘くないんすよ。FUBARも例外じゃなくて。クライアントが増えれば仕事が増える、仕事が増えれば人が必要になる。でも人を雇う余裕はすぐには出ない。結果、限られたメンバーで膨大な業務を回すことになる。俺の場合は、それがPMと事業運営と財務管理の三足のわらじって感じで。</p>
+
+      <p>朝から晩までクライアント対応して、合間に請求書を整理して、夜中にスプレッドシートで数字追う。週末も関係なくSlackの通知は鳴り続ける。それでも売上は思うように伸びない時期があって。「<strong>この生活、あと何年続けんだろ</strong>」って思った瞬間が、確かにあったんすよね。</p>
+
+      <p>同世代の友達はみんな大手に就職して、安定した給料もらって、週末は遊びに行ってる。SNS開けば、旅行の写真とかおしゃれなディナーの写真が流れてくる。一方の俺はスプレッドシートと請求書に埋もれてる。「普通に就職してた方がよかったんじゃないか」って、一度や二度じゃなく頭よぎってました。</p>
+
+      <h3>それでも踏みとどまった理由</h3>
+
+      <p>でも結局、俺は辞めなかった。理由は意外とシンプルで。</p>
+
+      <div class="iv-quote">
+        「プログラミングスクールに入った20歳のときに決めたんすよね、『絶対に会社員にはならない』って。辞めたいと思ったときも、結局その覚悟に戻るんすよ。会社員になったとして、自分が満足できるか？って考えたら、絶対にできない。それだけはわかってた。」
+        <cite>— Kawate</cite>
+      </div>
+
+      <p>もう一個の理由は、齋藤の存在っすね。同い年で、同じ方向向いてて、しかも全然ブレない。齋藤が突っ走ってるの見てると、「自分だけ降りるわけにはいかないな」って感覚が勝手に湧いてくる。義務感じゃなくて、プライドに近い何かっていうか。</p>
+
+      <p>「齋藤があんなに頑張ってんのに、俺が会社員に逃げんのダサいなって。ロジカルな判断じゃないんすけど、感覚として。まあ、負けず嫌いなだけかもしれないっすけど」</p>
+
+      <p>辞めたい時期を乗り越えてから、ある意味<strong>「覚悟のアップデート」</strong>したと思ってて。20歳のときの「会社員にはならない」っていう消極的な覚悟から、「FUBARで結果出す」っていう積極的な覚悟への切り替え。そこから会社の成長と自分の成長がリンクし始めた感じっすね。</p>
+
+      <p>この時期を経てから、仕事への向き合い方が明らかに変わりました。「ただ業務をこなす」から「仕組みを作る」方向に意識が向くようになって。目の前のタスクに潰されるんじゃなくて、そのタスク自体をなくす方法を考える。それが、後のAI自動化の取り組みにつながってます。</p>
+    </div>
+  </section>
+
+  <section class="iv-punch">
+    <div class="iv-punch-inner">
+      <div class="iv-punch-mark">"</div>
+      <p>
+        選びたいものを<em>選べない</em>状態が<br>
+        すごく嫌い。<br>
+        やりたいと思ったことを<br>
+        <em>できている状態</em>が一番好ましい。
+      </p>
+      <cite>Kawate's axis</cite>
+    </div>
+  </section>
+
+  <!-- ====================================
+       ACT 04 — 今の仕事
+       ==================================== -->
+  <section class="iv-act" id="act4">
+    <div class="iv-act-inner">
+      <div class="iv-act-num">Act 04<small>Present</small></div>
+      <h2 class="iv-act-title">
+        複数のクライアントを回しながら、<br>
+        <em>「仕組み」</em>を作る男。
+      </h2>
+    </div>
+  </section>
+
+  <section class="iv-shot">
+    <!-- PHOTO NEEDED: MTG中の川手 or PCからウィンドウを複数開いているシーン。バランサーとしての性格が見えるカット。 -->
+    <div class="iv-shot-ph" data-caption="Present — 複数クライアントを回す日々"></div>
+  </section>
+
+  <section class="iv-body" id="body4">
+    <div class="iv-body-inner">
+      <p class="is-dropcap">今の肩書きは「事業責任者 / PM」です。PM兼事業運営と財務管理。複数のクライアントを担当しながら、会社全体の財務や請求管理もまとめて見てる感じで。</p>
+
+      <p>日々の業務はめちゃ色々あって、クライアントごとのLINE配信の企画と制作ディレクション、定例MTGの進行、施策の効果測定とレポーティング。そんで請求書の管理とか精算管理シートとかの経理寄りの業務も俺が見てる。</p>
+
+      <h3>バランサーとしての自分</h3>
+
+      <p>FUBARの社内での俺のポジションを一言で言うと<strong>「バランサー」</strong>っすね。齋藤はビジョン描いて大きな方向性打ち出すタイプ。「何億やるぞ」「AIで全部自動化する」って常にスケールが大きくて、それがFUBARの推進力になってます。</p>
+
+      <p>でも、大きなビジョンを現実に落とし込むには、地に足のついた実行計画が必要で。予算いくら使える？、今の人員で回せる？、クライアントへの影響はない？、そういう「現実側の視点」を俺が担ってるんすよね。</p>
+
+      <p>PM会議での俺の立ち振る舞い、結構特徴的らしくて。齋藤が強めに方針出したとき、みんなが押し黙る中で俺だけ「まあまあまあまあまあ」って割って入る、みたいな。否定じゃなくて、受け止めた上で「でも実際、今のリソースだとこっちの方がいけるんじゃないっすか」って代替案出す。</p>
+
+      <p>この「まあまあまあ」は、FUBAR社内では半ば名物になってて。齋藤自身も「川手がまあまあって言ってくれるから、思い切ったこと言える」って言ってます。攻める齋藤と、守りながら進む俺。この二人のバランスが、まあFUBARの屋台骨になってるのかなって思ってます。</p>
+
+      <h3>「ディレクターがいらない世界」を目指して</h3>
+
+      <p>今一番力入れてるのがAI自動化です。FUBARでは今、「AGI化プロジェクト」って呼ばれてる全社的な業務自動化が進んでて、俺はその実行部隊の中心にいます。</p>
+
+      <p>具体的には、LINE配信文の自動生成、月次レポートの自動作成、クライアントごとのKPI管理シートの自動更新。このへんを一つずつAIに置き換えてくプロジェクト。プログラミングスクールで培った技術理解をベースに、API連携とかGoogleスプレッドシートの自動化とかも技術的な提案できるところが自分の強みになってます。</p>
+
+      <div class="iv-quote">
+        「AIにより多分そんなに工数かからなくなるはず。ディレクターがいらない世界にできると思っている」
+        <cite>— Kawate on AI</cite>
+      </div>
+
+      <p>「ディレクターがいらない世界」って、ディレクターという職種を否定してるんじゃなくて。俺が言いたいのは「ルーティンワークに人間の時間使わなくていい世界」です。配信文のたたき台をAIが作って、レポートのデータ集計をAIがやって、人間はクライアントとのコミュニケーションや戦略的な判断に集中する。そういう世界を本気で目指してます。</p>
+
+      <p>その背景には、自分が膨大な業務量に苦しんだ経験があります。複数のクライアントを回しながら財務管理もやる。物理的に時間が足りないけど、人は簡単に増やせない。だったら仕組みで解決するしかない。辞めようと思った時期に感じた「このままじゃ無理だ」って危機感が、AI自動化への原動力になってます。</p>
+
+      <h3>強みは「特別な才能がないこと」</h3>
+
+      <p>俺の強みって「特別な才能がないこと」だと思ってます。営業力なら齋藤の方が上だし、デザインも齋藤の方ができる。技術力ならエンジニア専任の人には勝てない。でも、全体を見渡して「何が足りてないか」を見つけて、それを埋める動きができる。それが俺の「バランサー」としての価値なんじゃないかなって。</p>
+
+      <div class="iv-quote">
+        「自分は何か一つが飛び抜けてるタイプじゃないんすよね。でも、全体を見て『ここが危ない』『ここが抜けてる』っていうのに気づける。で、それを自分で拾いに行ける。多分それが自分の一番の強みだと思ってます。」
+        <cite>— Kawate</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================
+       ACT 05 — これから
+       ==================================== -->
+  <section class="iv-act" id="act5">
+    <div class="iv-act-inner">
+      <div class="iv-act-num">Act 05<small>Future</small></div>
+      <h2 class="iv-act-title">
+        売上を伸ばしたい。<br>
+        その先にある、<em>「自由」</em>。
+      </h2>
+    </div>
+  </section>
+
+  <section class="iv-body" id="body5" style="background:var(--paper-2);">
+    <div class="iv-body-inner">
+      <p class="is-dropcap">川手麟太郎に「これからどうなりたい？」と聞くと、まず返ってきたのはシンプルな一言だった。</p>
+
+      <div class="iv-quote">
+        「売上はめちゃくちゃ伸ばしていきたい。お金と自分に余裕がある状態を作りたいっすね。」
+        <cite>— Kawate</cite>
+      </div>
+
+      <p>ここで言う「余裕」は、単に金銭的な豊かさだけを指しているのではない。川手にとっての余裕とは、<strong>「選択肢を持てる状態」</strong>のことだ。やりたい仕事ができる。行きたい場所に行ける。会いたい人に会える。それを実現するためには、まず事業の基盤を盤石にする必要がある。</p>
+
+      <p>FUBARは今5期目で、会社としても目標があって、その数字を俺は「他人事」だとは思ってないんすよね。自分の仕事がその数字に直結してるって実感がある。</p>
+
+      <div class="iv-moment">
+        <div class="iv-moment-year">2030</div>
+        <div class="iv-moment-desc">FUBARの目指してる未来 — 俺の仕事が直結する数字。</div>
+      </div>
+
+      <h3>働く場所を、自分で選べる状態に</h3>
+
+      <p>もう一つ明確な目標があって。それが<strong>「海外で仕事をすること」</strong>。</p>
+
+      <div class="iv-quote">
+        「海外の企業に対して取引してるとか、海外に住みながら仕事してるとかはすごく憧れるんすよね。別に海外移住したいとかじゃなくて、働く場所を自分で選べる状態になりたいっていうか。」
+        <cite>— Kawate</cite>
+      </div>
+
+      <p>FUBARの業務って基本リモートで完結するんすよ。クライアントとのMTGはオンライン、配信制作もPC一台あればどこでもできる。AI自動化が進めば、物理的な場所の制約もさらに減る。俺が推進してる「ディレクターがいらない世界」って、同時に「どこにいても仕事ができる世界」でもあるんすよね。</p>
+
+      <p>「今は正直、目の前の仕事に精一杯なんで、海外うんぬんはまだ先の話っすけど。でも、その選択肢を持てる状態に近づいてるのは確かだと思う。AI自動化もそうだし、チームが育ってきてるのもそう。あと2〜3年で、だいぶ景色変わると思ってます。」</p>
+
+      <p>俺はまだ道の途中で。海外での仕事、AI自動化の完成、やるべきことはまだまだあるんすけど、22歳のときに仲間とバラバラになったあの日から比べたら、確実に前に進んでるなって。「選びたいものを選べる状態」にも、少しずつ近づいてる気がしてます。</p>
+
+      <p>FUBARに入って約4年。「半分ノリ」で始まった旅が、いつの間にか自分の人生そのものになってたっすね。齋藤っていう同い年の仲間がいて、チームが育って、クライアント増えて、AIっていう新しい武器も手に入れた。22歳の自分が見たら多分驚くだろうし、多分<strong>「まあ、ワンチャンうまくいったっぽいな」</strong>って笑うと思うんすよね。</p>
+    </div>
+  </section>
+
+  <!-- ====================================
+       CLOSING — 未来の仲間へ
+       ==================================== -->
+  <section class="iv-closing" id="closing">
+    <div class="iv-closing-inner">
+      <div class="iv-closing-label">Message — 未来の仲間へ</div>
+      <p class="iv-closing-text">
+        完璧じゃなくていい。<br>
+        失敗しても、<em>切り替えが早ければいい</em>。<br>
+        半分ノリで飛び込んでみてほしい。<br>
+        あとは、一緒に走りながら考えましょう。
+      </p>
+      <div class="iv-closing-sub">川手 麟太郎 — 事業責任者 / PM</div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="iv-cta">
+    <a href="/booking/" class="iv-cta-btn">
+      カジュアル面談に申し込む
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <span class="iv-cta-hint">服装自由 / 志望動機不要 / 温度感は"気になった"でOK</span>
+  </section>
+
+  <!-- OTHERS -->
+  <section class="iv-others">
+    <div class="iv-others-inner">
+      <div class="iv-others-label">Other Members</div>
+      <div class="iv-others-grid">
+        <a href="saito.html" class="iv-others-card">
+          <img src="../../shared/images/members/member_saito_yuki.png" alt="">
+          <div>
+            <div class="iv-others-name">齋藤 優輝</div>
+            <div class="iv-others-role">CEO</div>
+          </div>
+        </a>
+        <a href="tanaka.html" class="iv-others-card">
+          <img src="../../shared/images/members/member_tanaka.png" alt="">
+          <div>
+            <div class="iv-others-name">田中 勇冴</div>
+            <div class="iv-others-role">PM</div>
+          </div>
+        </a>
+        <a href="takaoka.html" class="iv-others-card">
+          <img src="../../shared/images/members/member_takaoka.png" alt="">
+          <div>
+            <div class="iv-others-name">高岡 凌世</div>
+            <div class="iv-others-role">PM</div>
+          </div>
+        </a>
+        <a href="saito-yoshiki.html" class="iv-others-card">
+          <img src="../../shared/images/members/member_saito_yoshiki.png" alt="">
+          <div>
+            <div class="iv-others-name">齋藤 義輝</div>
+            <div class="iv-others-role">咲縁事業部</div>
+          </div>
+        </a>
+        <a href="saishu.html" class="iv-others-card">
+          <img src="../../shared/images/members/member_saishu.png" alt="">
+          <div>
+            <div class="iv-others-name">最首 翼</div>
+            <div class="iv-others-role">Director</div>
+          </div>
+        </a>
+        <a href="ai.html" class="iv-others-card">
+          <img src="../../shared/images/members/member_ai.png" alt="">
+          <div>
+            <div class="iv-others-name">FUBAR AI君</div>
+            <div class="iv-others-role">AI PM</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="iv-footer">
+    <p>&copy; 2026 FUBAR, Inc.</p>
+  </footer>
+
+<script>
+// Progress bar
+const progressBar = document.getElementById('progressBar');
+const nav = document.getElementById('nav');
+const tocItems = document.querySelectorAll('.iv-toc-item');
+const sections = ['hero','act1','body1','act2','body2','act3','body3','act4','body4','act5','body5','closing'].map(id=>document.getElementById(id));
+
+let ticking = false;
+function onScroll(){
+  if(!ticking){
+    requestAnimationFrame(()=>{
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progressBar.style.width = pct + '%';
+
+      // nav color based on section under top
+      const topY = window.scrollY + 80;
+      let current = null;
+      for(const s of sections){
+        if(s && s.offsetTop <= topY) current = s;
+      }
+      if(current){
+        const darkSections = ['hero','act1','act2','act3','act4','act5','closing'];
+        const bgIsDark = darkSections.includes(current.id) || current.classList.contains('iv-shot') || current.classList.contains('iv-punch') || current.classList.contains('iv-lead') || current.classList.contains('iv-stats') || current.classList.contains('iv-cta');
+        nav.classList.toggle('is-light', !bgIsDark);
+
+        // TOC active
+        tocItems.forEach(t=>{
+          t.classList.toggle('is-active', t.dataset.target === current.id);
+        });
+      }
+      ticking = false;
+    });
+    ticking = true;
+  }
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+// TOC click
+tocItems.forEach(t=>{
+  t.addEventListener('click', ()=>{
+    const el = document.getElementById(t.dataset.target);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+// Intersection fade-in for body paragraphs
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.1, rootMargin:'0px 0px -10% 0px'});
+
+document.querySelectorAll('.iv-body p, .iv-body h3, .iv-quote, .iv-moment, .iv-punch-inner, .iv-act-title, .iv-act-num, .iv-closing-inner, .iv-stat').forEach(el=>{
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity .9s cubic-bezier(.19,1,.22,1), transform .9s cubic-bezier(.19,1,.22,1)';
+  io.observe(el);
+});
+</script>
+
+</body>
+</html>

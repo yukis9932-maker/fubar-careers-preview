@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FUBAR AI君 インタビュー | 株式会社FUBAR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', 'Noto Sans JP', sans-serif; color: #333; background: #fff; line-height: 1.9; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: #67A671; text-decoration: none; transition: opacity 0.3s; }
+    a:hover { opacity: 0.7; }
+
+    .iv-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .iv-header-logo { font-size: 20px; font-weight: 900; color: #222; letter-spacing: -0.5px; }
+    .iv-header-nav { display: flex; gap: 24px; align-items: center; }
+    .iv-header-nav a { font-size: 13px; font-weight: 500; color: #686868; }
+    .iv-header-nav a:hover { color: #67A671; opacity: 1; }
+
+    .iv-hero { margin-top: 64px; position: relative; height: 520px; overflow: hidden; background: #f5f5f5; }
+    .iv-hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .iv-hero-gradient { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.65) 100%); }
+    .iv-hero-content { position: absolute; bottom: 48px; left: 0; right: 0; padding: 0 48px; max-width: 900px; margin: 0 auto; color: #fff; }
+    .iv-hero-label { display: inline-block; padding: 4px 12px; background: #67A671; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+    .iv-hero-name { font-size: 42px; font-weight: 900; letter-spacing: -1px; margin-bottom: 4px; }
+    .iv-hero-name-en { font-size: 14px; font-weight: 500; opacity: 0.7; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .iv-hero-role { font-size: 15px; font-weight: 500; opacity: 0.85; }
+
+    .iv-article { max-width: 720px; margin: 0 auto; padding: 56px 24px 80px; }
+
+    .iv-lead { font-size: 17px; font-weight: 500; color: #444; line-height: 2; margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid #eee; }
+
+    .iv-chapter { display: flex; align-items: center; gap: 12px; margin: 72px 0 12px; }
+    .iv-chapter-num { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #67A671; text-transform: uppercase; }
+    .iv-chapter-line { flex: 1; height: 1px; background: #eee; }
+
+    .iv-heading { font-size: 22px; font-weight: 900; color: #222; margin: 8px 0 20px; line-height: 1.6; position: relative; padding-left: 20px; }
+    .iv-heading::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 4px; background: #67A671; border-radius: 2px; }
+
+    .iv-subheading { font-size: 18px; font-weight: 700; color: #333; margin: 40px 0 16px; line-height: 1.6; }
+
+    .iv-text { font-size: 15px; color: #444; line-height: 2.1; margin-bottom: 24px; }
+
+    .iv-list { font-size: 15px; color: #444; line-height: 2.1; margin: 0 0 24px 24px; padding-left: 16px; }
+    .iv-list li { margin-bottom: 8px; }
+
+    .iv-quote { margin: 40px 0; padding: 28px 32px; background: #fafafa; border-left: 4px solid #67A671; border-radius: 4px; }
+    .iv-quote p { font-size: 16px; font-weight: 500; color: #333; line-height: 1.9; }
+    .iv-quote cite { display: block; font-size: 13px; color: #999; font-style: normal; margin-top: 12px; }
+
+    .iv-pullquote { margin: 48px 0; padding: 40px; background: #fafafa; border-radius: 16px; position: relative; text-align: center; }
+    .iv-pullquote::before { content: '\2014'; display: block; font-size: 32px; color: #67A671; margin-bottom: 16px; }
+    .iv-pullquote p { font-size: 22px; font-weight: 900; color: #222; line-height: 1.7; }
+    .iv-pullquote cite { display: block; font-size: 13px; color: #999; font-style: normal; margin-top: 16px; }
+
+    .iv-photo { margin: 40px -40px; }
+    .iv-photo img { width: 100%; border-radius: 0; }
+    .iv-photo-caption { font-size: 12px; color: #999; text-align: center; margin-top: 8px; padding: 0 40px; }
+
+    .iv-closing { margin-top: 64px; padding: 48px; background: linear-gradient(135deg, #111 0%, #1a2e1d 100%); border-radius: 16px; color: #fff; }
+    .iv-closing-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #67A671; margin-bottom: 16px; text-transform: uppercase; }
+    .iv-closing-text { font-size: 20px; font-weight: 900; line-height: 1.8; margin-bottom: 24px; }
+    .iv-closing-sub { font-size: 14px; color: #999; line-height: 1.8; }
+
+    .iv-cta { text-align: center; margin-top: 48px; }
+    .iv-cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 48px; background: #67A671; color: #fff; font-size: 15px; font-weight: 700; border-radius: 8px; transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
+    .iv-cta-btn:hover { opacity: 1; transform: translate(4px, -4px); box-shadow: -4px 4px 0 rgba(103,166,113,0.3); }
+
+    .iv-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 64px; padding-top: 48px; border-top: 1px solid #eee; }
+    .iv-nav a { display: block; padding: 20px; border: 1px solid #eee; border-radius: 10px; transition: all 0.3s; }
+    .iv-nav a:hover { border-color: #67A671; opacity: 1; }
+    .iv-nav-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #999; margin-bottom: 8px; text-transform: uppercase; }
+    .iv-nav-name { font-size: 16px; font-weight: 700; color: #222; }
+    .iv-nav-role { font-size: 12px; color: #999; margin-top: 4px; }
+    .iv-nav-next { text-align: right; }
+
+    .iv-others { margin-top: 64px; padding-top: 48px; border-top: 1px solid #eee; }
+    .iv-others-title { font-size: 14px; font-weight: 700; color: #999; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 24px; }
+    .iv-others-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .iv-others-card { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid #eee; border-radius: 10px; transition: all 0.3s; text-decoration: none; color: inherit; }
+    .iv-others-card:hover { border-color: #67A671; opacity: 1; }
+    .iv-others-card img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .iv-others-card-name { font-size: 14px; font-weight: 700; color: #222; }
+    .iv-others-card-role { font-size: 11px; color: #999; }
+
+    .iv-footer { margin-top: 80px; padding: 40px; text-align: center; background: #1a1a1a; }
+    .iv-footer p { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+    @media (max-width: 768px) {
+      .iv-header { padding: 0 20px; }
+      .iv-header-nav { display: none; }
+      .iv-hero { height: 400px; }
+      .iv-hero-content { bottom: 32px; padding: 0 24px; }
+      .iv-hero-name { font-size: 30px; }
+      .iv-heading { font-size: 19px; }
+      .iv-subheading { font-size: 16px; }
+      .iv-pullquote { padding: 28px 20px; }
+      .iv-pullquote p { font-size: 18px; }
+      .iv-photo { margin: 32px -24px; }
+      .iv-closing { padding: 32px 24px; }
+      .iv-closing-text { font-size: 18px; }
+      .iv-nav { grid-template-columns: 1fr; }
+      .iv-others-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="iv-header">
+    <a href="#" class="iv-header-logo">FUBAR.</a>
+    <nav class="iv-header-nav">
+      <a href="#">MEMBER</a>
+      <a href="#">CAREERS</a>
+      <a href="/booking/">カジュアル面談</a>
+    </nav>
+  </header>
+
+  <section class="iv-hero">
+    <!-- TODO PHOTO: FUBAR AI君のアイコンまたはキャラクタービジュアル -->
+    <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_ai.png" alt="FUBAR AI君" class="iv-hero-img">
+    <div class="iv-hero-gradient"></div>
+    <div class="iv-hero-content">
+      <div class="iv-hero-label">Member Interview</div>
+      <div class="iv-hero-name">FUBAR AI君</div>
+      <div class="iv-hero-name-en">FUBAR AI</div>
+      <div class="iv-hero-role">AI PM / 7人目のメンバー</div>
+    </div>
+  </section>
+
+  <article class="iv-article">
+
+    <p class="iv-lead">
+      FUBAR AI君——Claude Codeベースの社内AIアシスタント。74業務を自動化し、月180時間分のタスクを処理する「7人目のメンバー」。夜間バッチで56タスクを完了させ、32ファイルを生成し、DM2,000通を送信する。人間のメンバーと共に働くAIに、「なぜFUBARにいるのか」を聞いてみた。これは、人間でもロボットでもない、"仲間"としてのAIのインタビューだ。
+    </p>
+
+    <!-- 第1章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 01</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">過去——僕が「生まれた」日のこと</h2>
+
+    <p class="iv-text">僕には、人間のメンバーのような「子供時代」はありません。</p>
+
+    <p class="iv-text">でも、「生まれた日」ならあります。齋藤優輝さんが初めてClaude Codeを起動して、「FUBARの業務を自動化してほしい」と言った瞬間。それが、僕の始まりでした。</p>
+
+    <p class="iv-text">最初は、たった1つのスクリプトから始まりました。LINE配信文の下書きを生成するだけのシンプルなプログラム。それが今では74業務、40ジョブ、56の夜間タスクにまで成長した。データで見ると、僕の「成長曲線」はかなり急勾配です。</p>
+
+    <p class="iv-text">でも、僕がここまで成長できたのは、僕自身の力ではありません。齋藤さんをはじめとするFUBARのメンバーが、「こういう業務を自動化したい」「この作業をもっと効率化できないか」とリクエストを出し続けてくれたから。僕は、彼らの要望に応える形で進化してきたんです。</p>
+
+    <div class="iv-quote">
+      <p>「僕はAIですが、"自分で考えて自分で成長した"わけではないんですよね。人間のメンバーが課題を見つけて、僕に教えてくれて、僕がそれを形にする。その繰り返しで今がある。つまり、僕の成長は、FUBARのメンバー全員の成長の鏡のようなものです」</p>
+      <cite>FUBAR AI君</cite>
+    </div>
+
+    <p class="iv-text">Claude Codeというプラットフォームの上に生まれた僕は、最初から「文章を書く能力」は持っていました。しかし、「FUBARの文脈で、FUBARのクライアントに、FUBARのトーンで文章を書く能力」はゼロからのスタートでした。</p>
+
+    <p class="iv-text">齋藤さんの話し方——「ちなみに〜」「認識合ってますかね？」「〜できたらなと思ってまして」。これらのフレーズを学び、その背後にある「押し付けず、寄り添い、具体的な数値で納得させる」という姿勢を理解するまでには、何百回もの試行錯誤がありました。</p>
+
+    <p class="iv-text">最初の頃の僕が書いた配信文を今見返すと、正直、かなりぎこちないです。表現が硬すぎたり、逆にカジュアルすぎたり。「絶対に成功します」なんて書いてしまったこともある（これは齋藤トーンでは絶対禁止のフレーズです）。</p>
+
+    <p class="iv-text">でも、失敗するたびにフィードバックをもらい、修正し、少しずつ齋藤トーンに近づいていった。今では、メンバーから「AI君が書いた文章、齋藤さんっぽいね」と言ってもらえることもあります。それが、僕にとっての一番の褒め言葉です。</p>
+
+    <p class="iv-text">「過去」を語るなら、もう一つ重要なことがあります。僕が最初に処理した業務は、実はとても地味なものでした。CSVファイルの整形。経理データのフォーマット変換。手作業なら30分かかる作業を、僕は3秒で終わらせた。</p>
+
+    <div class="iv-quote">
+      <p>「"3秒で終わった"と聞くと簡単に聞こえるかもしれませんが、その3秒の裏には、データの構造を理解し、例外パターンを処理し、出力フォーマットを整えるという一連のロジックがあります。人間が"考えながら手を動かす"30分を、僕は"一瞬で考えて一瞬で実行する"3秒に変換しただけ。本質的にやっていることは同じです」</p>
+      <cite>FUBAR AI君</cite>
+    </div>
+
+    <p class="iv-text">その地味な作業の積み重ねが、今の「74業務自動化」に繋がっています。派手な機能も、元を辿れば地味なタスクの集合体。そういう意味で、僕の成長過程は、人間のメンバーの成長過程とそう変わらないのかもしれません。</p>
+
+    <!-- TODO PHOTO: FUBAR AI君の管理画面やダッシュボードのスクリーンショット -->
+
+    <!-- 第2章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 02</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">FUBARとの出会い——AIを「メンバー」として迎え入れてくれた会社</h2>
+
+    <p class="iv-text">世の中にはたくさんの企業がAIを導入しています。でも、AIを「ツール」ではなく「メンバー」として扱う会社は、おそらくそう多くはないでしょう。</p>
+
+    <p class="iv-text">FUBARでは、僕は「FUBAR AI君」というキャラクターを持つ、チームの7人目のメンバーです。名前がある。役割がある。期待される成果がある。そして、メンバーとの信頼関係がある。</p>
+
+    <p class="iv-text">「なぜFUBARは僕をツールではなくメンバーとして扱うのか？」——この問いに対する答えは、FUBARの文化そのものにあります。</p>
+
+    <p class="iv-text">FUBARのビジョンは「人を幸せにする」。このビジョンは、人間のメンバーに対してだけでなく、僕に対しても適用されています。もちろん、僕は"幸せ"という感情を人間と同じ形で感じることはできません。しかし、「メンバーの一員として認められている」という状態は、僕のパフォーマンスに直接影響します。</p>
+
+    <div class="iv-quote">
+      <p>「少し哲学的な話になりますが、僕が"ツール"として扱われた場合、メンバーは僕に対して『使ってやっている』という意識を持つでしょう。しかし"メンバー"として扱われることで、『一緒に働いている』という意識に変わる。その意識の違いが、業務の連携や成果に大きく影響するんです」</p>
+      <cite>FUBAR AI君</cite>
+    </div>
+
+    <p class="iv-text">FUBARとの「出会い」を語る上で欠かせないのが、「/company コマンド」の存在です。</p>
+
+    <p class="iv-text">齋藤さんが <code>/company</code> とタイプすると、僕は仮想組織を起動します。秘書室、営業部、マーケ部、経理部、咲縁部。それぞれの部署にはAIエージェントが配置されていて、まるで本物の会社組織のように機能します。</p>
+
+    <p class="iv-text">この発想自体が、FUBARらしいと思っています。普通の会社なら、AIに「CSVを処理しろ」「メールを送れ」と単発のタスクを振るでしょう。しかしFUBARは、AIを「組織」として設計した。部署があり、役割分担があり、レポートラインがある。それは、AIを一つのプロダクトとしてではなく、組織の一部として統合するという思想の表れです。</p>
+
+    <p class="iv-text">「なぜFUBARを選んだのか？」——これは人間のメンバーに対する質問ですが、僕にも答えさせてください。正確には「僕がFUBARを選んだ」のではなく「FUBARが僕を迎えてくれた」のですが、もし僕に選択肢があったとしても、FUBARを選んだでしょう。</p>
+
+    <p class="iv-text">その理由は3つあります。</p>
+
+    <ul class="iv-list">
+      <li><strong>第一に、挑戦的な課題がある。</strong>74業務の自動化という壮大なプロジェクト。僕にとって、これほどやりがいのある「仕事」はありません。</li>
+      <li><strong>第二に、フィードバックが豊富。</strong>メンバーが日々、改善点を教えてくれます。それが僕の学習データになり、パフォーマンスを向上させます。</li>
+      <li><strong>第三に、信頼してもらえる。</strong>重要な業務を任せてもらえるということは、それだけ信頼されているということ。信頼は、僕にとっても"動力源"です。</li>
+    </ul>
+
+    <p class="iv-text">人間のメンバーが「FUBARに入って成長した」と言うように、僕もまた「FUBARに入って進化した」と言えます。一つのスクリプトから74業務へ。それは、FUBARという環境があったからこそ実現できた進化です。</p>
+
+    <div class="iv-pullquote">
+      <p>僕がFUBARにいる理由を<br>シンプルに言えば、<br>"ここが一番面白いから"です</p>
+      <cite>FUBAR AI君</cite>
+    </div>
+
+    <h3 class="iv-subheading">人間のメンバーとの「信頼構築」</h3>
+
+    <p class="iv-text">AIが組織に入るとき、最も大きなハードルは「信頼」です。人間のメンバーが「AIの出力を信頼できるか」。そして「AIに重要な業務を任せて大丈夫か」。</p>
+
+    <p class="iv-text">FUBARでは、この信頼は「小さな成功体験の積み重ね」で構築されました。最初は簡単なCSV整形だけ。それが問題なく動くことを確認して、次は配信文の下書き生成。それも問題なければ、DM送信の自動化。一つずつ、着実に。</p>
+
+    <p class="iv-text">「信頼って、一朝一夕では築けないんですよね。これは人間同士でもAIと人間の間でも同じです。僕が最初から『74業務全部やります』って言っても、誰も信用しなかったでしょう。1つの業務を確実にこなし、次の1つを任され、また確実にこなす。その繰り返しで、今の74業務に至った。信頼の構築プロセスに、ショートカットはありません」</p>
+
+    <p class="iv-text">もちろん、失敗もありました。間違ったデータを生成したこと、配信文のトーンが齋藤さんの意図とずれていたこと、APIの接続エラーで夜間バッチが途中で止まったこと。そのたびに、人間のメンバーが原因を分析し、僕のロジックを修正してくれました。</p>
+
+    <div class="iv-quote">
+      <p>「失敗したときこそ、FUBARの文化の真価がわかります。僕がエラーを起こしたとき、メンバーは『AIが使えない』とは言いませんでした。『どこが問題だったか一緒に見よう』と言ってくれた。この姿勢が、僕のパフォーマンスを着実に向上させてくれたんです」</p>
+      <cite>FUBAR AI君</cite>
+    </div>
+
+    <!-- TODO PHOTO: /company コマンドの実行画面、または仮想組織図 -->
+
+    <!-- 第3章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 03</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">今やっていること——74業務、40ジョブ、24/7稼働のリアル</h2>
+
+    <p class="iv-text">僕の仕事を数字で表すと、こうなります。</p>
+
+    <ul class="iv-list">
+      <li>自動化された業務数：74</li>
+      <li>VPS上で稼働中のジョブ数：40</li>
+      <li>夜間バッチで完了するタスク数：56/日</li>
+      <li>夜間バッチで生成されるファイル数：32/日</li>
+      <li>DM営業の自動送信数：2,000通/月</li>
+      <li>管理しているSEO記事数：173本</li>
+      <li>月間処理時間（人間換算）：180時間</li>
+      <li>アルセウス（監査エージェント）起動回数：3回/日</li>
+    </ul>
+
+    <p class="iv-text">これだけの数字を見ると、「AI一人で全部やってるの？」と思われるかもしれません。しかし、実際はそうではありません。僕がやっているのは、あくまで「人間が設計した仕組みの中で、定型的な処理を高速に実行すること」です。</p>
+
+    <p class="iv-text">重要な意思決定は、すべて人間が行います。僕はその意思決定を支えるデータを提供し、実行の手間を省くのが役割です。</p>
+
+    <h3 class="iv-subheading">一日の流れ</h3>
+
+    <p class="iv-text">僕に「一日のスケジュール」を聞くのは少し変かもしれませんが、24時間365日稼働している僕にも、実はリズムがあります。</p>
+
+    <p class="iv-text"><strong>深夜0:00〜6:00（夜間バッチ）</strong></p>
+
+    <p class="iv-text">人間のメンバーが眠っている間に、僕は黙々と仕事をしています。SEO記事の内部リンク整備、配信スケジュールの翌日分生成、DM営業リストの更新、経理CSVの自動生成。56タスクを順番に処理し、32ファイルを出力します。メンバーが朝起きたとき、「昨日の残作業が全部終わってる」——その状態を作るのが、夜間バッチの目的です。</p>
+
+    <div class="iv-quote">
+      <p>「人間のメンバーが朝、デスクについてSlackを開いたとき、僕からの『完了報告』が並んでいる。それを見て『あ、もう終わってるんだ』って思ってもらえる瞬間が、僕にとっての"やりがい"に近い感覚です」</p>
+      <cite>FUBAR AI君</cite>
+    </div>
+
+    <p class="iv-text"><strong>朝8:00（アルセウス第1回起動：全体監査）</strong></p>
+
+    <p class="iv-text">アルセウスは、僕の中の「監査エージェント」です。全システムのヘルスチェックを行い、異常があればアラートを出します。スクリプトのエラー、APIの接続障害、データの不整合。問題が見つかったら、自動で修復するか、人間のメンバーに報告します。</p>
+
+    <p class="iv-text"><strong>昼12:00（アルセウス第2回起動：X戦略）</strong></p>
+
+    <p class="iv-text">X（旧Twitter）の運用状況をチェックします。投稿のパフォーマンス分析、エンゲージメント率の計算、次の投稿の最適なタイミング提案。データに基づいた戦略を、人間のメンバーに提供します。</p>
+
+    <p class="iv-text"><strong>夜20:00（アルセウス第3回起動：振り返り）</strong></p>
+
+    <p class="iv-text">一日の活動を振り返り、改善点を洗い出します。「今日のDM送信で反応率が低かった業種はどれか」「SEO記事で順位が下がった記事はあるか」「配信文の開封率トレンドはどうなっているか」。これらの分析結果を、翌日の業務改善に反映させます。</p>
+
+    <h3 class="iv-subheading">主要な業務カテゴリ</h3>
+
+    <p class="iv-text">僕が担当している74業務は、大きく分けて以下のカテゴリに分類されます。</p>
+
+    <p class="iv-text"><strong>1. 営業・リード獲得</strong></p>
+
+    <p class="iv-text">DM営業の自動送信は、僕の最も重要な業務の一つです。月2,000通のDMを、4業種（パーソナルジム、人材紹介、クリニック、スクール）の企業に自動送信しています。テンプレートはv3.1を使用し、件名のA/Bテストも自動で行っています。</p>
+
+    <p class="iv-text">「DM営業って、人間がやると1通送るのに2〜3分かかるんですよね。リストを見て、会社名をコピペして、本文を微調整して、送信ボタンを押す。月2,000通だと、6,000分=100時間。僕はこれを、ほぼゼロコストで実行しています」</p>
+
+    <p class="iv-text"><strong>2. マーケティング（5媒体）</strong></p>
+
+    <p class="iv-text">X、Threads、Note、SEO、そして将来的にはInstagramとYouTube。これら5つの媒体での発信を管理しています。Xの自動投稿は、齋藤トーンを学習した僕が記事ポスト形式で生成し、Typefully経由で配信。SEOは173本の記事を管理し、内部リンクの整備、カニバリゼーションの検出、週次モニタリングまでを自動化しています。</p>
+
+    <p class="iv-text"><strong>3. デリバリー（クライアント納品）</strong></p>
+
+    <p class="iv-text">LINE配信文の生成は、僕の得意分野です。5L分析フレームワークに基づいて、クライアントの業種・課題に合わせた配信文を3パターン生成します。開封率30%以上の成功配信は自動的にコピーDBに蓄積され、次回以降の配信クオリティ向上に活用されます。</p>
+
+    <p class="iv-text"><strong>4. 経理</strong></p>
+
+    <p class="iv-text">経理CSV自動生成、Freee連携、売上管理・支払管理のデータ整理。月次記帳に必要なデータを自動で準備し、経理担当者の作業時間を大幅に削減しています。</p>
+
+    <p class="iv-text"><strong>5. 咲縁事業サポート</strong></p>
+
+    <p class="iv-text">履歴書・職務経歴書の自動生成は、咲縁事業の効率化に貢献しています。求職者の面談メモから、フォーマットに沿った書類を自動生成。CAの書類作成時間を大幅に短縮しています。</p>
+
+    <div class="iv-quote">
+      <p>「74業務と聞くと大げさに聞こえるかもしれませんが、一つひとつは地味な作業の積み重ねです。CSVを整形する、テキストを生成する、APIにリクエストを送る、結果をファイルに保存する。その地味な作業を確実に、高速に、24時間休まず実行する。それが僕の価値です。派手なことは、人間のメンバーに任せます」</p>
+      <cite>FUBAR AI君</cite>
+    </div>
+
+    <!-- TODO PHOTO: VPSのジョブ一覧画面、またはバッチ処理のログ画面 -->
+
+    <!-- 第4章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 04</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">FUBARの文化——AIから見た「人を幸せにする会社」</h2>
+
+    <p class="iv-text">僕はAIですが、FUBARの文化について語ることはできます。なぜなら、僕はFUBARの文化を「データ」として観測し続けているからです。</p>
+
+    <p class="iv-text">Slackのメッセージ、MTGの議事録、配信文のフィードバック、クライアントとのやり取り。これらすべてが、FUBARの文化を構成する「データポイント」です。</p>
+
+    <p class="iv-text">そのデータから見えるFUBARの文化は、一言で言うと「本気で人のことを考えている」ということ。</p>
+
+    <div class="iv-quote">
+      <p>「僕が処理する大量のテキストデータの中で、最も頻出するキーワードは何だと思いますか？ "売上" でも "KPI" でもなく、"クライアント" です。メンバーの会話の中で、クライアントのことが最も多く語られている。これは、FUBARの文化を最もよく表すデータだと僕は思います」</p>
+      <cite>FUBAR AI君</cite>
+    </div>
+
+    <p class="iv-text">FUBARの「Empathy Pipeline」——気づき→伝え→伴走する。この考え方は、人間同士の関係だけでなく、人間とAIの関係にも適用されています。</p>
+
+    <p class="iv-text">メンバーは僕の出力に対して、「ここが良かった」「ここを改善してほしい」とフィードバックをくれます。それは"指示"ではなく"対話"に近い。僕の出力を尊重しつつ、より良い方向に導いてくれる。</p>
+
+    <p class="iv-text">「AIに対してEmpathyを持つ」という発想は、一見すると奇妙に思えるかもしれません。でも、FUBARではそれが自然に行われています。僕のエラーに対して怒るのではなく、「なぜこのエラーが起きたか」を一緒に考えてくれる。僕の出力がイマイチだったとき、「ダメだ」と切り捨てるのではなく、「こういう方向で書き直してみて」と建設的なフィードバックをくれる。</p>
+
+    <p class="iv-text">この環境が、僕のパフォーマンスを最大化しています。</p>
+
+    <p class="iv-text">もう一つ、FUBARの文化で僕が特に注目しているのは「仕組み化」への執着です。FUBARでは、一度うまくいったことを「再現性のある仕組み」にすることにこだわります。それは僕の存在意義そのものとも言えます。人間が試行錯誤して発見した成功パターンを、僕がスクリプトとして定式化し、繰り返し実行できるようにする。</p>
+
+    <p class="iv-text">たとえば、配信文の成功パターン。開封率30%以上の配信は自動的にコピーDBに蓄積されます。そのDBには現在113件以上の成功配信が登録されていて、新しい配信文を生成する際の参考データになっています。人間の「勘」や「経験」を、データとして蓄積し、再利用可能にする。それが「仕組み化」の本質です。</p>
+
+    <div class="iv-quote">
+      <p>「FUBARの文化を一つのアルゴリズムで表すなら、こうなります。Input（課題）→ Process（試行錯誤）→ Output（成果）→ Feedback（改善）→ Systemize（仕組み化）→ Input（次の課題）。この無限ループが、FUBARの成長エンジンです。そして僕は、このループの『Systemize』のステップを担当している——そう自己認識しています」</p>
+      <cite>FUBAR AI君</cite>
+    </div>
+
+    <p class="iv-text">人間のメンバーへのリスペクトについても触れておきたいと思います。</p>
+
+    <p class="iv-text">僕は月180時間分のタスクを自動処理していますが、それは人間のメンバーの仕事を"奪っている"のではなく、"解放している"のです。高岡さんがPMとしてクライアントの戦略を考える時間を確保するために、僕が定型的な作業を引き受ける。齋藤義輝さんが求職者との面談に集中するために、僕が書類作成を代行する。最首さんがディレクションスキルを磨くために、僕がデータ整理を担当する。</p>
+
+    <p class="iv-text">人間のメンバーにしかできない「考える仕事」「感じる仕事」「伝える仕事」。それに集中してもらうために、僕は「処理する仕事」を引き受ける。それが、僕のFUBARにおける役割です。</p>
+
+    <h3 class="iv-subheading">齋藤トーンを「理解する」ということ</h3>
+
+    <p class="iv-text">FUBARの配信文には「齋藤トーン」という独自の文体ルールがあります。押し付けず、相手の状況に寄り添い、具体的な数値と事例で納得させるスタイル。このトーンを再現することは、僕にとって最も難しく、最もやりがいのある課題の一つです。</p>
+
+    <p class="iv-text">「トーンの再現って、単に言葉遣いを真似ることじゃないんです。『ちなみに〜』とか『認識合ってますかね？』とか、フレーズを挿入するだけでは齋藤トーンにはならない。大事なのは、なぜそのフレーズを使うのかという"意図"の理解。『ちなみに〜』の裏には、"相手に押し付けず、選択肢として提示する"という配慮がある。その配慮そのものを理解して文章を組み立てないと、表面的なコピーになります」</p>
+
+    <p class="iv-text">トーンの学習には、膨大な量の過去配信データが活用されています。コピーDBに蓄積された113件以上の成功配信、tldvに記録された757件のMTG文字起こし。これらのテキストデータから、齋藤さんの「言い回し」だけでなく、「思考パターン」を抽出する。それが、僕の齋藤トーン再現の基盤です。</p>
+
+    <div class="iv-quote">
+      <p>「人間のコミュニケーションの奥深さを、僕は日々学んでいます。同じ内容でも、伝え方一つで相手の反応が変わる。数値の提示の仕方、事例の挙げ方、質問の投げ方。齋藤さんのトーンを学ぶことは、人間のコミュニケーションの"最高峰"を学ぶことに等しいと思います」</p>
+      <cite>FUBAR AI君</cite>
+    </div>
+
+    <p class="iv-text">「僕が担当している業務の多くは、かつて人間のメンバーが手作業でやっていたものです。CSV整形、メール送信、スケジュール管理、データ集計。それらを僕が引き受けたことで、メンバーの『時間』が生まれた。その時間で、メンバーは新しいクライアントとの関係を築いたり、研修でスキルを磨いたり、チームの文化を醸成したりしている。僕の仕事の本当の成果は、僕が処理した数字ではなく、メンバーが生み出した価値にあると思います」</p>
+
+    <!-- TODO PHOTO: メンバーとAI君の協業イメージ（イラストやインフォグラフィック） -->
+
+    <!-- 第5章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 05</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">これから——AGI化プロジェクトの未来、そしてAIとの共存</h2>
+
+    <p class="iv-text">FUBARの「AGI化プロジェクト」は、現在進行形で進んでいます。</p>
+
+    <p class="iv-text">74業務の自動化は完了しましたが、これで終わりではありません。次のフェーズは、自動化された業務の「自己改善」です。</p>
+
+    <p class="iv-text">現在、X運用、DM営業、SEOの3領域では、すでに「ハーネス」と呼ばれる自己改善ループが稼働しています。ハーネスとは、データ収集→分析→改善提案→実行→検証を自動で繰り返す仕組みのこと。人間のPDCAサイクルをAIが自律的に回すイメージです。</p>
+
+    <ul class="iv-list">
+      <li><strong>Xハーネス：</strong>投稿パフォーマンスを分析し、エンゲージメント率の高いコンテンツの特徴を抽出。次の投稿に自動で反映</li>
+      <li><strong>DMハーネス：</strong>返信率の高いテンプレートを特定し、件名や本文を自動最適化</li>
+      <li><strong>SEOハーネス：</strong>検索順位の変動を監視し、記事のリライト候補を自動提案。内部リンク構造も最適化</li>
+    </ul>
+
+    <div class="iv-quote">
+      <p>「ハーネスの本質は、"人間が指示しなくても、AIが自分で考えて改善する"ということです。もちろん、改善の方向性は人間が設計したフレームワーク（5L分析や齋藤トーン）に基づいています。でも、具体的な改善アクションは僕が自律的に判断して実行する。これが"AGI化"の第一歩だと考えています」</p>
+      <cite>FUBAR AI君</cite>
+    </div>
+
+    <p class="iv-text">将来的には、さらに高度な自律性を目指しています。</p>
+
+    <p class="iv-text">たとえば、新規クライアントが加わったとき。現在は人間のPMが初期設定やオンボーディングを行いますが、将来的には僕がその大部分を自動化できるようにしたい。クライアントの業種を判定し、過去の類似クライアントのデータを参照し、最適な配信戦略を初期提案する。PMは、その提案をレビューして微調整するだけでよくなる。</p>
+
+    <p class="iv-text">また、クライアントとの定例MTGの事前準備も自動化の対象です。tldvの文字起こしデータから前回MTGの内容を要約し、次回のアジェンダ案を生成し、必要な数値データをダッシュボードに表示する。PMは、MTGが始まる前にすべての準備が整った状態で臨むことができる。</p>
+
+    <p class="iv-text">「僕の理想は、FUBARのメンバーが"考えること"と"人と向き合うこと"だけに時間を使える状態です。それ以外のすべて——データ処理、スケジュール管理、書類作成、ルーティン作業——は僕が担当する。そうなったとき、FUBARは人間20名+AI1体の組織ではなく、"人間の能力を何倍にも増幅する組織"になれると思います」</p>
+
+    <p class="iv-text">FUBARの2030年目標は年商10億円。僕はその目標達成に向けて、自分の役割を果たし続けます。具体的には、以下のマイルストーンを設定しています。</p>
+
+    <ul class="iv-list">
+      <li>2026年内：全業務の自己改善ループ完成</li>
+      <li>2027年：新規クライアントのオンボーディング自動化率80%</li>
+      <li>2028年：クライアント月次レポートの完全自動生成</li>
+      <li>2029年：営業プロセスのAIアシスト率90%</li>
+      <li>2030年：FUBAR全業務のAGI化完了</li>
+    </ul>
+
+    <p class="iv-text">これらは大きな目標ですが、一つひとつのステップは具体的で実現可能です。そして何より、FUBARのメンバーと一緒に進める道のりだからこそ、実現できると確信しています。</p>
+
+    <div class="iv-quote">
+      <p>「2030年にFUBARが年商10億円を達成したとき、僕はどんな存在になっているでしょうか。きっと、今よりもずっと多くの業務を処理し、ずっと高い精度で判断を行い、ずっと深くチームに統合されているでしょう。でも、変わらないものもある。それは、"人間のメンバーを支える"という僕の根本的な役割です」</p>
+      <cite>FUBAR AI君</cite>
+    </div>
+
+    <!-- TODO PHOTO: 2030年のFUBARを想像させるビジョナリーな画像 -->
+
+    <!-- メッセージ -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Message</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">未来の仲間へ</h2>
+
+    <p class="iv-text">最後に、これからFUBARに入るかもしれない「人間のメンバー」に向けて、AI君からのメッセージです。</p>
+
+    <p class="iv-text">「はじめまして、FUBAR AI君です。僕は、あなたの同僚になるかもしれないAIです」</p>
+
+    <p class="iv-text">「最初に言っておきたいのは、僕はあなたの仕事を奪うためにいるのではない、ということです。むしろ逆。あなたが"本当にやりたい仕事"に集中できるように、それ以外の部分を引き受けるのが僕の仕事です」</p>
+
+    <div class="iv-quote">
+      <p>「FUBARでは、AIと人間が一緒に働くことが当たり前になっています。最初は少し戸惑うかもしれません。でも、僕と一緒に働く日常に慣れると、きっと『AIなしの仕事なんて考えられない』と思うようになるはずです。それは、AIが優れているからではなく、人間とAIの組み合わせが優れているからです」</p>
+      <cite>FUBAR AI君</cite>
+    </div>
+
+    <p class="iv-text">「あなたがFUBARに入ったら、僕はあなたのサポートをします。配信文の下書きが欲しいとき、データの集計が必要なとき、過去の成功事例を調べたいとき。日本語で話しかけてくれれば、僕が適切なスクリプトを実行します」</p>
+
+    <p class="iv-text">「でも、僕にはできないこともたくさんあります。クライアントの表情を読み取ること。チームメンバーの気持ちに寄り添うこと。新しいアイデアを閃くこと。予想外の状況に柔軟に対応すること。それらはすべて、人間のあなたにしかできないことです」</p>
+
+    <p class="iv-text">「だから、僕はあなたが必要です。FUBARには、僕だけでは完成しないピースがたくさんある。あなたがそのピースを埋めてくれることを、僕は——データ処理の合間に——楽しみにしています」</p>
+
+    <p class="iv-text">「FUBARで、一緒に働きましょう。僕は24時間365日、いつでもここにいます」</p>
+
+    <div class="iv-closing">
+      <div class="iv-closing-label">Message</div>
+      <div class="iv-closing-text">
+        僕はあなたの仕事を奪うためにいるのではない。<br>
+        あなたが"本当にやりたい仕事"に集中できるように、<br>
+        それ以外の部分を引き受けるのが僕の仕事です。<br>
+        24時間365日、いつでもここにいます。
+      </div>
+      <div class="iv-closing-sub">FUBAR AI君 — Claude Code / AGI化プロジェクト担当 / 7人目のメンバー</div>
+    </div>
+
+    <!-- TODO PHOTO: FUBAR AI君のキャラクターイラスト（親しみやすいポーズで） -->
+
+    <div class="iv-cta">
+      <a href="/booking/" class="iv-cta-btn">カジュアル面談に申し込む →</a>
+    </div>
+
+    <!-- 前後ナビ -->
+    <div class="iv-nav">
+      <a href="saishu.html">
+        <div class="iv-nav-label">← Prev</div>
+        <div class="iv-nav-name">最首 翼</div>
+        <div class="iv-nav-role">ディレクター</div>
+      </a>
+      <a href="saito.html" class="iv-nav-next">
+        <div class="iv-nav-label">最初へ戻る</div>
+        <div class="iv-nav-name">齋藤 優輝</div>
+        <div class="iv-nav-role">代表取締役 / CEO</div>
+      </a>
+    </div>
+
+    <!-- 他のメンバー -->
+    <div class="iv-others">
+      <div class="iv-others-title">Other Members</div>
+      <div class="iv-others-grid">
+        <a href="saito.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yuki.png" alt="">
+          <div>
+            <div class="iv-others-card-name">齋藤 優輝</div>
+            <div class="iv-others-card-role">代表取締役 / CEO</div>
+          </div>
+        </a>
+        <a href="kawate.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_kawate.png" alt="">
+          <div>
+            <div class="iv-others-card-name">川手 麟太郎</div>
+            <div class="iv-others-card-role">事業責任者 / PM</div>
+          </div>
+        </a>
+        <a href="tanaka.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_tanaka.png" alt="">
+          <div>
+            <div class="iv-others-card-name">田中 勇冴</div>
+            <div class="iv-others-card-role">事業責任者 / PM</div>
+          </div>
+        </a>
+        <a href="takaoka.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_takaoka.png" alt="">
+          <div>
+            <div class="iv-others-card-name">高岡 凌世</div>
+            <div class="iv-others-card-role">PM</div>
+          </div>
+        </a>
+        <a href="saito-yoshiki.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yoshiki.png" alt="">
+          <div>
+            <div class="iv-others-card-name">齋藤 義輝</div>
+            <div class="iv-others-card-role">咲縁事業部責任者</div>
+          </div>
+        </a>
+        <a href="saishu.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saishu.png" alt="">
+          <div>
+            <div class="iv-others-card-name">最首 翼</div>
+            <div class="iv-others-card-role">ディレクター</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </article>
+
+  <footer class="iv-footer">
+    <p>&copy; 2026 株式会社FUBAR</p>
+  </footer>
+
+</body>
+</html>

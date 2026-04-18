@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Member Stories v2 — Preview Index</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter','Noto Sans JP',sans-serif;background:#0a0a0a;color:#e8e8e8;min-height:100vh}
+.wrap{max-width:1600px;margin:0 auto;padding:32px 24px 80px}
+.top{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:24px;border-bottom:1px solid #222;margin-bottom:32px;flex-wrap:wrap;gap:16px}
+.top h1{font-family:'Shippori Mincho',serif;font-weight:700;font-size:28px;letter-spacing:-.01em}
+.top h1 em{font-style:normal;color:#67ff9a}
+.top .meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:#888;letter-spacing:.1em}
+
+.tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.tab{padding:10px 18px;background:#151515;border:1px solid #2a2a2a;color:#bbb;font-size:12px;font-weight:600;letter-spacing:.02em;cursor:pointer;transition:all .2s;font-family:inherit;border-radius:4px}
+.tab:hover{border-color:#67ff9a;color:#fff}
+.tab.active{background:#67ff9a;color:#061;border-color:#67ff9a}
+.tab .name{font-weight:700}
+.tab .role{display:block;font-size:9px;font-family:'JetBrains Mono',monospace;opacity:.7;letter-spacing:.15em;margin-top:2px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:24px}
+.grid.single{grid-template-columns:1fr}
+
+.card{background:#111;border:1px solid #222;border-radius:6px;overflow:hidden;transition:border-color .3s}
+.card:hover{border-color:#444}
+.card-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#1a1a1a;border-bottom:1px solid #222}
+.card-title{font-family:'Shippori Mincho',serif;font-weight:700;font-size:16px}
+.card-title em{font-style:normal;color:#67ff9a;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;margin-left:10px;letter-spacing:.05em;padding:3px 8px;background:rgba(103,255,154,.1);border-radius:3px}
+.card-links{display:flex;gap:10px;font-family:'JetBrains Mono',monospace;font-size:10px}
+.card-links a{color:#888;text-decoration:none;letter-spacing:.1em}
+.card-links a:hover{color:#67ff9a}
+.card iframe{width:100%;height:760px;border:0;background:#fff;display:block}
+.card.large iframe{height:1200px}
+
+.desc{padding:12px 18px;font-size:12px;color:#999;line-height:1.7;border-top:1px solid #1a1a1a;font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+.desc b{color:#ddd;font-weight:600}
+
+.size-ctrl{display:flex;gap:8px;align-items:center;font-size:11px;color:#888;font-family:'JetBrains Mono',monospace}
+.size-ctrl button{padding:6px 10px;background:#151515;border:1px solid #2a2a2a;color:#bbb;font-size:10px;cursor:pointer;border-radius:3px;font-family:inherit;letter-spacing:.05em}
+.size-ctrl button.on{background:#67ff9a;color:#061;border-color:#67ff9a}
+
+@media (max-width:960px){
+  .grid{grid-template-columns:1fr}
+  .card iframe{height:600px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Member Stories <em>v2</em> — 5 / 7 完成</h1>
+    <div class="size-ctrl">
+      <span>VIEW:</span>
+      <button id="b-grid" class="on">GRID 2列</button>
+      <button id="b-single">SINGLE 1列</button>
+      <button id="b-tall">TALL</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-file="saito-v2.html" data-desc="<b>新聞一面マニフェスト型</b> — セリフ体大見出し×縦スクロール宣言文。「なぜFUBARが存在するのか」を創業者が自分で書く、社説スタイル。"><span class="name">齋藤 優輝</span><span class="role">CEO / 新聞マニフェスト</span></button>
+    <button class="tab" data-file="kawate-v2.html" data-desc="<b>シネマティック型</b> — 映画ポスター風ヒーロー、章構成、劇的な引用句。PMの内面と葛藤をドラマ的に描く。"><span class="name">川手 麟太郎</span><span class="role">PM / シネマティック</span></button>
+    <button class="tab" data-file="tanaka-v2.html" data-desc="<b>スポーツドキュメンタリー型</b> — ビハインド・ザ・シーンズ。タイムスタンプ、試合リポート風の数値、プレイヤー目線のインタビュー。"><span class="name">田中 勇冴</span><span class="role">PM / スポーツドキュメンタリー</span></button>
+    <button class="tab" data-file="takaoka-v2.html" data-desc="<b>雑誌エディトリアル/モード型</b> — クリーム地×セリフ体×余白。ファッション誌のポートレート記事のような静かな誌面。"><span class="name">高岡 凌世</span><span class="role">PM / 雑誌モード</span></button>
+    <button class="tab" data-file="ai-v2.html" data-desc="<b>ターミナル/システム型</b> — ブートシーケンス、74業務の実行ログ風グリッド、CRTスキャンライン。人間メンバーと差別化。"><span class="name">FUBAR AI君</span><span class="role">AI PM / ターミナル</span></button>
+    <button class="tab" data-all="1"><span class="name">▦ ALL 5</span><span class="role">全員並べて比較</span></button>
+  </div>
+
+  <div id="view" class="grid single"></div>
+</div>
+
+<script>
+const tabs = document.querySelectorAll('.tab');
+const view = document.getElementById('view');
+const bGrid = document.getElementById('b-grid');
+const bSingle = document.getElementById('b-single');
+const bTall = document.getElementById('b-tall');
+
+let mode = 'single'; // single | grid
+let tall = false;
+let currentTab = tabs[0];
+
+function render(){
+  view.className = 'grid ' + (mode === 'single' ? 'single' : '');
+  view.innerHTML = '';
+
+  const isAll = currentTab.dataset.all === '1';
+  const items = isAll
+    ? Array.from(tabs).filter(t => !t.dataset.all).map(t => ({
+        file: t.dataset.file,
+        name: t.querySelector('.name').textContent,
+        role: t.querySelector('.role').textContent,
+        desc: t.dataset.desc
+      }))
+    : [{
+        file: currentTab.dataset.file,
+        name: currentTab.querySelector('.name').textContent,
+        role: currentTab.querySelector('.role').textContent,
+        desc: currentTab.dataset.desc
+      }];
+
+  items.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card' + (tall ? ' large' : '');
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="card-title">${item.name}<em>${item.role.split(' / ')[1] || ''}</em></div>
+        <div class="card-links">
+          <a href="${item.file}" target="_blank">↗ 新タブで開く</a>
+        </div>
+      </div>
+      <iframe src="${item.file}" loading="lazy"></iframe>
+      <div class="desc">${item.desc}</div>
+    `;
+    view.appendChild(card);
+  });
+}
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentTab = tab;
+    // auto switch to grid if ALL
+    if (tab.dataset.all === '1') {
+      mode = 'grid';
+      bGrid.classList.add('on');
+      bSingle.classList.remove('on');
+    }
+    render();
+  });
+});
+
+bGrid.addEventListener('click', () => {
+  mode = 'grid';
+  bGrid.classList.add('on');
+  bSingle.classList.remove('on');
+  render();
+});
+bSingle.addEventListener('click', () => {
+  mode = 'single';
+  bSingle.classList.add('on');
+  bGrid.classList.remove('on');
+  render();
+});
+bTall.addEventListener('click', () => {
+  tall = !tall;
+  bTall.classList.toggle('on', tall);
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

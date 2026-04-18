@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>田中 勇冴 インタビュー | 株式会社FUBAR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', 'Noto Sans JP', sans-serif; color: #333; background: #fff; line-height: 1.9; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: #67A671; text-decoration: none; transition: opacity 0.3s; }
+    a:hover { opacity: 0.7; }
+
+    .iv-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .iv-header-logo { font-size: 20px; font-weight: 900; color: #222; letter-spacing: -0.5px; }
+    .iv-header-nav { display: flex; gap: 24px; align-items: center; }
+    .iv-header-nav a { font-size: 13px; font-weight: 500; color: #686868; }
+    .iv-header-nav a:hover { color: #67A671; opacity: 1; }
+
+    .iv-hero { margin-top: 64px; position: relative; height: 520px; overflow: hidden; background: #f5f5f5; }
+    .iv-hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .iv-hero-gradient { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.65) 100%); }
+    .iv-hero-content { position: absolute; bottom: 48px; left: 0; right: 0; padding: 0 48px; max-width: 900px; margin: 0 auto; color: #fff; }
+    .iv-hero-label { display: inline-block; padding: 4px 12px; background: #67A671; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+    .iv-hero-name { font-size: 42px; font-weight: 900; letter-spacing: -1px; margin-bottom: 4px; }
+    .iv-hero-name-en { font-size: 14px; font-weight: 500; opacity: 0.7; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .iv-hero-role { font-size: 15px; font-weight: 500; opacity: 0.85; }
+
+    .iv-article { max-width: 720px; margin: 0 auto; padding: 56px 24px 80px; }
+
+    .iv-lead { font-size: 17px; font-weight: 500; color: #444; line-height: 2; margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid #eee; }
+
+    .iv-chapter { display: flex; align-items: center; gap: 12px; margin: 72px 0 12px; }
+    .iv-chapter-num { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #67A671; text-transform: uppercase; }
+    .iv-chapter-line { flex: 1; height: 1px; background: #eee; }
+
+    .iv-heading { font-size: 22px; font-weight: 900; color: #222; margin: 8px 0 20px; line-height: 1.6; position: relative; padding-left: 20px; }
+    .iv-heading::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 4px; background: #67A671; border-radius: 2px; }
+
+    .iv-subheading { font-size: 18px; font-weight: 700; color: #333; margin: 40px 0 16px; line-height: 1.6; }
+
+    .iv-text { font-size: 15px; color: #444; line-height: 2.1; margin-bottom: 24px; }
+
+    .iv-list { font-size: 15px; color: #444; line-height: 2.1; margin: 0 0 24px 24px; padding-left: 16px; }
+    .iv-list li { margin-bottom: 8px; }
+
+    .iv-quote { margin: 40px 0; padding: 28px 32px; background: #fafafa; border-left: 4px solid #67A671; border-radius: 4px; }
+    .iv-quote p { font-size: 16px; font-weight: 500; color: #333; line-height: 1.9; }
+    .iv-quote cite { display: block; font-size: 13px; color: #999; font-style: normal; margin-top: 12px; }
+
+    .iv-pullquote { margin: 48px 0; padding: 40px; background: #fafafa; border-radius: 16px; position: relative; text-align: center; }
+    .iv-pullquote::before { content: '\2014'; display: block; font-size: 32px; color: #67A671; margin-bottom: 16px; }
+    .iv-pullquote p { font-size: 22px; font-weight: 900; color: #222; line-height: 1.7; }
+    .iv-pullquote cite { display: block; font-size: 13px; color: #999; font-style: normal; margin-top: 16px; }
+
+    .iv-photo { margin: 40px -40px; }
+    .iv-photo img { width: 100%; border-radius: 0; }
+    .iv-photo-caption { font-size: 12px; color: #999; text-align: center; margin-top: 8px; padding: 0 40px; }
+
+    .iv-closing { margin-top: 64px; padding: 48px; background: linear-gradient(135deg, #111 0%, #1a2e1d 100%); border-radius: 16px; color: #fff; }
+    .iv-closing-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #67A671; margin-bottom: 16px; text-transform: uppercase; }
+    .iv-closing-text { font-size: 20px; font-weight: 900; line-height: 1.8; margin-bottom: 24px; }
+    .iv-closing-sub { font-size: 14px; color: #999; line-height: 1.8; }
+
+    .iv-cta { text-align: center; margin-top: 48px; }
+    .iv-cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 48px; background: #67A671; color: #fff; font-size: 15px; font-weight: 700; border-radius: 8px; transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
+    .iv-cta-btn:hover { opacity: 1; transform: translate(4px, -4px); box-shadow: -4px 4px 0 rgba(103,166,113,0.3); }
+
+    .iv-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 64px; padding-top: 48px; border-top: 1px solid #eee; }
+    .iv-nav a { display: block; padding: 20px; border: 1px solid #eee; border-radius: 10px; transition: all 0.3s; }
+    .iv-nav a:hover { border-color: #67A671; opacity: 1; }
+    .iv-nav-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #999; margin-bottom: 8px; text-transform: uppercase; }
+    .iv-nav-name { font-size: 16px; font-weight: 700; color: #222; }
+    .iv-nav-role { font-size: 12px; color: #999; margin-top: 4px; }
+    .iv-nav-next { text-align: right; }
+
+    .iv-others { margin-top: 64px; padding-top: 48px; border-top: 1px solid #eee; }
+    .iv-others-title { font-size: 14px; font-weight: 700; color: #999; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 24px; }
+    .iv-others-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .iv-others-card { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid #eee; border-radius: 10px; transition: all 0.3s; text-decoration: none; color: inherit; }
+    .iv-others-card:hover { border-color: #67A671; opacity: 1; }
+    .iv-others-card img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .iv-others-card-name { font-size: 14px; font-weight: 700; color: #222; }
+    .iv-others-card-role { font-size: 11px; color: #999; }
+
+    .iv-footer { margin-top: 80px; padding: 40px; text-align: center; background: #1a1a1a; }
+    .iv-footer p { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+    @media (max-width: 768px) {
+      .iv-header { padding: 0 20px; }
+      .iv-header-nav { display: none; }
+      .iv-hero { height: 400px; }
+      .iv-hero-content { bottom: 32px; padding: 0 24px; }
+      .iv-hero-name { font-size: 30px; }
+      .iv-heading { font-size: 19px; }
+      .iv-subheading { font-size: 16px; }
+      .iv-pullquote { padding: 28px 20px; }
+      .iv-pullquote p { font-size: 18px; }
+      .iv-photo { margin: 32px -24px; }
+      .iv-closing { padding: 32px 24px; }
+      .iv-closing-text { font-size: 18px; }
+      .iv-nav { grid-template-columns: 1fr; }
+      .iv-others-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="iv-header">
+    <a href="#" class="iv-header-logo">FUBAR.</a>
+    <nav class="iv-header-nav">
+      <a href="#">MEMBER</a>
+      <a href="#">CAREERS</a>
+      <a href="/booking/">カジュアル面談</a>
+    </nav>
+  </header>
+
+  <section class="iv-hero">
+    <!-- TODO PHOTO: 田中勇冴のプロフィール写真 -->
+    <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_tanaka.png" alt="田中 勇冴" class="iv-hero-img">
+    <div class="iv-hero-gradient"></div>
+    <div class="iv-hero-content">
+      <div class="iv-hero-label">Member Interview</div>
+      <div class="iv-hero-name">田中 勇冴</div>
+      <div class="iv-hero-name-en">Yusae Tanaka</div>
+      <div class="iv-hero-role">事業責任者 / PM</div>
+    </div>
+  </section>
+
+  <article class="iv-article">
+
+    <p class="iv-lead">
+      大学時代にイベンターとして100人の組織を作り、光通信系のコーバルでは1年目で営業トップ。順風満帆に見えたキャリアの先で、田中勇冴が選んだのは「自分がお客さんとして見ていた会社」だった。福島出身、父に人脈を繋いでもらった少年が、FUBARでAI自動化の最前線に立つまで。
+    </p>
+
+    <!-- 第1章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 01</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">福島から東京へ——イベンターで100人の組織を作った大学時代</h2>
+
+    <h3 class="iv-subheading">父が繋いでくれた人脈</h3>
+
+    <p class="iv-text">田中勇冴の実家は福島にある。</p>
+
+    <p class="iv-text">大学に入ってすぐ、イベンター——IT専門の人材紹介として動き始めた。狙ったのは、リクルートや大手がやらないニッチな市場。地方の中小企業と、IT系の学生を繋ぐ仕事だ。</p>
+
+    <p class="iv-text">「福島が実家で、お父さんにいろんな人を繋いでもらって。じゃあやろうって始めたんですよ」</p>
+
+    <p class="iv-text">父親の人脈を起点に、地方企業と学生のマッチングイベントを企画していった。割と調子が良かった。100人ぐらいの組織になり、売上も上がった。大学生にしては、十分すぎる成功体験だ。</p>
+
+    <h3 class="iv-subheading">コロナで一変した景色</h3>
+
+    <p class="iv-text">ただ、その調子の良さは長くは続かなかった。</p>
+
+    <p class="iv-text">「コロナで地方の企業さんが『学生、怖いから』って採用を控え始めて。一気にきつくなりました」</p>
+
+    <p class="iv-text">100人の組織を率いていた景色が、数ヶ月で一変する。地方企業は対面での採用活動を次々に中止し、イベントの開催自体が不可能になった。積み上げてきたものが、自分の力ではどうにもならない外部要因で崩れていく。</p>
+
+    <p class="iv-text">この経験は、田中に「環境が変わっても生き残れるスキル」への渇望を植えつけた。100人の組織を作る力はある。でも、それだけでは足りない。個人としての武器——営業力、数字を作る力——が必要だと痛感した。</p>
+
+    <div class="iv-quote">
+      <p>「100人の組織を作った。でもコロナで全部吹き飛んだ。環境に依存しない、自分自身の武器が必要だと思った」</p>
+      <cite>田中 勇冴</cite>
+    </div>
+
+    <!-- TODO PHOTO: 大学時代 or イベンター時代の写真 -->
+
+    <!-- 第2章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 02</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">コーバルでの修行——コピー機を700万で売る世界</h2>
+
+    <h3 class="iv-subheading">光通信系、最前線の営業</h3>
+
+    <p class="iv-text">コロナでイベント事業が立ち行かなくなったタイミングで、いろいろな縁があった。その中で田中が選んだのが、コーバルという会社だった。</p>
+
+    <p class="iv-text">「コーバルって、光通信の前身の会社なんですけど。コピー機を700万とかで売る、結構大変な会社です」</p>
+
+    <p class="iv-text">光通信系の営業は、業界でも「ハードワーク」の代名詞だ。飛び込み営業、テレアポ、数字のプレッシャー。甘い環境ではない。でも田中は、そこに飛び込んだ。</p>
+
+    <p class="iv-text">「個人の武器」が欲しかった。100人の組織を作る経験はある。でも、一人で数字を作れるか？ その証明が必要だった。</p>
+
+    <h3 class="iv-subheading">1年目で営業トップ</h3>
+
+    <p class="iv-text">結果は、1年目で営業成績トップだった。</p>
+
+    <p class="iv-text">大学時代の組織運営で培ったコミュニケーション力が活きた。700万のコピー機を売るというのは、商品の説明だけでは成立しない。クライアントの課題を掘り下げ、投資対効果を数字で示し、決裁者を納得させる——コンサルティングに近い営業だ。</p>
+
+    <p class="iv-text">「大学時代のイベント経験が活きたのか、売り方のコツみたいなのが掴めたんですよね。結局、数字の話ができるかどうかなんですよ」</p>
+
+    <p class="iv-text">コーバルでの1年間は、田中にとって「自分は一人でも数字を作れる」という自信を得た時期だった。ただ同時に、「この先ずっとここか？」という問いも湧き上がっていた。</p>
+
+    <div class="iv-quote">
+      <p>「1年目で営業トップを取った。でも同時に、『この先ずっとコピー機を売り続けるのか？』という問いが出てきた」</p>
+      <cite>田中 勇冴</cite>
+    </div>
+
+    <!-- TODO PHOTO: 前職時代 or 営業中の写真 -->
+
+    <!-- 第3章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 03</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">FUBARとの出会い——「客」から「仲間」へ</h2>
+
+    <h3 class="iv-subheading">FUBARはコーバルの「お客さん」だった</h3>
+
+    <p class="iv-text">田中がFUBARと出会ったのは、コーバルの営業マンとしてだった。</p>
+
+    <p class="iv-text">「1年目で営業してる時、FUBARがお客さんだったんですよ」</p>
+
+    <p class="iv-text">営業先として訪問し、齋藤たちの仕事を間近で見た。LINEマーケティングという領域で、200社のクライアントを抱え、泥臭くも確実に成果を出し続けている。同年代の若い経営者が、数字と仕組みで事業を回している。</p>
+
+    <p class="iv-text">営業トップの座にいながら、田中の視線はいつの間にか「売る側」から「この会社で働いたら」に変わっていた。</p>
+
+    <h3 class="iv-subheading">「この会社の方が面白い」</h3>
+
+    <p class="iv-text">コーバルで結果を出して、数字を作れる自信はついた。でも、コピー機の営業を5年、10年と続けた先に何があるか。その絵が見えなかった。</p>
+
+    <p class="iv-text">一方でFUBARは、LINEマーケティングという成長市場で、AIを武器にしながら、少数精鋭で大きく動いている。何よりチームの雰囲気が良かった。同い年の齋藤が率いるフラットな組織で、メンバー一人ひとりの裁量が大きい。</p>
+
+    <p class="iv-text">「営業1年目でトップを取った会社を辞めるのは勇気がいった。でも、FUBARの方が面白そうだって思っちゃったんですよね。後悔はしてないです」</p>
+
+    <p class="iv-text">「客」から「仲間」へ。田中のFUBARでのキャリアは、こうして始まった。</p>
+
+    <div class="iv-pullquote">
+      <p>FUBARがお客さんだった。<br>1年目で営業トップを取ったけど、<br>この会社の方が面白そうだなって<br>思っちゃったんですよね</p>
+      <cite>田中 勇冴</cite>
+    </div>
+
+    <!-- TODO PHOTO: FUBARメンバーとの写真 -->
+
+    <!-- 第4章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 04</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">今の仕事——「これが完成したらマジでやることない」</h2>
+
+    <h3 class="iv-subheading">LINE配信AI自動化プロジェクトのリーダー</h3>
+
+    <p class="iv-text">FUBARに入った田中は、PM（プロジェクトマネージャー）として複数のクライアントを担当している。楽楽転職、ルピナス、医療法人、テレトークスなど、月予算144万円のポートフォリオを回す。</p>
+
+    <p class="iv-text">だが、田中の真骨頂は別のところにある。LINE配信のAI自動化プロジェクトだ。</p>
+
+    <p class="iv-text">田中が設計しているのは、こういうパイプラインだ。</p>
+
+    <ol class="iv-list">
+      <li>AIがライティングを自動生成</li>
+      <li>画像生成AI（Roboart/ナナバナ等）がバナーを自動生成</li>
+      <li>テンプレートに差し込んでスプレッドシートに格納</li>
+      <li>Lステップにコピペするだけの状態にする</li>
+    </ol>
+
+    <p class="iv-text">「これが完成したらマジでやることないんですよ。もっと言ったら、頭を使うのは結局こっち側——戦略を考えるのはPMの仕事だから。ライティングの調整とかの作業は、いらなくなる。本当に」</p>
+
+    <h3 class="iv-subheading">本質を突く目</h3>
+
+    <p class="iv-text">田中の強みは、本質を見抜く目だ。PM会議でも、表面的な議論に流されない。</p>
+
+    <p class="iv-text">「あんまり本質的じゃないじゃん、それ。ライティングで差分をつけた結果、あまり変わんないじゃん、結局。なぜならバナーしか見られてないから、ほとんど」</p>
+
+    <p class="iv-text">配信文のA/Bテストに時間をかけるより、バナーのクリエイティブを改善した方がCTRに直結する。こういう本質的な判断を、データに基づいて即座にできるのが田中の強さだ。</p>
+
+    <p class="iv-text">外注先の仕事がAIのポン出しレベルだった時も、遠慮なく指摘する。「え、まだ構築者いるの？って思ったんだけど。LCP触れるでしょって」。AI時代に人間がやるべき仕事とそうでない仕事を、明確に切り分けている。</p>
+
+    <h3 class="iv-subheading">英語でHubSpotのMTGもリードする</h3>
+
+    <p class="iv-text">田中のスキルの幅は広い。HubSpotの英語MTGでは、技術的な質問をリードしている。CRM・マーケティングオートメーションへの理解が深く、API連携やデータフローの設計まで踏み込んだ議論ができる。</p>
+
+    <p class="iv-text">イベンターで100人を束ねたコミュニケーション力、コーバルで磨いた営業力、そしてAI・テクノロジーへの深い理解。この掛け算が、田中をFUBARの中核人材にしている。</p>
+
+    <div class="iv-quote">
+      <p>「これが完成したらマジでやることない。AIがライティングを書き、バナーを作り、テンプレに差し込む。人間がやるのは戦略だけ。それが、僕の作りたい世界」</p>
+      <cite>田中 勇冴</cite>
+    </div>
+
+    <!-- TODO PHOTO: 仕事中の田中 or PC作業中の写真 -->
+
+    <!-- 第5章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 05</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">FUBARの空気——率直で、フラットで、本気</h2>
+
+    <p class="iv-text">田中に「FUBARの文化を一言で？」と聞くと、こう返ってきた。</p>
+
+    <p class="iv-text">「率直。遠慮がない。でもそれは仲が悪いんじゃなくて、全員が同じ方向を向いてるから言える」</p>
+
+    <p class="iv-text">PM会議での田中は、タスクの遅れを認める時も素直だ。齋藤から「3ヶ月前から言ってるけど、なんで進まないの？」と指摘されても、「はい。ちょっとまだできてないです。します。すいません」とストレートに返す。言い訳をしない。</p>
+
+    <p class="iv-text">逆に、齋藤に対しても遠慮なく意見を言う。「逆にお願いしたいんですけど」とAI実装を依頼するなど、代表と対等に議論できる関係性がある。</p>
+
+    <p class="iv-text">「平均年齢26〜27歳のチームで、敬語とタメ口が混在してる。それがFUBARの空気。上下じゃなくて、専門性で補完し合う関係」</p>
+
+    <p class="iv-text">田中は現在、メンバーの翼をPMに育成する構想も持っている。「翼をPMにしたとしても、3〜4案件ぐらいPMとしてもディレクター業務もできる状態にする」。自分だけが抱えるのではなく、次の世代を育てることで組織を強くしていく発想が、田中にはある。</p>
+
+    <!-- 第6章 -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Chapter 06</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">これから——自分の名前で勝負できる人間になりたい</h2>
+
+    <p class="iv-text">田中に「これからの目標は？」と聞くと、シンプルな答えが返ってきた。</p>
+
+    <p class="iv-text">「自分の名前で勝負できる人間になりたい」</p>
+
+    <p class="iv-text">イベンターで100人の組織を作った経験。コーバルで泥臭く営業した経験。FUBARでAI自動化の最前線に立っている経験。全部が今に繋がっている。</p>
+
+    <p class="iv-text">「200社のクライアントと向き合って、本気で成果を出し続ける。LINE配信のAI自動化を完成させて、作業者ゼロの世界を作る。その経験と実績が、いずれ自分の名刺になる」</p>
+
+    <p class="iv-text">FUBARという環境で、LINEマーケ × 営業 × AI × コンサル——スキルの掛け算を重ねることで、市場価値は指数関数的に上がっていく。田中はそれを、身をもって証明しようとしている。</p>
+
+    <div class="iv-quote">
+      <p>「イベンターで100人、コーバルで営業トップ、FUBARでAI自動化。全部が今に繋がってる。最終的には、田中勇冴という名前だけで勝負できる人間になりたい」</p>
+      <cite>田中 勇冴</cite>
+    </div>
+
+    <!-- メッセージ -->
+    <div class="iv-chapter">
+      <span class="iv-chapter-num">Message</span>
+      <span class="iv-chapter-line"></span>
+    </div>
+
+    <h2 class="iv-heading">未来の仲間へ</h2>
+
+    <p class="iv-text">「FUBARは、正直きついこともある。でもそのきつさは、自分が成長してる証拠なんですよね。コーバルで700万のコピー機を売ってた時もきつかった。でもあの経験があるから今がある。FUBARでのきつさも、3年後に必ず武器になる」</p>
+
+    <p class="iv-text">「結局、本質的じゃないことに時間を使うのが一番もったいない。FUBARは本質しかやらない会社。AIで作業を自動化して、人間は戦略と意思決定に集中する。そういう環境で、一緒に武器を磨きたい人と働きたいですね」</p>
+
+    <div class="iv-closing">
+      <div class="iv-closing-label">Message</div>
+      <div class="iv-closing-text">
+        本質的じゃないことに<br>
+        時間を使うのが一番もったいない。<br>
+        一緒に武器を磨きたい人と働きたい。
+      </div>
+      <div class="iv-closing-sub">田中 勇冴 — 事業責任者 / PM</div>
+    </div>
+
+    <!-- TODO PHOTO: プライベートの写真 or 趣味の写真 -->
+
+    <div class="iv-cta">
+      <a href="/booking/" class="iv-cta-btn">カジュアル面談に申し込む →</a>
+    </div>
+
+    <!-- 前後ナビ -->
+    <div class="iv-nav">
+      <a href="kawate.html">
+        <div class="iv-nav-label">← Prev</div>
+        <div class="iv-nav-name">川手 麟太郎</div>
+        <div class="iv-nav-role">事業責任者 / PM</div>
+      </a>
+      <a href="takaoka.html" class="iv-nav-next">
+        <div class="iv-nav-label">Next →</div>
+        <div class="iv-nav-name">高岡 凌世</div>
+        <div class="iv-nav-role">PM</div>
+      </a>
+    </div>
+
+    <!-- 他のメンバー -->
+    <div class="iv-others">
+      <div class="iv-others-title">Other Members</div>
+      <div class="iv-others-grid">
+        <a href="saito.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yuki.png" alt="">
+          <div>
+            <div class="iv-others-card-name">齋藤 優輝</div>
+            <div class="iv-others-card-role">代表取締役 / CEO</div>
+          </div>
+        </a>
+        <a href="kawate.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_kawate.png" alt="">
+          <div>
+            <div class="iv-others-card-name">川手 麟太郎</div>
+            <div class="iv-others-card-role">事業責任者 / PM</div>
+          </div>
+        </a>
+        <a href="takaoka.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_takaoka.png" alt="">
+          <div>
+            <div class="iv-others-card-name">高岡 凌世</div>
+            <div class="iv-others-card-role">PM</div>
+          </div>
+        </a>
+        <a href="saito-yoshiki.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yoshiki.png" alt="">
+          <div>
+            <div class="iv-others-card-name">齋藤 義輝</div>
+            <div class="iv-others-card-role">咲縁事業部責任者</div>
+          </div>
+        </a>
+        <a href="saishu.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saishu.png" alt="">
+          <div>
+            <div class="iv-others-card-name">最首 翼</div>
+            <div class="iv-others-card-role">ディレクター</div>
+          </div>
+        </a>
+        <a href="ai.html" class="iv-others-card">
+          <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_ai.png" alt="">
+          <div>
+            <div class="iv-others-card-name">FUBAR AI君</div>
+            <div class="iv-others-card-role">AI PM</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </article>
+
+  <footer class="iv-footer">
+    <p>&copy; 2026 株式会社FUBAR</p>
+  </footer>
+
+</body>
+</html>

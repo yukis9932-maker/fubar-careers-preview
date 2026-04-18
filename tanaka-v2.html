@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>田中 勇冴 — 1年目、営業トップ。| FUBAR Member Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700;900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;
+  --bg-2:#141414;
+  --panel:#1a1a1a;
+  --line:rgba(255,255,255,.12);
+  --line-2:rgba(255,255,255,.06);
+  --ink:#f4f4f4;
+  --ink-dim:#9a9a9a;
+  --ink-mute:#5a5a5a;
+  --accent:#ff3a20;
+  --accent-2:#ffd400;
+  --stadium:'Oswald',sans-serif;
+  --display:'Bebas Neue',sans-serif;
+  --sans:'Noto Sans JP',sans-serif;
+  --mono:'Roboto Mono',monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.9;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* film grain */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:90;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='1.2' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity:.6;mix-blend-mode:overlay}
+
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:200;width:0%;transition:width .1s}
+
+/* scoreboard nav */
+.nav{position:fixed;top:0;left:0;right:0;height:56px;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(10,10,10,.9);backdrop-filter:blur(10px);border-bottom:2px solid var(--accent);font-family:var(--stadium)}
+.nav-l{display:flex;align-items:center;gap:18px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.nav-l .live{background:var(--accent);color:#fff;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.15em}
+.nav-r{display:flex;gap:22px;font-size:11px;letter-spacing:.18em;color:var(--ink-dim);text-transform:uppercase}
+.nav-r a:hover{color:var(--accent)}
+
+/* HERO — scoreboard */
+.hero{min-height:100vh;position:relative;padding:120px 28px 60px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:
+  radial-gradient(ellipse at 20% 40%, rgba(255,58,32,.12) 0%, transparent 50%),
+  radial-gradient(ellipse at 80% 60%, rgba(255,212,0,.05) 0%, transparent 50%),
+  var(--bg)}
+
+.hero-stripes{position:absolute;inset:0;opacity:.3;pointer-events:none;
+  background:repeating-linear-gradient(90deg, transparent 0 8px, rgba(255,255,255,.02) 8px 9px);
+  mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%)}
+
+.hero-inner{position:relative;z-index:2;max-width:1500px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.4fr 1fr;gap:60px;align-items:center}
+
+.hero-left{}
+.hero-kicker{display:inline-flex;align-items:center;gap:12px;font-family:var(--stadium);font-size:12px;letter-spacing:.28em;color:var(--accent);text-transform:uppercase;margin-bottom:24px;font-weight:600}
+.hero-kicker::before{content:'●';animation:blink 1.5s infinite}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:.3}}
+
+.hero-title{font-family:var(--display);font-size:clamp(88px,14vw,220px);line-height:.85;letter-spacing:.005em;color:var(--ink);margin-bottom:20px;text-transform:uppercase}
+.hero-title .yr{color:var(--accent);display:inline-block;position:relative}
+.hero-title .yr::after{content:'';position:absolute;left:-8px;right:-8px;bottom:-2px;top:-2px;border:3px solid var(--accent);opacity:.3;z-index:-1}
+.hero-title .jp{display:block;font-family:var(--sans);font-weight:900;font-size:.4em;letter-spacing:-.02em;color:var(--ink);margin-top:8px}
+
+.hero-sub{font-size:14px;line-height:2;color:var(--ink-dim);max-width:560px;margin-bottom:36px;letter-spacing:.02em}
+.hero-sub b{color:var(--ink);font-weight:700}
+
+/* stat panel */
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--line);background:var(--bg-2);max-width:640px}
+.hs{padding:18px 20px;border-right:1px solid var(--line);position:relative}
+.hs:last-child{border-right:none}
+.hs-k{font-family:var(--stadium);font-size:10px;letter-spacing:.22em;color:var(--ink-mute);text-transform:uppercase;margin-bottom:4px;font-weight:500}
+.hs-v{font-family:var(--display);font-size:40px;color:var(--ink);letter-spacing:.01em;line-height:1}
+.hs-v small{font-family:var(--stadium);font-size:14px;color:var(--ink-dim);margin-left:4px;font-weight:500;letter-spacing:.04em}
+.hs-v em{font-style:normal;color:var(--accent)}
+
+/* right: photo card */
+.hero-right{position:relative}
+.card-frame{position:relative;border:4px solid var(--accent);background:var(--bg-2);aspect-ratio:3/4;overflow:hidden}
+.card-frame::before{content:'';position:absolute;top:12px;left:12px;right:12px;bottom:12px;border:1px solid rgba(255,255,255,.3);pointer-events:none;z-index:3}
+.card-frame img{width:100%;height:100%;object-fit:cover;filter:contrast(1.1) saturate(.8);mix-blend-mode:screen;background:var(--panel)}
+.card-corner{position:absolute;background:var(--accent);color:#000;padding:6px 14px;font-family:var(--stadium);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;z-index:4}
+.card-corner.tl{top:0;left:0}
+.card-corner.br{bottom:0;right:0;background:var(--accent-2)}
+
+.card-tag{position:absolute;bottom:-22px;left:-22px;background:var(--bg);border:2px solid var(--accent);padding:16px 20px;font-family:var(--stadium);color:var(--ink);z-index:5;max-width:200px}
+.card-tag-k{font-size:10px;letter-spacing:.25em;color:var(--ink-mute);margin-bottom:4px;text-transform:uppercase}
+.card-tag-v{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:.04em}
+
+/* LEAD — box score */
+.lead{max-width:1100px;margin:0 auto;padding:120px 28px 40px}
+.lead-head{border-top:3px solid var(--accent);padding-top:24px;margin-bottom:32px;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--stadium);letter-spacing:.2em;text-transform:uppercase}
+.lead-head .t{font-size:14px;color:var(--accent);font-weight:600}
+.lead-head .d{font-size:11px;color:var(--ink-mute)}
+.lead-body{font-size:18px;line-height:2.1;color:var(--ink);font-weight:500;text-wrap:pretty;max-width:900px}
+.lead-body b{color:var(--accent);font-weight:700}
+
+/* QUARTER / PERIOD headings */
+.quarter-band{background:var(--bg-2);padding:48px 0;margin-top:96px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quarter-band-inner{max-width:1100px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center}
+.quarter-num{font-family:var(--display);color:var(--accent);font-size:120px;line-height:.85;letter-spacing:.02em}
+.quarter-info{}
+.quarter-label{font-family:var(--stadium);font-size:11px;letter-spacing:.28em;color:var(--ink-mute);text-transform:uppercase;margin-bottom:8px;font-weight:500}
+.quarter-title{font-family:var(--sans);font-weight:900;font-size:clamp(28px,4vw,44px);line-height:1.2;letter-spacing:-.015em;color:var(--ink)}
+.quarter-title em{font-style:normal;color:var(--accent)}
+.quarter-score{text-align:right;font-family:var(--stadium)}
+.quarter-score-k{font-size:10px;letter-spacing:.22em;color:var(--ink-mute);margin-bottom:4px;text-transform:uppercase}
+.quarter-score-v{font-family:var(--display);font-size:56px;color:var(--ink);letter-spacing:.02em;line-height:1}
+
+/* body */
+.body{max-width:760px;margin:0 auto;padding:56px 28px}
+.body p{font-size:16px;line-height:2.15;color:#c8c8c8;margin-bottom:22px;text-wrap:pretty}
+.body p b{color:var(--ink);font-weight:700}
+.body h3{font-family:var(--sans);font-weight:900;font-size:22px;color:var(--ink);margin:56px 0 20px;letter-spacing:-.01em;padding-left:20px;border-left:4px solid var(--accent);line-height:1.4}
+
+/* stat-callout inside body */
+.stat-call{margin:36px 0;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:24px;background:var(--bg-2);border-left:4px solid var(--accent-2)}
+.stat-call .n{font-family:var(--display);font-size:72px;color:var(--accent-2);line-height:.9;letter-spacing:.01em}
+.stat-call .n small{font-family:var(--stadium);font-size:18px;color:var(--ink-dim);margin-left:6px;font-weight:500}
+.stat-call .t{font-family:var(--sans);font-size:15px;color:var(--ink);line-height:1.7;font-weight:500}
+.stat-call .t b{color:var(--accent-2);font-weight:700}
+
+/* big pullquote — sports headline */
+.pull{max-width:1100px;margin:64px auto;padding:0 28px;text-align:center}
+.pull-q{font-family:var(--display);font-size:clamp(40px,7vw,110px);line-height:.95;color:var(--ink);letter-spacing:.01em;text-transform:uppercase;text-wrap:balance;margin-bottom:20px}
+.pull-q em{font-style:normal;color:var(--accent)}
+.pull-q .jp{display:block;font-family:var(--sans);font-size:.32em;font-weight:900;letter-spacing:-.015em;margin-top:14px;color:var(--ink);text-transform:none}
+.pull-c{font-family:var(--stadium);font-size:11px;letter-spacing:.3em;color:var(--ink-mute);text-transform:uppercase}
+
+/* game log */
+.gamelog{max-width:1200px;margin:80px auto;padding:0 28px}
+.gamelog-head{margin-bottom:28px;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.gamelog-head .k{font-family:var(--stadium);font-size:12px;letter-spacing:.3em;color:var(--accent);font-weight:700;text-transform:uppercase}
+.gamelog-head h3{font-family:var(--sans);font-weight:900;font-size:32px;color:var(--ink);letter-spacing:-.015em}
+.gamelog-head .c{font-family:var(--mono);font-size:11px;color:var(--ink-mute);margin-left:auto;letter-spacing:.1em}
+.gamelog-table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--bg-2)}
+.gamelog-table th{font-family:var(--stadium);font-size:10px;letter-spacing:.22em;color:var(--ink-mute);text-transform:uppercase;text-align:left;padding:14px 18px;background:var(--panel);border-bottom:1px solid var(--line);font-weight:600}
+.gamelog-table td{padding:18px;border-bottom:1px solid var(--line-2);vertical-align:top;font-size:14px;line-height:1.7}
+.gamelog-table tr:last-child td{border-bottom:none}
+.gamelog-table tr:hover td{background:rgba(255,58,32,.04)}
+.gamelog-table .s{font-family:var(--stadium);font-weight:700;color:var(--ink)}
+.gamelog-table .t{color:var(--ink)}
+.gamelog-table .t b{color:var(--accent)}
+.gamelog-table .r{font-family:var(--display);font-size:22px;color:var(--accent);letter-spacing:.03em;white-space:nowrap}
+.gamelog-table .n{color:var(--ink-dim);font-size:13px;line-height:1.7}
+
+/* roster / pipeline */
+.pipeline{max-width:1200px;margin:80px auto;padding:0 28px}
+.pipe-head{text-align:center;margin-bottom:40px}
+.pipe-head .k{font-family:var(--stadium);font-size:12px;letter-spacing:.3em;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:10px}
+.pipe-head h3{font-family:var(--sans);font-weight:900;font-size:clamp(32px,4.5vw,52px);color:var(--ink);letter-spacing:-.02em;text-wrap:balance}
+.pipe-head h3 em{font-style:normal;color:var(--accent)}
+.pipe-head .sub{font-size:14px;color:var(--ink-dim);margin-top:14px;line-height:1.7}
+.pipe-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:32px}
+.pipe{padding:28px 24px;background:var(--bg-2);border:1px solid var(--line);position:relative}
+.pipe + .pipe{border-left:none}
+.pipe::after{content:'→';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-family:var(--display);font-size:24px;color:var(--accent);z-index:2;background:var(--bg);padding:0 4px}
+.pipe:last-child::after{display:none}
+.pipe-n{font-family:var(--stadium);font-size:11px;letter-spacing:.22em;color:var(--accent);margin-bottom:10px;font-weight:600;text-transform:uppercase}
+.pipe-t{font-family:var(--sans);font-weight:900;font-size:18px;color:var(--ink);margin-bottom:10px;line-height:1.35}
+.pipe-d{font-size:13px;color:var(--ink-dim);line-height:1.75}
+
+/* CLOSING — locker room */
+.closing{margin-top:120px;padding:100px 28px;background:var(--accent);color:#0a0a0a;text-align:center;position:relative;overflow:hidden}
+.closing::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg, transparent 0 20px, rgba(0,0,0,.04) 20px 21px);pointer-events:none}
+.closing-inner{position:relative;max-width:1000px;margin:0 auto}
+.closing-k{font-family:var(--stadium);font-size:12px;letter-spacing:.35em;color:#0a0a0a;font-weight:700;text-transform:uppercase;margin-bottom:28px;opacity:.7}
+.closing-h{font-family:var(--display);font-size:clamp(56px,9vw,148px);line-height:.9;letter-spacing:.01em;color:#0a0a0a;margin-bottom:16px;text-transform:uppercase}
+.closing-h .jp{display:block;font-family:var(--sans);font-weight:900;font-size:.28em;letter-spacing:-.015em;margin-top:22px;line-height:1.3;text-transform:none}
+.closing-sub{font-size:15px;line-height:2;color:rgba(10,10,10,.8);max-width:600px;margin:32px auto 44px}
+.closing-sub b{color:#0a0a0a;font-weight:900}
+.closing-cta{display:inline-flex;align-items:center;gap:14px;padding:20px 44px;background:#0a0a0a;color:var(--accent-2);font-family:var(--stadium);font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;transition:all .3s}
+.closing-cta:hover{transform:translate(4px,-4px);box-shadow:-4px 4px 0 rgba(0,0,0,.3)}
+
+/* others */
+.others{max-width:1200px;margin:80px auto 60px;padding:0 28px}
+.others-h{font-family:var(--stadium);font-size:12px;letter-spacing:.28em;color:var(--ink-mute);font-weight:600;text-transform:uppercase;margin-bottom:24px;display:flex;gap:14px;align-items:center}
+.others-h::after{content:'';flex:1;height:1px;background:var(--line)}
+.others-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.o-card{display:flex;align-items:center;gap:14px;padding:16px;background:var(--bg-2);border:1px solid var(--line);transition:all .3s}
+.o-card:hover{border-color:var(--accent);background:var(--panel)}
+.o-card img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.o-card-n{font-family:var(--sans);font-weight:700;font-size:14px;color:var(--ink)}
+.o-card-r{font-family:var(--stadium);font-size:10px;letter-spacing:.18em;color:var(--ink-mute);margin-top:2px;text-transform:uppercase}
+
+.footer{padding:28px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--ink-mute);letter-spacing:.12em;border-top:1px solid var(--line)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s, transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .hero{padding:96px 20px 48px}
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .hero-right{max-width:360px;margin:0 auto}
+  .lead{padding:72px 20px 20px}
+  .quarter-band-inner{grid-template-columns:auto 1fr;gap:20px}
+  .quarter-num{font-size:72px}
+  .quarter-score{display:none}
+  .body{padding:40px 20px}
+  .pull{padding:0 20px}
+  .gamelog{padding:0 20px;overflow-x:auto}
+  .gamelog-table{min-width:600px}
+  .pipeline{padding:0 20px}
+  .pipe-steps{grid-template-columns:1fr}
+  .pipe + .pipe{border-left:1px solid var(--line);border-top:none}
+  .pipe::after{content:'↓';right:50%;top:auto;bottom:-12px;transform:translateX(50%)}
+  .closing{padding:72px 20px}
+  .others{padding:0 20px}
+  .others-grid{grid-template-columns:1fr}
+  .nav-r{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<nav class="nav">
+  <div class="nav-l">
+    <span class="live">ON FIELD</span>
+    <span>FUBAR / FILE №03</span>
+  </div>
+  <div class="nav-r">
+    <a href="../index.html#member">← ROSTER</a>
+    <a href="../index.html">FUBAR.co.jp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-stripes"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-kicker">Member File 03 — Player Profile</div>
+      <h1 class="hero-title">
+        <span class="yr">№1</span> IN<br>
+        YEAR ONE.
+        <span class="jp">入社1年目で、営業トップ。</span>
+      </h1>
+      <p class="hero-sub">
+        福島出身。大学で<b>イベンター100人規模</b>の組織を率い、コロナで一度全てを失い、光通信系コーバルで<b>1年目に営業トップ</b>。当時のクライアントだった会社が、今の所属先——<b>FUBAR</b>。今はLINE配信AI自動化の設計リーダー。
+      </p>
+      <div class="hero-stats">
+        <div class="hs"><div class="hs-k">Rank Y1</div><div class="hs-v"><em>#1</em><small>/team</small></div></div>
+        <div class="hs-k"></div>
+        <div class="hs"><div class="hs-k">Org Built</div><div class="hs-v">100<small>人</small></div></div>
+        <div class="hs"><div class="hs-k">Clients</div><div class="hs-v">¥144<small>M/mo</small></div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="card-frame">
+        <div class="card-corner tl">No. 03</div>
+        <div class="card-corner br">PM</div>
+        <img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_tanaka.png" alt="田中 勇冴">
+      </div>
+      <div class="card-tag">
+        <div class="card-tag-k">Player</div>
+        <div class="card-tag-v">田中 勇冴<br><span style="font-family:var(--stadium);font-size:13px;color:var(--ink-dim);letter-spacing:.1em;">Yusae Tanaka</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD -->
+<section class="lead">
+  <div class="lead-head">
+    <span class="t">— THE DOSSIER</span>
+    <span class="d">FILE №03 · READING 12 MIN</span>
+  </div>
+  <p class="lead-body">
+    大学時代にイベンターとして<b>100人の組織</b>を作り、光通信系のコーバルでは<b>1年目で営業トップ</b>。順風満帆に見えたキャリアの先で、田中勇冴が選んだのは<b>「自分がお客さんとして見ていた会社」</b>だった。福島から東京へ。父が繋いでくれた人脈から始まった少年が、FUBARでAI自動化の最前線に立つまでの記録。
+  </p>
+</section>
+
+<!-- Q1 -->
+<section class="quarter-band">
+  <div class="quarter-band-inner">
+    <div class="quarter-num">01</div>
+    <div class="quarter-info">
+      <div class="quarter-label">First Period — College Years</div>
+      <div class="quarter-title">福島→東京。<em>イベンターで100人</em>の組織を作った。</div>
+    </div>
+    <div class="quarter-score">
+      <div class="quarter-score-k">Period Score</div>
+      <div class="quarter-score-v">100</div>
+    </div>
+  </div>
+</section>
+
+<div class="body">
+  <p>田中勇冴の実家は<b>福島</b>にある。大学に入ってすぐ、イベンター——IT専門の人材紹介として動き始めた。狙ったのは、リクルートや大手がやらないニッチな市場。地方の中小企業と、IT系の学生を繋ぐ仕事だ。</p>
+  <p>「福島が実家で、お父さんにいろんな人を繋いでもらって。じゃあやろうって始めたんですよ」</p>
+  <p>父親の人脈を起点に、地方企業と学生のマッチングイベントを企画していった。割と調子が良かった。<b>100人ぐらいの組織</b>になり、売上も上がった。大学生にしては、十分すぎる成功体験だった。</p>
+
+  <h3>コロナで、全部吹き飛んだ</h3>
+  <p>ただ、その調子の良さは長くは続かなかった。<b>「コロナで地方の企業さんが『学生、怖いから』って採用を控え始めて。一気にきつくなりました」</b></p>
+  <p>100人の組織を率いていた景色が、数ヶ月で一変する。地方企業は対面での採用活動を次々に中止し、イベントの開催自体が不可能になった。積み上げてきたものが、自分の力ではどうにもならない外部要因で崩れていく。</p>
+
+  <div class="stat-call">
+    <div class="n">100<small>人→0</small></div>
+    <div class="t">率いていた<b>100人の組織</b>が、コロナで活動停止。環境に依存しない<b>個人の武器</b>が必要だと痛感した瞬間。</div>
+  </div>
+</div>
+
+<!-- BIG PULL -->
+<section class="pull">
+  <div class="pull-q">
+    KNOCKED <em>DOWN</em>.<br>
+    NOT OUT.
+    <span class="jp">100人作った。でも、それじゃ足りなかった。</span>
+  </div>
+  <div class="pull-c">— Tanaka, on losing everything to COVID</div>
+</section>
+
+<!-- Q2 -->
+<section class="quarter-band">
+  <div class="quarter-band-inner">
+    <div class="quarter-num">02</div>
+    <div class="quarter-info">
+      <div class="quarter-label">Second Period — Koval Era</div>
+      <div class="quarter-title">コーバル。<em>コピー機を700万</em>で売る世界。</div>
+    </div>
+    <div class="quarter-score">
+      <div class="quarter-score-k">Period Score</div>
+      <div class="quarter-score-v">#1</div>
+    </div>
+  </div>
+</section>
+
+<div class="body">
+  <p>コロナでイベント事業が立ち行かなくなったタイミングで、いろいろな縁があった。その中で田中が選んだのが、<b>コーバル</b>という会社だった。</p>
+  <p>「コーバルって、光通信の前身の会社なんですけど。<b>コピー機を700万とかで売る、結構大変な会社</b>です」</p>
+  <p>光通信系の営業は、業界でも「ハードワーク」の代名詞だ。飛び込み営業、テレアポ、数字のプレッシャー。甘い環境ではない。でも田中は、そこに飛び込んだ。「個人の武器」が欲しかった。一人で数字を作れるか？ その証明が必要だった。</p>
+
+  <h3>1年目で営業トップ</h3>
+  <p>結果は、<b>1年目で営業成績トップ</b>。</p>
+  <p>大学時代の組織運営で培ったコミュニケーション力が活きた。700万のコピー機を売るというのは、商品の説明だけでは成立しない。クライアントの課題を掘り下げ、投資対効果を数字で示し、決裁者を納得させる——コンサルティングに近い営業だ。</p>
+  <p><b>「結局、数字の話ができるかどうかなんですよ」</b></p>
+  <p>コーバルでの1年間は、田中にとって「自分は一人でも数字を作れる」という自信を得た時期だった。ただ同時に、<b>「この先ずっとここか？」</b>という問いも湧き上がっていた。</p>
+</div>
+
+<!-- GAME LOG -->
+<section class="gamelog">
+  <div class="gamelog-head">
+    <div class="k">— Game Log</div>
+    <h3>キャリアのスタッツ。</h3>
+    <div class="c">4 SEASONS / SELECTED</div>
+  </div>
+  <table class="gamelog-table">
+    <thead>
+      <tr><th style="width:100px">Season</th><th style="width:180px">Team</th><th>Event</th><th style="width:130px">Result</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="s">’20–’22</td><td class="t">Uni Eventer</td><td class="n"><b style="color:var(--accent)">100人組織</b>を大学時代に構築。父の人脈から始めて、福島×東京のIT学生マッチングで地盤を作る。</td><td class="r">100人</td></tr>
+      <tr><td class="s">’22</td><td class="t">COVID Impact</td><td class="n">地方企業が採用を停止。イベント開催も不能に。<b style="color:var(--accent)">100人の組織は活動停止</b>。外部環境で崩れる怖さを学ぶ。</td><td class="r">ーTerminated</td></tr>
+      <tr><td class="s">’22–’23</td><td class="t">Koval Inc.</td><td class="n">光通信系、コピー機700万円の営業へ。<b style="color:var(--accent)">1年目で全社営業トップ</b>。一人で数字を作る自信を得る。</td><td class="r">#1 Y1</td></tr>
+      <tr><td class="s">’23–</td><td class="t">FUBAR inc.</td><td class="n">かつてのクライアントだったFUBARへ移籍。PMとして<b style="color:var(--accent)">月予算¥144M</b>のポートフォリオを担当、LINE配信AI自動化の設計を牽引。</td><td class="r">PM / Lead</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- Q3 -->
+<section class="quarter-band">
+  <div class="quarter-band-inner">
+    <div class="quarter-num">03</div>
+    <div class="quarter-info">
+      <div class="quarter-label">Third Period — Crossing Over</div>
+      <div class="quarter-title">「客」から「仲間」へ。<em>FUBARの方が面白い</em>。</div>
+    </div>
+    <div class="quarter-score">
+      <div class="quarter-score-k">Period Score</div>
+      <div class="quarter-score-v">→</div>
+    </div>
+  </div>
+</section>
+
+<div class="body">
+  <p>田中がFUBARと出会ったのは、コーバルの営業マンとしてだった。<b>「1年目で営業してる時、FUBARがお客さんだったんですよ」</b></p>
+  <p>営業先として訪問し、齋藤たちの仕事を間近で見た。LINEマーケティングという領域で、200社のクライアントを抱え、泥臭くも確実に成果を出し続けている。同年代の若い経営者が、数字と仕組みで事業を回している。営業トップの座にいながら、田中の視線はいつの間にか「売る側」から「この会社で働いたら」に変わっていた。</p>
+
+  <h3>営業1年目でトップを取った会社を、辞めた</h3>
+  <p>コーバルで結果を出して、数字を作れる自信はついた。でも、コピー機の営業を5年、10年と続けた先に何があるか。その絵が見えなかった。一方でFUBARは、LINEマーケティングという成長市場で、AIを武器にしながら、少数精鋭で大きく動いている。</p>
+  <p>「営業1年目でトップを取った会社を辞めるのは勇気がいった。でも、<b>FUBARの方が面白そうだって思っちゃったんですよね</b>。後悔はしてないです」</p>
+</div>
+
+<section class="pull">
+  <div class="pull-q">
+    THE CLIENT<br>
+    BECAME <em>THE PLAYER</em>.
+    <span class="jp">売ってた相手の、チームに入った。</span>
+  </div>
+  <div class="pull-c">— Crossing over, 2023</div>
+</section>
+
+<!-- Q4 -->
+<section class="quarter-band">
+  <div class="quarter-band-inner">
+    <div class="quarter-num">04</div>
+    <div class="quarter-info">
+      <div class="quarter-label">Fourth Period — Today</div>
+      <div class="quarter-title"><em>作業者ゼロ</em>の世界を、設計している。</div>
+    </div>
+    <div class="quarter-score">
+      <div class="quarter-score-k">Status</div>
+      <div class="quarter-score-v">LIVE</div>
+    </div>
+  </div>
+</section>
+
+<div class="body">
+  <p>FUBARに入った田中は、PM（プロジェクトマネージャー）として複数のクライアントを担当している。楽楽転職、ルピナス、医療法人、テレトークスなど、<b>月予算¥144Mのポートフォリオ</b>を回す。</p>
+  <p>だが、田中の真骨頂は別のところにある。<b>LINE配信のAI自動化プロジェクト</b>だ。</p>
+</div>
+
+<!-- PIPELINE -->
+<section class="pipeline">
+  <div class="pipe-head">
+    <div class="k">— The Play · 4-Step Pipeline</div>
+    <h3>田中が<em>設計している</em>パイプライン。</h3>
+    <div class="sub">AIがライティングを生成し、画像生成AIがバナーを作り、テンプレに差し込んで、Lステップへ。</div>
+  </div>
+  <div class="pipe-steps">
+    <div class="pipe"><div class="pipe-n">STEP 01</div><div class="pipe-t">AIライティング</div><div class="pipe-d">配信文をAIが自動生成。齋藤トーン / ブランドトーンを学習済。</div></div>
+    <div class="pipe"><div class="pipe-n">STEP 02</div><div class="pipe-t">画像生成AI</div><div class="pipe-d">Roboart / ナナバナでバナーを自動生成。CTRに効く箇所に集中。</div></div>
+    <div class="pipe"><div class="pipe-n">STEP 03</div><div class="pipe-t">テンプレ差込</div><div class="pipe-d">スプレッドシートに自動格納。人間は承認するだけ。</div></div>
+    <div class="pipe"><div class="pipe-n">STEP 04</div><div class="pipe-t">Lステップ投入</div><div class="pipe-d">コピペするだけの状態で完了。PMは戦略に集中できる。</div></div>
+  </div>
+</section>
+
+<div class="body">
+  <p><b>「これが完成したらマジでやることないんですよ」</b></p>
+  <p>もっと言ったら、頭を使うのは結局こっち側——戦略を考えるのはPMの仕事だから。ライティングの調整とかの作業は、いらなくなる。本当に。</p>
+
+  <h3>本質を突く目</h3>
+  <p>田中の強みは、本質を見抜く目だ。PM会議でも、表面的な議論に流されない。</p>
+  <p>「あんまり本質的じゃないじゃん、それ。ライティングで差分をつけた結果、あまり変わんないじゃん、結局。<b>なぜならバナーしか見られてないから、ほとんど</b>」</p>
+  <p>配信文のA/Bテストに時間をかけるより、バナーのクリエイティブを改善した方がCTRに直結する。こういう本質的な判断を、データに基づいて即座にできるのが田中の強さだ。</p>
+  <p>外注先の仕事がAIのポン出しレベルだった時も、遠慮なく指摘する。<b>「え、まだ構築者いるの？って思ったんだけど。LCP触れるでしょって」</b>。AI時代に人間がやるべき仕事とそうでない仕事を、明確に切り分けている。</p>
+
+  <h3>英語でHubSpotのMTGもリードする</h3>
+  <p>田中のスキルの幅は広い。HubSpotの英語MTGでは、技術的な質問をリードしている。CRM・マーケティングオートメーションへの理解が深く、API連携やデータフローの設計まで踏み込んだ議論ができる。</p>
+  <p>イベンターで100人を束ねたコミュニケーション力、コーバルで磨いた営業力、そしてAI・テクノロジーへの深い理解。この掛け算が、田中をFUBARの中核人材にしている。</p>
+</div>
+
+<section class="pull">
+  <div class="pull-q">
+    BUILD IT. THEN<br>
+    <em>DON'T DO IT</em>.
+    <span class="jp">完成させたら、誰もやらなくていい世界を作る。</span>
+  </div>
+  <div class="pull-c">— Tanaka, on automation</div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="closing-inner">
+    <div class="closing-k">— Message to Future Teammates</div>
+    <h1 class="closing-h">
+      PLAY<br>
+      WITH <em style="color:#0a0a0a;border-bottom:6px solid var(--accent-2);">PURPOSE</em>.
+      <span class="jp">本質的じゃないことに、時間を使うのが一番もったいない。</span>
+    </h1>
+    <p class="closing-sub">
+      FUBARは<b>正直きつい</b>こともある。でもそのきつさは、成長してる証拠。コーバルで700万のコピー機を売ってた時もきつかった。あの経験があるから今がある。<br>
+      <b>本質しかやらない会社</b>で、一緒に武器を磨こう。
+    </p>
+    <a href="#" class="closing-cta">田中と話す →</a>
+  </div>
+</section>
+
+<!-- OTHERS -->
+<section class="others">
+  <div class="others-h">Other Players — The Roster</div>
+  <div class="others-grid">
+    <a href="saito-v2.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yuki.png" alt=""><div><div class="o-card-n">齋藤 優輝</div><div class="o-card-r">CEO</div></div></a>
+    <a href="kawate-v2.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_kawate.png" alt=""><div><div class="o-card-n">川手 麟太郎</div><div class="o-card-r">PM</div></div></a>
+    <a href="takaoka.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_takaoka.png" alt=""><div><div class="o-card-n">高岡 凌世</div><div class="o-card-r">PM</div></div></a>
+    <a href="saito-yoshiki.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saito_yoshiki.png" alt=""><div><div class="o-card-n">齋藤 義輝</div><div class="o-card-r">Division Lead</div></div></a>
+    <a href="saishu.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_saishu.png" alt=""><div><div class="o-card-n">最首 翼</div><div class="o-card-r">Director</div></div></a>
+    <a href="ai-v2.html" class="o-card"><img src="https://fubar.co.jp/wp-content/uploads/2026/04/member_ai.png" alt=""><div><div class="o-card-n">FUBAR AI君</div><div class="o-card-r">AI PM</div></div></a>
+  </div>
+</section>
+
+<footer class="footer">© 2026 FUBAR — Player File №03 / YUSAE TANAKA</footer>
+
+<script>
+const prog = document.getElementById('prog');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100) + '%';
+},{passive:true});
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.quarter-band-inner,.body p,.body h3,.stat-call,.pull,.gamelog-table tr,.pipe,.closing-inner > *,.hero-left > *,.hero-right').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+</body>
+</html>
